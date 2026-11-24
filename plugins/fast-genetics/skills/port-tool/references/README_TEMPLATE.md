@@ -127,7 +127,7 @@ The method is {method} by {authors}; please cite their papers, not this reposito
 - [docs/VALIDATION.md](docs/VALIDATION.md): how it was tested, and how to repeat it
 - [docs/DETAILS.md](docs/DETAILS.md): {what is in it}
 - Agent skill: [fast-genetics/skills](https://github.com/fast-genetics/skills)
-- [Contributing](https://github.com/fast-genetics/.github/blob/main/CONTRIBUTING.md), and how to report a result that differs from the original
+- [Contributing](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md), and how to report a result that differs from the original
 
 Written by {who} under the direction of {whom}.
 ````

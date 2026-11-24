@@ -40,3 +40,7 @@ mkdir -p ~/.agents/skills && cp -r skills/plugins/fast-genetics/skills/* ~/.agen
 ## Licence
 
 GPL-3.0-or-later, as the tools.
+
+## Contributing
+
+How to report a result that differs from the original, propose a tool or add your own: [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -14,7 +14,7 @@ Model repositories: [cojo_fast](https://github.com/fast-genetics/cojo_fast) (a c
 program, output files byte for byte) and
 [susie_fast](https://github.com/fast-genetics/susie_fast) (an R function, numbers bit for
 bit). Read one of them before starting. The rules for contributions are in
-[CONTRIBUTING.md](https://github.com/fast-genetics/.github/blob/main/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md).
 
 Work in this order. Do not write code of the port before step 4 is done.
 
