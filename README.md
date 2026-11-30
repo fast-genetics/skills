@@ -17,7 +17,7 @@ wants to port another tool.
 
 | Skill | Use when |
 |---|---|
-| [`port-tool`](plugins/fast-genetics/skills/port-tool/SKILL.md) | making a faster drop-in replacement of an existing tool that must give the original's results: choosing the target, the licence check, the answer key, the port, validation on public data, benchmarks and the [README template](plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md) |
+| [`port-tool`](plugins/fast-genetics/skills/port-tool/SKILL.md) | making a faster drop-in replacement of an existing tool that must give the original's results: choosing the target, the licence check, the answer key, the exact port and the improved mode, validation on public data, benchmarks, releases and the [README template](plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md) |
 
 ## Install
 

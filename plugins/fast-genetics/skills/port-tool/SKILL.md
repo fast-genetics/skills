@@ -1,19 +1,28 @@
 ---
 name: port-tool
-description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must give the original's results, or to add a tool to the fast-genetics organisation. Covers choosing the target, the licence check, building the answer key from the original, porting, speeding up without changing results, validation on public data, benchmarks and the repository layout.
+description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers choosing the target, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
 ---
 
 # Porting a tool to fast-genetics
 
-A fast-genetics tool does what an existing tool does, gives the results the existing tool
-gives, and costs much less to run. It does not change the method. The original's output on
-the same input is the answer key, so the port can be checked by comparison and the only new
-claims are time and memory.
+A fast-genetics tool does what an existing tool does, reproduces the results the existing
+tool gives, and costs much less to run. It does not change the method. The original's
+output on the same input is the answer key, so the port can be checked by comparison and
+the only new claims are time and memory.
+
+Every tool has two modes in one program:
+
+| Mode | What it is | How it is checked |
+|---|---|---|
+| **Exact** | The original, operation for operation, errors included. Its output is the original's output | Against the original: identical |
+| **Improved** (the default) | The exact mode, plus the corrections of the original's errors and the speed-ups that leave the original's path of operations | Against the exact mode: every difference counted and explained |
+
+A user who must reproduce a published analysis runs the exact mode (`--exact`; cojo_fast
+calls it `--gcta-compat`). Everyone else gets the improved mode.
 
 Model repositories: [cojo_fast](https://github.com/fast-genetics/cojo_fast) (a command-line
-program, output files byte for byte) and
-[susie_fast](https://github.com/fast-genetics/susie_fast) (an R function, numbers bit for
-bit). Read one of them before starting. The rules for contributions are in
+program) and [susie_fast](https://github.com/fast-genetics/susie_fast) (an R function).
+Read one of them before starting. The rules for contributions are in
 [CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md).
 
 Work in this order. Do not write code of the port before step 4 is done.
@@ -29,11 +38,12 @@ A target is worth porting when all of these hold. Write the answers down in the 
 | Does the cost hurt? | Hours or days per analysis, memory that forces workarounds, or a cheap call made hundreds of thousands of times |
 | Is there headroom? | R, Python, Perl, or C++ that rereads its input and recomputes for every call |
 | Is it already done? | Search GitHub, crates.io, PyPI and bioRxiv for existing fast ports first |
-| Can the result be checked? | Deterministic, or random with a seed (see step 3) |
+| Can it be reproduced exactly? | Deterministic, or random with a seed whose generator can be ported |
 | May it be ported? | See step 2 |
 
 Poor targets: tools already written for speed by specialists (PLINK, bcftools, REGENIE),
-and tools whose pain is a web service or data access, not computation.
+tools whose pain is a web service or data access and not computation, and tools whose
+results cannot be reproduced exactly (see step 3).
 
 Port one code path, not the whole package: the function or module people run at scale
 (`susie_rss()`, not all of susieR; COJO, not all of GCTA). List what is out of scope.
@@ -64,28 +74,26 @@ Record the result in the repository:
 When the licence is unclear, say so to the person directing the work and wait. This table
 is a working rule, not legal advice.
 
-## 3. Pin the original and decide what "the same" means
+## 3. Pin the original and what "reproduced" means
 
 Pin: the version (and commit), how it was built or installed, and everything its numbers
 depend on (BLAS, the C maths library, compiler, R or Python version). Build a container of
 the original so that anyone can run it.
 
-Run the original against itself before comparing anything with it: twice on the same
-input, with other thread counts, on another machine, with another BLAS. What the original
-does not reproduce of itself cannot be asked of the port, and belongs in the README.
+There is one standard: **the exact mode reproduces the original's results, and anyone can
+verify it.** Reproduced means identical: the files the original writes, byte for byte, or,
+for a function that returns numbers and not files, every number with the same bits. For a
+method that draws random numbers it means identical for the same seed, which requires
+porting the original's generator and sampling routines too.
 
-Then state the level the port is held to. Take the highest that the original allows:
+Run the original against itself first: twice on the same input, with other thread counts,
+on another machine, with another BLAS. Where the original does not reproduce its own
+output, identity is asked on the platform where it does (for example "R with its reference
+BLAS on the same machine"), and the README says so and gives the size of the original's
+own run-to-run differences.
 
-| Level | Meaning | Example |
-|---|---|---|
-| Byte identical | Every output file is the original's file | cojo_fast |
-| Bit identical | Every number of the result has the same bits | susie_fast |
-| Same random stream | For a method with random numbers: identical for the same seed, because the original's generator and sampling routines are ported too | R's Mersenne Twister and `sample()` in susie_fast |
-| Printed digits | Identical at the precision the original prints; the README says where the rest differs and why | |
-| Statistical | Agreement within Monte Carlo error. Last resort: the README must explain why no higher level is possible | |
-
-The level is a property of the port on a stated platform (for example "R with its
-reference BLAS on the same machine"). Say which.
+A tool for which no platform gives identical results is not a fast-genetics tool. Do not
+replace identity by a tolerance.
 
 ## 4. Build the answer key before the port
 
@@ -101,12 +109,13 @@ made it. It has three tiers, and the first two are required:
    be reproducible from.
 3. **Private data**, optional. More runs on data that cannot be shared add confidence, and
    the README may report them, marked as not reproducible by others. Nothing derived from
-   such data is committed (see step 9).
+   such data is committed (see step 11).
 
 Inputs to cover:
 
 * every option of the code path, alone and in combination (a list of configurations);
-* real data of several kinds and sizes, including the largest and the hardest cases;
+* real data of several kinds and sizes, including the known hard regions (the MHC, long
+  LD blocks, loci with many signals, the largest genes);
 * damaged and unusual input (missing values, duplicates, CRLF, extreme values, an empty
   result) and reference data that does not fit the study;
 * failures: where the original stops with an error, the port stops with the same message
@@ -115,7 +124,7 @@ Inputs to cover:
 Compare everything the original returns, not a summary. Write the comparison so that the
 first difference of a run is reported with its position.
 
-## 5. Port, operation for operation
+## 5. The exact port, operation for operation
 
 * Follow the original's arithmetic in its order. Floating-point sums are not associative:
   keep the summation order, the precision (R sums in long double), and the library
@@ -126,80 +135,162 @@ first difference of a run is reported with its position.
   that an existing command or call needs one word changed.
 * An option that is not ported stops the program with a message. Nothing is ignored
   silently.
+* Reproduce the original's errors too. Each one found is written down for step 7, not
+  fixed here.
 * When a run differs, find the first number that differs and compare the intermediate
   quantities with an instrumented build of the original. Do not loosen the comparison.
 
-## 6. Make it fast without changing the result
+Done when the whole answer key is identical.
 
-Only after the faithful port passes the whole answer key.
+## 6. Speed-ups that keep the result (both modes)
 
-* Measure first. The usual gains are in not rereading input, not recomputing what did not
-  change, packed data with population counts, sharing work between calls of a batch, and
-  bounds that avoid an exact computation whose result cannot matter.
-* Rerun the answer key after every change. A change that alters one bit is reverted or
-  fixed, not accepted.
+These change how the work is organised and not one bit of the result, so they belong to
+the exact mode as well.
+
+* Measure first. The usual gains: not rereading input, not recomputing what did not
+  change, packed data with population counts, sharing work between the calls of a batch,
+  SIMD that gives the same bits, and bounds that avoid an exact computation whose result
+  cannot matter.
+* Rerun the answer key after every change. A change that alters one bit is reverted, or
+  moved to step 7.
 * Keep the plain path as an option (no shortcuts, no SIMD) and include it in the
   validation, so that every shortcut is tested against it.
 * Add a batch mode for the case the tool exists for: many regions, traits or genes in one
   call.
 
-## 7. Errors of the original
+## 7. The improved mode: corrections and speed-ups that leave the original's path
 
-Porting line by line finds them. For each one:
+Now look at the method as a whole and not line by line. Two kinds of change go here, and
+only here:
 
-* write it up in `docs/<TOOL>_NOTES.md` with a small example on the bundled data and the
-  responsible line of the original's source;
-* decide with the maintainers whether the port corrects it by default. Either way there is
-  a mode that reproduces the original exactly (`--gcta-compat`) and the validation runs in
-  that mode;
-* when a correction changed a result, say so in the log of that run;
-* report it to the original's authors (an issue or an e-mail).
+* **Corrections.** The errors of the original found in step 5.
+* **Logical speed-ups.** Changes that reach the same answer by another route: another
+  factorisation or algorithm, a reordered or blocked sum, a closed form in place of an
+  iteration, an earlier exit, single precision where it is provably enough. They are
+  mathematically the same method but not the same sequence of operations, so the last
+  digits can differ.
 
-Behaviour of the original that is odd but intended is reproduced and documented.
+Rules:
+
+* The improved mode is the default; `--exact` (or the tool's name for it) turns every
+  change of this step off at once. The exact mode stays in the program and in the
+  validation for good: it is what makes the improved mode checkable.
+* Each change is a separate, named item with its own switch in the code, so that it can be
+  tested alone.
+* Validate the improved mode against the exact mode on the whole answer key and report,
+  per change: the number of runs whose output differs, the largest numerical difference,
+  and every case where a discrete result differs (a selected variant, a credible set, a
+  significance call). A numerical difference needs a bound and a reason; a discrete
+  difference needs an explanation of which answer is right and why.
+* A speed-up that changes discrete results and is not a correction is not accepted.
+* When a correction changed the result of a run, the log of that run says so.
+
+Write the corrections up for users in the README (step 10), in a folded section "Errors
+of the original that are fixed here": one short paragraph per error with what the original
+does, what the tool does, and how often it mattered in the validation. The long form, with
+a small example on the bundled data and the responsible line of the original's source,
+goes to `docs/<TOOL>_NOTES.md`. That is the whole of the reporting: the organisation does
+not file reports with the original's maintainers.
+
+Behaviour of the original that is odd but intended is reproduced in both modes and
+documented.
 
 ## 8. Benchmark
 
 * Same machine, same input, one thread unless stated; wall time, CPU time and peak memory.
-* Report the total over the validation campaign and a few named cases (a typical one, a
-  large one, the slowest one), not the best ratio.
-* Say when the original is the better choice ("for a handful of loci, GCTA is fine").
+  Both modes.
+* **Totals:** the whole validation campaign, not the best ratio.
+* **Known hard cases:** the regions people dread (the MHC, a locus with hundreds of
+  signals, the largest reference panel), by name.
+* **Scaling:** time and memory against the size of the problem (number of regions,
+  variants per region, samples in the panel, number of signals), from small to the largest
+  that was run, for the original and the tool. The chart must show where the gain becomes
+  worth having, and where it is not: say when the original is the better choice ("for a
+  handful of loci, GCTA is fine").
 
-## 9. What goes in the repository
+## 9. Continuous integration, releases and containers
 
-Layout, as in the model repositories:
+Copy `.github/workflows/ci.yml` and `release.yml`, `container/` and `build.sh` from a model
+repository and change the tool's name.
+
+* **CI** (`ci.yml`, on every push and pull request): build, `selftest`, and the bundled
+  cases against the stored results of the original. It is small, and it is required: it is
+  what allows a change to be merged without a person rereading it, and it shows any
+  visitor that the claim still holds.
+* **Release** (`release.yml`, on a version tag `v1.2.3`): runs the tests, builds the
+  binary on an old glibc (manylinux2014) so that it runs on practically every Linux, runs
+  `selftest` on it, attaches it with its checksum to a GitHub release, and pushes the
+  container image `ghcr.io/fast-genetics/<tool>:<version>` and `:latest`.
+* **Containers.** One Docker image serves both Docker and Apptainer / Singularity
+  (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest`); no separate Singularity
+  build is published. `container/<tool>.def` is kept for clusters that must build from
+  source.
+* **Visibility.** While a repository is private, its release files and its image can only
+  be fetched by members, so the install commands of the README do not work for anyone
+  else. When the repository is made public the releases become public with it; the
+  container image does not: set the package's visibility to public once, in the package's
+  settings on GitHub.
+* Nothing in CI may need restricted data or a secret other than the built-in token.
+
+## 10. README and AGENTS.md
+
+`README.md` follows [references/README_TEMPLATE.md](references/README_TEMPLATE.md). In
+order, it says: what this is and what it replaces; how it is better (three numbers and one
+chart); how to install and run it; whether it is really the same (the validation table);
+then, folded, the errors of the original that are fixed, the other details, and the
+original's licence.
+
+`AGENTS.md` is the one compact guide for scripts and AI agents, in two parts:
+
+1. **Using the tool:** when to use it and when the original is fine, how to get it, the
+   commands, the two modes, inputs and outputs, exit statuses, what goes wrong, what not
+   to do. An agent that reads only this file can run the tool correctly.
+2. **Improving this repository:** how to build and run the tests; which files hold what;
+   the rule that a change to a code path that affects results comes with the validation
+   rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
+   case; a link to `CONTRIBUTING.md`.
+
+## 11. What goes in the repository
 
 ```
 README.md             the template in references/README_TEMPLATE.md
-AGENTS.md             compact usage guide for scripts and AI agents
+AGENTS.md             using the tool, and improving the repository
+CONTRIBUTING.md       three lines pointing to the organisation's rules
 THIRD_PARTY.md        notices of the code that was followed
 LICENSE               GPL-3.0-or-later unless step 2 says otherwise
 src/  tests/          the port; bundled cases against stored results of the original
 examples/             a runnable example on public data, with expected output
 validation/           scripts of the public campaign; validation/public for its job lists
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
-docs/<TOOL>_NOTES.md  what was learned about the original
+docs/<TOOL>_NOTES.md  the errors of the original, and what else was learned about it
 docs/img/             the charts of the README, light and dark
 container/            Dockerfile and Apptainer definition
-.github/workflows/    ci.yml (build, selftest, bundled cases), release.yml (binary, container)
+.github/              workflows (ci.yml, release.yml) and the issue forms
 ```
 
-Never commit: genotypes, per-variant statistics, LD matrices or anything else derived from
-restricted-access data; paths, user names or job logs of a cluster; credentials. Aggregate
-counts and timings of private runs are fine.
+Everything here becomes public. Never commit, and never write into an issue, a pull
+request, a commit message or a CI log:
 
-Then add a usage skill for the tool to this repository
-(`plugins/fast-genetics/skills/<tool>/SKILL.md`, about 40 lines: when to use it, how to
-get it, the two or three commands, the pitfalls) and a row to the tables in this
-repository's README and the organisation profile.
+* genotypes, per-variant statistics, LD matrices or anything else derived from
+  restricted-access data (aggregate counts and timings of private runs are fine);
+* paths, user names, project names or job logs of a cluster or a cloud environment;
+* credentials, tokens, or the contents of environment variables;
+* details of unpublished analyses the data came from.
 
-## 10. Before opening the pull request
+Before a repository is made public, check every commit of every branch, the release
+files, the container image and the texts of issues and pull requests for these.
+
+## 12. Before the tool is announced
 
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
 - [ ] Original pinned (version, build, dependencies) and available as a container
-- [ ] Level of "the same" stated, with the platform it holds on
+- [ ] Exact mode identical to the original on the whole answer key; the platform stated
+- [ ] Improved mode compared with the exact mode; every difference counted and explained
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
-- [ ] Every difference from the original explained in the README or the notes
-- [ ] Benchmarks with totals, on one stated machine
-- [ ] Nothing from restricted data, no cluster paths, no credentials in the history
-- [ ] README follows the template; usage skill added
+- [ ] Benchmarks: totals, the known hard cases, and scaling, on one stated machine
+- [ ] README follows the template, with the folded section on the errors that are fixed
+- [ ] `AGENTS.md` has both parts
+- [ ] A release exists; the binary and the container pass `selftest`
+- [ ] Nothing restricted or private anywhere in the history, releases, image or texts
+- [ ] A row for the tool in the organisation's tables

@@ -26,34 +26,53 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    the original, its version and licence, what was ported from source and what was written
    from the paper. Closed binaries are never decompiled.
 2. **The original is pinned.** Version, build and dependencies, available as a container.
-3. **"The same" is stated.** Byte identical, bit identical, identical for the same random
-   seed, identical at printed precision, or statistical agreement, and on which platform.
-   The highest level the original allows.
-4. **Validated on public data.** The numbers in the README can be reproduced by anyone from
+3. **An exact mode that reproduces the original.** Identical output (files byte for byte,
+   or returned numbers bit for bit; for random methods, identical for the same seed), on a
+   stated platform, errors of the original included. There is no tolerance.
+4. **An improved mode, the default,** with the original's errors corrected and any
+   speed-ups that leave the original's path of operations. It is checked against the exact
+   mode, and every difference is counted and explained.
+5. **Validated on public data.** The numbers in the README can be reproduced by anyone from
    the scripts in `validation/` and data that can be downloaded. As a guide: thousands of
    real regions or runs from at least two public sources, every option of the ported code
-   path, and damaged or unusual input. Runs on private data may be reported in addition,
-   marked as such.
-5. **A small set runs in CI.** Bundled synthetic cases against stored results of the
+   path, the known hard regions, and damaged or unusual input. Runs on private data may be
+   reported in addition, marked as such.
+6. **A small set runs in CI.** Bundled synthetic cases against stored results of the
    original, without the original installed.
-6. **Differences are explained.** Every case where the output is not the original's is
-   documented. Errors of the original are written up with an example, and there is a mode
-   that reproduces the original exactly.
-7. **Honest benchmarks.** Same machine and thread count, time and peak memory, totals over
-   the validation and not only the best case.
-8. **Nothing restricted in the repository.** No genotypes, per-variant statistics or LD from
-   restricted-access data, no cluster paths, no credentials, in any commit.
-9. **The uniform README** and repository layout
-   ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)),
-   and a usage skill in [skills](https://github.com/fast-genetics/skills).
+7. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
+   the validation, the known hard cases, and how the gain grows with the size of the
+   problem, including where the original is good enough.
+8. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
+   from restricted-access data, no cluster or cloud paths, no credentials, no details of
+   unpublished analyses: not in any commit, release file, container image, CI log, issue or
+   pull request.
+9. **The uniform README, `AGENTS.md` and repository layout**
+   ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
 directed the work: that person answers for it.
 
+### If you are not a member of the organisation
+
+You cannot create a repository here, and you do not need to:
+
+1. Open a "Propose a tool" issue in this repository, so that nobody does the same work twice.
+2. Build the tool in a repository of your own account, following the skill.
+3. When it meets the bar above, say so on the issue. A maintainer checks it (the bundled
+   cases, a sample of the public campaign, the licence and the privacy rule).
+4. You transfer the repository to the organisation (Settings, Transfer ownership). The
+   history, issues and stars move with it, your old address redirects, and you keep write
+   access to it as its maintainer.
+
+A tool that does not meet the bar yet, or whose author prefers to keep it, can stay where it
+is; tell us and we will link to it.
+
 ## Changes to an existing tool
 
-Open a pull request. A change to a code path that affects results must come with the
-validation rerun; say in the pull request what was rerun and what it gave. A new upstream
+Open a pull request (from a fork, if you are not a member). CI runs the bundled cases; a
+change to a code path that affects results must also come with the validation rerun: say in
+the pull request what was rerun and what it gave. Each repository's `AGENTS.md` says how to
+build, test and find your way around. A new upstream
 version is supported by adding it next to the existing ones (as `--susier-version` does),
 not by replacing them.
 

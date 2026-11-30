@@ -6,7 +6,9 @@ the validation table) is all most readers need; the rest is folded or linked.
 
 Rules:
 
-* The tagline says what the tool replaces, how exact the match is, and the gain, in two lines.
+* The page answers three questions in this order: what is this, how is it better, and is
+  it really the same. Then, folded, which errors of the original it fixes.
+* The tagline says what the tool replaces, that it reproduces it, and the gain, in two lines.
 * Three numbers: the gain, the result of the validation, what is needed to run it.
 * One chart above the fold, as `docs/img/<name>-light.svg` and `-dark.svg` (GitHub shows
   the one for the reader's theme through `<picture>`). A sentence below it explains every
@@ -32,8 +34,8 @@ Rules:
 |:---:|:---:|:---:|
 | less {CPU time} {for what} | {runs} differ from {the original and its version} | no dependencies, Linux x86-64 |
 
-{Two to four sentences: what was rewritten, that the method is unchanged, why the output is
-the same, and when the original is the better choice.}
+{What this is, in two to four sentences: what was rewritten, that the method is unchanged,
+why the output is the same, and when the original is the better choice.}
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/{chart}-dark.svg">
@@ -61,6 +63,10 @@ systems use the container: `apptainer pull docker://ghcr.io/fast-genetics/{tool}
 
 {What goes in and what comes out, in three lines. Point to `examples/` and to the batch mode.}
 
+By default {tool}_fast runs with the corrections listed under
+[Errors of {the original} that are fixed here](#errors-that-are-fixed). `--exact` gives
+{the original}'s results exactly, errors included, for reproducing an existing analysis.
+
 ## Is it really the same?
 
 | What was compared with {the original and its version} | How much | Different |
@@ -68,8 +74,20 @@ systems use the container: `apptainer pull docker://ghcr.io/fast-genetics/{tool}
 | {outputs, settings, data} | {count} | **0** |
 | ... | ... | **0** |
 
-{What "the same" means exactly and on which platform. Which rows can be reproduced from
-public data alone. Link to `docs/VALIDATION.md`.}
+{That the comparison is of the exact mode, and on which platform it holds. Which rows can
+be reproduced from public data alone. Link to `docs/VALIDATION.md`.}
+
+<a name="errors-that-are-fixed"></a>
+<details>
+<summary><b>Errors of {the original} that are fixed here</b></summary>
+
+{One short paragraph per error: what the original does, what {tool}_fast does by default,
+and in how many runs of the validation it changed the result. Then the speed-ups of the
+default mode that leave the original's path of operations, with the largest difference they
+cause. Close with: "`--exact` turns all of this off." Long form in `docs/{TOOL}_NOTES.md`.
+If no error was found, say so in one line and keep the section.}
+
+</details>
 
 <details>
 <summary><b>Commands and options</b></summary>
@@ -81,15 +99,16 @@ public data alone. Link to `docs/VALIDATION.md`.}
 <details>
 <summary><b>How it was validated</b></summary>
 
-{Data, configurations and result in one paragraph, and how to repeat it.}
+{Data, configurations and result in one paragraph, and how to repeat it. Behaviour of the
+original that is odd but intended, and reproduced.}
 
 </details>
 
 <details>
-<summary><b>Where it differs from {the original}</b></summary>
+<summary><b>Time and memory as the problem grows</b></summary>
 
-{Errors of the original that are corrected by default, the flag that reproduces the
-original, and behaviour that is reproduced on purpose. Link to `docs/{TOOL}_NOTES.md`.}
+{The scaling charts and the known hard cases (the MHC, a locus with hundreds of signals,
+the largest panel), and the size from which the gain is worth having.}
 
 </details>
 
@@ -123,11 +142,10 @@ The method is {method} by {authors}; please cite their papers, not this reposito
 
 ## More
 
-- [AGENTS.md](AGENTS.md): every command and option, compact, for people, scripts and AI agents
+- [AGENTS.md](AGENTS.md): every command and option, compact, for people, scripts and AI agents, and how to work on this repository
 - [docs/VALIDATION.md](docs/VALIDATION.md): how it was tested, and how to repeat it
 - [docs/DETAILS.md](docs/DETAILS.md): {what is in it}
-- Agent skill: [fast-genetics/skills](https://github.com/fast-genetics/skills)
-- [Contributing](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md), and how to report a result that differs from the original
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to report a result that differs from the original, and how to contribute
 
 Written by {who} under the direction of {whom}.
 ````
