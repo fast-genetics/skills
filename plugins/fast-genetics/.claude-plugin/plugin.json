@@ -1,6 +1,6 @@
 {
   "name": "fast-genetics",
-  "description": "Exact, faster drop-in replacements of statistical-genetics tools: an index of the tools (susie_fast for susieR::susie_rss, cojo_fast for GCTA-COJO) and the method for porting another tool",
+  "description": "The method for making an exact, faster drop-in replacement of a statistical-genetics tool, as susie_fast (susieR::susie_rss) and cojo_fast (GCTA-COJO) were made",
   "version": "2.0.0",
   "author": {
     "name": "fast-genetics"

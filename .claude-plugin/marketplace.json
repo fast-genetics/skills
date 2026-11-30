@@ -1,13 +1,13 @@
 {
   "name": "fast-genetics",
-  "description": "Skills for exact, faster drop-in replacements of statistical-genetics tools (susieR, GCTA-COJO, ...)",
+  "description": "The skill for making exact, faster drop-in replacements of statistical-genetics tools (susieR, GCTA-COJO, ...)",
   "owner": {
     "name": "fast-genetics"
   },
   "plugins": [
     {
       "name": "fast-genetics",
-      "description": "Tells the agent when to use susie_fast instead of susieR::susie_rss() and cojo_fast instead of GCTA-COJO, where to get them and their usage guides, and how to port another tool the same way",
+      "description": "The method for making an exact, faster drop-in replacement of a statistical-genetics tool, as susie_fast and cojo_fast were made",
       "source": "./plugins/fast-genetics",
       "category": "science",
       "homepage": "https://github.com/fast-genetics"
