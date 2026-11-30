@@ -254,6 +254,14 @@ original's licence.
 
 `CLAUDE.md` holds the one line `@AGENTS.md`, so that Claude Code loads the same guide.
 
+`AGENTS.md` is read by an agent that is already inside the repository. An agent working
+somewhere else learns that the tool exists from the
+[`fast-genetics` index skill](../fast-genetics/SKILL.md). Add one row for the tool there
+(what it replaces, when it pays off, the speed-up, the link to its `AGENTS.md`), the calls
+it replaces to the skill's `description`, a row to the README of `fast-genetics/skills`,
+and raise the plugin version. Do not write a usage skill for the tool: its usage is
+written once, in `AGENTS.md`.
+
 ## 11. What goes in the repository
 
 ```
@@ -296,6 +304,7 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Benchmarks: totals, the known hard cases, and scaling, on one stated machine
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts
+- [ ] The tool has its row in the `fast-genetics` index skill
 - [ ] A release exists; the binary and the container pass `selftest`
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
 - [ ] A row for the tool in the organisation's tables

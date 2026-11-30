@@ -6,7 +6,13 @@ organisation (`plugins/fast-genetics/skills/`), the organisation's rules for con
 
 * `plugins/fast-genetics/skills/port-tool/`: how a tool is made. Change the method here, and
   keep `CONTRIBUTING.md` and `references/README_TEMPLATE.md` in step with it.
-* `plugins/fast-genetics/skills/<tool>/`: when and how to use a tool.
+* `plugins/fast-genetics/skills/fast-genetics/`: the index of the tools, one row per tool
+  (what it replaces, when it pays off, where its `AGENTS.md` is). It is what tells an agent
+  working outside the tool's repository that the tool exists. A new tool adds a row here
+  and to the table of `README.md`, and its triggers to the skill's `description`; there is
+  no skill per tool.
+* How to run a tool is written in one place, the `AGENTS.md` of the tool's repository. Do
+  not repeat it here.
 * After a change to a skill, raise the version in `plugins/fast-genetics/.claude-plugin/plugin.json`.
 * The tools themselves are in their own repositories (`cojo_fast`, `susie_fast`); each has an
   `AGENTS.md`.

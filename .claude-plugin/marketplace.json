@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "fast-genetics",
-      "description": "Tells the agent when to use susie_fast instead of susieR::susie_rss() and cojo_fast instead of GCTA-COJO, how to install and run them, and how to port another tool the same way",
+      "description": "Tells the agent when to use susie_fast instead of susieR::susie_rss() and cojo_fast instead of GCTA-COJO, where to get them and their usage guides, and how to port another tool the same way",
       "source": "./plugins/fast-genetics",
       "category": "science",
       "homepage": "https://github.com/fast-genetics"

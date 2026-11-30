@@ -1,19 +1,25 @@
 # fast-genetics skills
 
 Agent skills for the [fast-genetics](https://github.com/fast-genetics) tools: exact, faster
-drop-in replacements of statistical-genetics software. Each skill costs the agent about 60
+drop-in replacements of statistical-genetics software. Each skill costs the agent about 100
 tokens of context until a task needs it.
 
-**Using a tool.** These tell an AI coding agent when to use a fast-genetics tool instead of
-the stock one, and how to install and run it.
+**Using a tool.** One skill is the index of the tools. It tells an AI coding agent that is
+working anywhere when to use a fast-genetics tool instead of the stock one and how to get
+it. How to run a tool is written once, in the `AGENTS.md` of the tool's repository, which the
+index links to.
 
-| Skill | Use instead of |
+| Skill | Use when |
 |---|---|
-| [`susie-fast`](plugins/fast-genetics/skills/susie-fast/SKILL.md) | `susieR::susie_rss()` and `plink2 --r-unphased` |
-| [`cojo-fast`](plugins/fast-genetics/skills/cojo-fast/SKILL.md) | GCTA-COJO (`gcta64 --cojo-*`) |
+| [`fast-genetics`](plugins/fast-genetics/skills/fast-genetics/SKILL.md) | about to run one of the tools below many times |
+
+| Tool | Use instead of | How to run it |
+|---|---|---|
+| `susie_fast` | `susieR::susie_rss()` and `plink2 --r-unphased` | [AGENTS.md](https://github.com/fast-genetics/susie_fast/blob/main/AGENTS.md) |
+| `cojo_fast` | GCTA-COJO (`gcta64 --cojo-*`) | [AGENTS.md](https://github.com/fast-genetics/cojo_fast/blob/main/AGENTS.md) |
 
 **Making a tool.** This one is the method the tools above were made with, for anyone who
-wants to port another tool.
+wants to port another tool. A new tool adds one row to the index, not a new skill.
 
 | Skill | Use when |
 |---|---|

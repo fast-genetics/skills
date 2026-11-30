@@ -47,7 +47,10 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    unpublished analyses: not in any commit, release file, container image, CI log, issue or
    pull request.
 9. **The uniform README, `AGENTS.md` and repository layout**
-   ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
+   ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)),
+   and a row in the
+   [index skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/fast-genetics/SKILL.md),
+   which is how agents find the tool.
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
 directed the work: that person answers for it.
