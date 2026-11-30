@@ -249,8 +249,11 @@ original's licence.
    the rule that a change to a code path that affects results comes with the validation
    rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
    case; a link to `CONTRIBUTING.md`.
-   It ends with the section "Where the work is tracked" (the board, and that all issues
-   are filed in `fast-genetics/skills`), copied from a model repository.
+   It ends with the sections "What must never be written here" (the privacy rule of step
+   11, as what a session looks for before every commit, issue and pull request) and "Where
+   the work is tracked" (the board, and that all issues are filed in `fast-genetics/skills`),
+   both copied from a model repository. `AGENTS.md` is the file every session in the
+   repository reads, so the rule has to be there and not only in this skill.
 
 `CLAUDE.md` holds the one line `@AGENTS.md`, so that Claude Code loads the same guide.
 
@@ -299,7 +302,7 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Public campaign reproducible from `validation/` with public data only
 - [ ] Benchmarks: totals, the known hard cases, and scaling, on one stated machine
 - [ ] README follows the template, with the folded section on the errors that are fixed
-- [ ] `AGENTS.md` has both parts
+- [ ] `AGENTS.md` has both parts and the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
 - [ ] A release exists; the binary and the container pass `selftest`
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
