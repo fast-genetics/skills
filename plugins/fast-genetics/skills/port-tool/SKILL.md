@@ -249,12 +249,17 @@ original's licence.
    the rule that a change to a code path that affects results comes with the validation
    rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
    case; a link to `CONTRIBUTING.md`.
+   It ends with the section "Where the work is tracked" (the board, and that all issues
+   are filed in `fast-genetics/skills`), copied from a model repository.
+
+`CLAUDE.md` holds the one line `@AGENTS.md`, so that Claude Code loads the same guide.
 
 ## 11. What goes in the repository
 
 ```
 README.md             the template in references/README_TEMPLATE.md
 AGENTS.md             using the tool, and improving the repository
+CLAUDE.md             the line @AGENTS.md
 CONTRIBUTING.md       three lines pointing to the organisation's rules
 THIRD_PARTY.md        notices of the code that was followed
 LICENSE               GPL-3.0-or-later unless step 2 says otherwise
