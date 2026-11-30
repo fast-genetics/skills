@@ -254,6 +254,10 @@ original's licence.
 
 `CLAUDE.md` holds the one line `@AGENTS.md`, so that Claude Code loads the same guide.
 
+There is no agent skill for using a tool: its usage is written once, in `AGENTS.md`. Add a
+row for the tool to the table in the README of `fast-genetics/skills` and to the
+organisation's profile, nothing else.
+
 ## 11. What goes in the repository
 
 ```
@@ -296,6 +300,7 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Benchmarks: totals, the known hard cases, and scaling, on one stated machine
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts
+- [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
 - [ ] A release exists; the binary and the container pass `selftest`
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
 - [ ] A row for the tool in the organisation's tables

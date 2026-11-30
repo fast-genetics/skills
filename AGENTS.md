@@ -1,12 +1,14 @@
 # fast-genetics/skills (notes for AI agents)
 
-This repository holds the agent skills of the [fast-genetics](https://github.com/fast-genetics)
+This repository holds the agent skill of the [fast-genetics](https://github.com/fast-genetics)
 organisation (`plugins/fast-genetics/skills/`), the organisation's rules for contributions
 (`CONTRIBUTING.md`), and all of its issues.
 
 * `plugins/fast-genetics/skills/port-tool/`: how a tool is made. Change the method here, and
   keep `CONTRIBUTING.md` and `references/README_TEMPLATE.md` in step with it.
-* `plugins/fast-genetics/skills/<tool>/`: when and how to use a tool.
+* There is no skill for using a tool, and none is to be added. How to use a tool is written
+  in one place, the `AGENTS.md` of the tool's repository. A new tool adds a row to the table
+  of `README.md` here, nothing else.
 * After a change to a skill, raise the version in `plugins/fast-genetics/.claude-plugin/plugin.json`.
 * The tools themselves are in their own repositories (`cojo_fast`, `susie_fast`); each has an
   `AGENTS.md`.
