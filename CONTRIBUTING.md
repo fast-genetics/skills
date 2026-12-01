@@ -27,26 +27,30 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    from the paper. Closed binaries are never decompiled.
 2. **The original is pinned.** Version, build and dependencies, available as a container.
 3. **An exact mode that reproduces the original.** Identical output (files byte for byte,
-   or returned numbers bit for bit; for random methods, identical for the same seed), on a
-   stated platform, errors of the original included. There is no tolerance.
-4. **An improved mode, the default,** with the original's errors corrected and any
+   or returned numbers bit for bit; for random methods, identical for the same seed) on
+   Linux x86-64, the reference platform, errors of the original included. There is no
+   tolerance there.
+4. **Native builds for macOS (Apple silicon), Windows and Linux arm64,** whose results agree
+   with the reference platform within the tolerance of the skill (1e-9, and the same
+   discrete results), or are identical; the README says which.
+5. **An improved mode, the default,** with the original's errors corrected and any
    speed-ups that leave the original's path of operations. It is checked against the exact
    mode, and every difference is counted and explained.
-5. **Validated on public data.** The numbers in the README can be reproduced by anyone from
+6. **Validated on public data.** The numbers in the README can be reproduced by anyone from
    the scripts in `validation/` and data that can be downloaded. As a guide: thousands of
    real regions or runs from at least two public sources, every option of the ported code
    path, the known hard regions, and damaged or unusual input. Runs on private data may be
    reported in addition, marked as such.
-6. **A small set runs in CI.** Bundled synthetic cases against stored results of the
-   original, without the original installed.
-7. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
+7. **A small set runs in CI.** Bundled synthetic cases against stored results of the
+   original, without the original installed, within the tool's budget of CI minutes.
+8. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
    the validation, the known hard cases, and how the gain grows with the size of the
    problem, including where the original is good enough.
-8. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
+9. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
    from restricted-access data, no cluster or cloud paths, no credentials, no details of
    unpublished analyses: not in any commit, release file, container image, CI log, issue or
    pull request.
-9. **The uniform README, `AGENTS.md` and repository layout**
+10. **The uniform README, `AGENTS.md` and repository layout**
    ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who

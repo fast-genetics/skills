@@ -26,13 +26,13 @@ Rules:
 <p align="center">
   <a href="https://github.com/fast-genetics/{tool}_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/{tool}_fast?color=2a78d6"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-2a78d6"></a>
-  <a href="#install"><img alt="platform" src="https://img.shields.io/badge/platform-Linux%20x86--64-59636e"></a>
+  <a href="#install"><img alt="platform" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-59636e"></a>
   <a href="docs/VALIDATION.md"><img alt="validated" src="https://img.shields.io/badge/validated-{count}%20{runs}%20identical-1baf7a"></a>
 </p>
 
 | {N}× | 0 of {count} | 1 file |
 |:---:|:---:|:---:|
-| less {CPU time} {for what} | {runs} differ from {the original and its version} | no dependencies, Linux x86-64 |
+| less {CPU time} {for what} | {runs} differ from {the original and its version} | no dependencies, Linux, macOS, Windows |
 
 {What this is, in two to four sentences: what was rewritten, that the method is unchanged,
 why the output is the same, and when the original is the better choice.}
@@ -51,9 +51,20 @@ curl -L -o {tool}_fast https://github.com/fast-genetics/{tool}_fast/releases/lat
 chmod +x {tool}_fast && ./{tool}_fast selftest
 ```
 
-One file, nothing else to install. Linux on Intel or AMD, glibc 2.17 or newer. On other
-systems use the container: `apptainer pull docker://ghcr.io/fast-genetics/{tool}_fast:latest`
-(or `docker run ghcr.io/fast-genetics/{tool}_fast:latest`). From source: `./build.sh`.
+One file, nothing else to install. For other systems replace the last part of the address:
+
+| System | File | Results |
+|---|---|---|
+| Linux, Intel or AMD (glibc 2.17 or newer) | `{tool}_fast-x86_64-linux` | identical to {the original} (the reference platform) |
+| Linux, arm64 (glibc 2.17 or newer) | `{tool}_fast-aarch64-linux` | {identical / within 1e-9 of the reference, same {discrete results}} |
+| macOS 11 or newer, Apple silicon | `{tool}_fast-arm64-macos` | {identical / within 1e-9 of the reference, same {discrete results}} |
+| Windows 10 or newer, x86-64 | `{tool}_fast-x86_64-windows.exe` | {identical / within 1e-9 of the reference, same {discrete results}} |
+
+`selftest` says which of the two it checked. On macOS, a file downloaded with a browser
+first needs `xattr -d com.apple.quarantine {tool}_fast`. Containers:
+`apptainer pull docker://ghcr.io/fast-genetics/{tool}_fast:latest` (or
+`docker run ghcr.io/fast-genetics/{tool}_fast:latest`), or the `.sif` file of the release.
+From source: `./build.sh`.
 
 ## Quick start
 
@@ -74,8 +85,9 @@ By default {tool}_fast runs with the corrections listed under
 | {outputs, settings, data} | {count} | **0** |
 | ... | ... | **0** |
 
-{That the comparison is of the exact mode, and on which platform it holds. Which rows can
-be reproduced from public data alone. Link to `docs/VALIDATION.md`.}
+{That the comparison is of the exact mode on Linux x86-64, the reference platform, and how
+the other platforms compare with it (identical, or within the tolerance). Which rows can be
+reproduced from public data alone. Link to `docs/VALIDATION.md`.}
 
 <a name="errors-that-are-fixed"></a>
 <details>
