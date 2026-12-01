@@ -93,7 +93,39 @@ BLAS on the same machine"), and the README says so and gives the size of the ori
 own run-to-run differences.
 
 A tool for which no platform gives identical results is not a fast-genetics tool. Do not
-replace identity by a tolerance.
+replace identity by a tolerance on the reference platform.
+
+### The reference platform and the other platforms
+
+**Linux x86-64 is the reference platform.** There the exact mode is identical to the
+original, as above. Every tool is also built natively for **macOS on Apple silicon (arm64),
+Windows x86-64 and Linux arm64**. On these the results are compared with the results of the
+reference platform, within a tolerance:
+
+| What | Rule on a platform that is not the reference |
+|---|---|
+| Discrete results: selected variants, credible sets and their members, significance calls, convergence, iteration counts, statuses, error messages and exit statuses, row order, which values are NA | identical |
+| Numbers on a bounded scale: PIPs, alpha, coverage, purity, correlations, frequencies | absolute difference at most 1e-9 |
+| Every other reported number: effects, standard errors, ELBO, log Bayes factors, p-values | relative difference at most 1e-9 (`abs(x - ref) <= 1e-9 * max(abs(ref), s)`, where `s` is a scale stated per column, so that values near zero are not compared to the last digit) |
+
+Each tool states, in `docs/VALIDATION.md`, which output columns follow which rule and the
+scale of each. A discrete result decided by a near-tie (a purity within 1e-9 of
+`--min-abs-corr`, a change of the ELBO within 1e-9 of `--tol`) could legitimately go the
+other way on another platform; the bundled cases are chosen so that none of their decisions
+is that close, and the test checks the margin on the reference platform.
+
+Why not identical everywhere: the original's own last digits differ between platforms. The
+C maths library (`exp`, `log`, `pow`) is another one on each system; `long double` is 80
+bits on x86-64 and 64 bits on Apple silicon (128 bits, in software, on Linux arm64), so R's
+long-double sums give other bits there. Identity on another platform would need a second
+validation against the original run on that platform, and the original is often not
+available there at all.
+
+A platform may still be identical to the reference: where the port carries a portable
+path that gives the reference's bits (software 80-bit sums, a port of the maths functions
+used), and the bundled cases and a sample of the public campaign come out bit-identical to
+the reference results, the README lists it as identical. Otherwise it is listed as "within
+1e-9".
 
 ## 4. Build the answer key before the port
 
@@ -102,7 +134,9 @@ made it. It has three tiers, and the first two are required:
 
 1. **Bundled.** Small synthetic data made by a deterministic script, and the original's
    stored results on it. Runs in seconds in `cargo test` and in CI, without the original
-   installed. A `selftest` command of the binary runs a subset.
+   installed. A `selftest` command of the binary runs a subset. Both run on every platform
+   of step 3: on the reference platform they ask for identity, elsewhere they apply the
+   tolerance, and `selftest` prints which of the two it checked.
 2. **Public campaign.** Real data that anyone can download (1000 Genomes 30x, the eQTL
    Catalogue, the GWAS Catalog and the like), with scripts in `validation/` that download
    it, run the original and the port, and compare. This is what the README's numbers must
@@ -135,6 +169,14 @@ first difference of a run is reported with its position.
   that an existing command or call needs one word changed.
 * An option that is not ported stops the program with a message. Nothing is ignored
   silently.
+* No code that only builds on x86-64 without a portable path. Inline assembly (`asm!`, the
+  x87 instructions behind R's long-double sums) and vector instructions
+  (`std::arch::x86_64`, AVX2, BMI2) sit behind `#[cfg(target_arch = "x86_64")]`, with a
+  portable Rust path next to them. A portable path for vector code gives the same bits
+  (it is the plain path of step 6). A portable path for what the hardware computes
+  differently (x87 long double) gives the reference's bits if it emulates it, and is within
+  the tolerance above if not. The bundled tests run the portable paths on x86-64 too, behind
+  a switch, so that CI on Linux x86-64 checks them without a macOS runner.
 * Reproduce the original's errors too. Each one found is written down for step 7, not
   fixed here.
 * When a run differs, find the first number that differs and compare the intermediate
@@ -210,35 +252,108 @@ documented.
 
 ## 9. Continuous integration, releases and containers
 
-Copy `.github/workflows/ci.yml` and `release.yml`, `container/` and `build.sh` from a model
-repository and change the tool's name.
+Copy [references/ci.yml](references/ci.yml) and [references/release.yml](references/release.yml)
+to `.github/workflows/`, and `container/` and `build.sh` from a model repository, and replace
+the tool's name.
 
-* **CI** (`ci.yml`, on every push and pull request): build, `selftest`, and the bundled
-  cases against the stored results of the original. It is small, and it is required: it is
-  what allows a change to be merged without a person rereading it, and it shows any
-  visitor that the claim still holds.
-* **Release** (`release.yml`, on a version tag `v1.2.3`): runs the tests, builds the
-  binary on an old glibc (manylinux2014) so that it runs on practically every Linux, runs
-  `selftest` on it, attaches it with its checksum to a GitHub release, and pushes the
-  container image `ghcr.io/fast-genetics/<tool>:<version>` and `:latest`.
-* **Containers.** One Docker image serves both Docker and Apptainer / Singularity
-  (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest`); no separate Singularity
-  build is published. `container/<tool>.def` is kept for clusters that must build from
-  source.
+### CI and releases
+
+* **CI** (`ci.yml`, on a push to `main`, on every pull request, and on demand): one job on
+  Linux x86-64 with the secret scan, the build, `selftest`, and the bundled cases against the
+  stored results of the original. It is small, and it is required: it is what allows a
+  change to be merged without a person rereading it, and it shows any visitor that the claim
+  still holds. A branch without a pull request is tested on demand (the command is at the
+  top of `ci.yml`).
+* **Release** (`release.yml`, on a version tag `v1.2.3`): builds the binary natively on the
+  four platforms of step 3 and runs the bundled cases and `selftest` on each, then attaches
+  the binaries with their checksums to a GitHub release and pushes the Docker image.
+
+  | Release file | Built on | Runs on |
+  |---|---|---|
+  | `<tool>-x86_64-linux` | manylinux2014 | Linux x86-64, glibc 2.17 or newer (the reference platform) |
+  | `<tool>-aarch64-linux` | manylinux2014, arm64 runner | Linux arm64, glibc 2.17 or newer |
+  | `<tool>-arm64-macos` | macOS 14 runner | macOS 11 or newer on Apple silicon |
+  | `<tool>-x86_64-windows.exe` | Windows runner | Windows 10 or newer, x86-64 |
+
+  Started by hand (Actions tab, or the command at the top of `release.yml`), the same
+  workflow builds and tests on all four platforms and publishes nothing. Run it before
+  tagging a change that touches platform-specific code.
+* The macOS binary is not signed. Downloaded with `curl` it runs as it is; downloaded with a
+  browser, macOS blocks it until `xattr -d com.apple.quarantine <tool>-arm64-macos`. The
+  README says so.
+* Nothing in CI may need restricted data or a secret other than the built-in token.
+
+### Containers
+
+* **The Docker image** `ghcr.io/fast-genetics/<tool>:<version>` and `:latest` is built and
+  pushed by `release.yml`. It needs only the built-in token, and the image is built from the
+  tagged source where anyone can see it. It serves Docker and Apptainer alike
+  (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest`).
+* **The Apptainer image** is built locally, not in a GitHub Action: Apptainer is not on the
+  runners, and the people who use the image are on clusters that have it. Build it from a
+  clean checkout of the tag, check it, and attach it to the release of that version:
+
+  ```bash
+  git worktree add ../<tool>-v1.2.3 v1.2.3 && cd ../<tool>-v1.2.3
+  apptainer build <tool>-1.2.3-x86_64.sif container/<tool>.def
+  apptainer run <tool>-1.2.3-x86_64.sif selftest
+  apptainer inspect --all <tool>-1.2.3-x86_64.sif     # read it: no paths, user or host names
+  sha256sum <tool>-1.2.3-x86_64.sif > <tool>-1.2.3-x86_64.sif.sha256
+  gh release upload v1.2.3 <tool>-1.2.3-x86_64.sif <tool>-1.2.3-x86_64.sif.sha256
+  ```
+
+  Apptainer 1.1 or newer builds without root where the machine allows user namespaces (most
+  Linux workstations and many clusters; where it does not, use another machine, not root).
+  The image is kept as a file of the GitHub release of its version, and nowhere else: a
+  local copy is a cache and may be deleted. A release file can be at most 2 GiB.
+* **The container of the original** (step 3) is built locally the same way, from
+  `container/original/`, and kept as a file of a release of its own in the tool's
+  repository, tagged `original-<name>-<version>` (for example `original-susieR-0.14.2`) and
+  created with `gh release create original-<name>-<version> --latest=false`, so that
+  `releases/latest` stays the tool. Publish the image only if the original's licence allows
+  redistributing it: under the GPL the release notes link the source of that exact version;
+  under MIT, BSD or Apache the notices are in the image; under terms that do not allow it,
+  publish the recipe only. Keep it under 2 GiB by leaving compilers out of its final stage.
+* `container/<tool>.def` stays in the repository for clusters that must build from source.
 * **Visibility.** While a repository is private, its release files and its image can only
   be fetched by members, so the install commands of the README do not work for anyone
   else. When the repository is made public the releases become public with it; the
   container image does not: set the package's visibility to public once, in the package's
   settings on GitHub.
-* Nothing in CI may need restricted data or a secret other than the built-in token.
+
+### CI minutes
+
+While the repositories are private, the organisation has 2,000 free Actions minutes a month
+for all of them together. Every job is billed in whole minutes, rounded up, and multiplied
+by its runner: Linux 1, Windows 2, macOS 10. Once a repository is public its runs on
+standard runners are free; the rules below stay, because they also keep runs short.
+
+* **Budget: 300 billed minutes per tool and month.** As measured on the model repositories,
+  a CI run costs 2 to 3 billed minutes; a release on four platforms is estimated at 60 to
+  80, most of it the macOS job. 300 is about 60 CI runs and two releases. Four tools at 300
+  leave two fifths of the organisation's minutes for the rest.
+* What the templates do to stay within it, and what a change to them must keep: push runs
+  only on `main`, so that a pull request is tested once and not twice; a newer push cancels
+  the run in progress; one CI job and not several, since each is rounded up; the Rust build
+  is cached; every job has a `timeout-minutes`; the macOS, Windows and arm64 builds run
+  only on a tag or by hand, never on a push, a pull request or a schedule.
+* Push a piece of work when it is done, not after every commit: each push to a pull request
+  is a run.
+* **Check** the minutes of a tool with
+  [references/ci_minutes.sh](references/ci_minutes.sh) (`ci_minutes.sh fast-genetics/<tool>`
+  for this month, `... 2026-11` for another; it needs `gh` and read access), at every
+  release and whenever a month looks busy. The organisation's total is on GitHub, in the
+  organisation's Settings, Billing and licensing, Usage (owners only). A tool over its
+  budget finds the cause before it runs more.
 
 ## 10. README and AGENTS.md
 
 `README.md` follows [references/README_TEMPLATE.md](references/README_TEMPLATE.md). In
 order, it says: what this is and what it replaces; how it is better (three numbers and one
-chart); how to install and run it; whether it is really the same (the validation table);
-then, folded, the errors of the original that are fixed, the other details, and the
-original's licence.
+chart); how to install and run it on each platform; whether it is really the same (the
+validation table, with which platforms are identical to the original and which are within
+the tolerance of step 3); then, folded, the errors of the original that are fixed, the
+other details, and the original's licence.
 
 `AGENTS.md` is the one compact guide for scripts and AI agents, in two parts:
 
@@ -276,7 +391,7 @@ validation/           scripts of the public campaign; validation/public for its 
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
 docs/<TOOL>_NOTES.md  the errors of the original, and what else was learned about it
 docs/img/             the charts of the README, light and dark
-container/            Dockerfile and Apptainer definition
+container/            Dockerfile and Apptainer definition; container/original/ for the original
 .github/              workflows (ci.yml, release.yml) and the issue forms
 ```
 
@@ -296,7 +411,9 @@ files, the container image and the texts of issues and pull requests for these.
 
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
 - [ ] Original pinned (version, build, dependencies) and available as a container
-- [ ] Exact mode identical to the original on the whole answer key; the platform stated
+- [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
+- [ ] Native binaries for Linux arm64, macOS arm64 and Windows x86-64 pass the bundled
+      cases within the tolerance; the README says which platforms are identical
 - [ ] Improved mode compared with the exact mode; every difference counted and explained
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
@@ -304,6 +421,9 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts and the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
-- [ ] A release exists; the binary and the container pass `selftest`
+- [ ] A release exists with the four binaries and the Apptainer image; each binary and the
+      Docker image pass `selftest`
+- [ ] The workflows are the templates of `references/`; the tool's CI minutes are within
+      budget (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
 - [ ] A row for the tool in the organisation's tables
