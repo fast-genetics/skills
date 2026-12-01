@@ -239,8 +239,33 @@ documented.
 
 ## 8. Benchmark
 
-* Same machine, same input, one thread unless stated; wall time, CPU time and peak memory.
-  Both modes.
+* **What is recorded.** For every run of the original and of the tool, on the same machine
+  and the same input, one thread each unless stated: CPU time (user plus system), wall time
+  and peak memory. Both modes.
+* **CPU time is what is compared.** The headline number, the ratios, the totals and the
+  charts are in CPU time. Wall time and peak memory stand beside it in the tables. The
+  reasons:
+  * Wall time also counts waiting: for a network file system, and for whatever else runs on
+    the machine. The original and the tool do not wait equally. An original that reads a
+    whole genotype file for every run waits for storage far longer than a tool that reads
+    only the variants the run needs, so on shared storage wall time overstates the gain, by
+    an amount that belongs to the storage and not to the two programs. (Measured: with four
+    runs side by side on a network share, GCTA spent about half of its wall time waiting.)
+  * CPU time is the work that was done. It is nearly the same on an idle and on a busy
+    machine, on a local disk and on a share, so the next person can repeat the number.
+  * Core hours are what a cluster charges and what an estimate of energy use (Green
+    Algorithms) is computed from.
+* **When wall time may lead.** Only if the inputs were on a local disk or in the file cache
+  and nothing else ran on the machine, and the page says so. For a run with several threads
+  give both: CPU time summed over the threads is what the run costs, wall time is what the
+  user waits.
+* **Runs side by side.** Benchmark runs may share a machine if every program uses one
+  thread, there is a free core for every run, and the runs together fit in memory with room
+  to spare; a run that needs a large share of the memory runs alone, and nothing runs beside
+  a run with several threads. Peak memory of a run is not affected by its neighbours.
+* **Say how it was measured.** `docs/BENCHMARKS.md` names the machine (CPU model, cores,
+  memory), where the data were (local disk or network share), and how many runs were made at
+  once.
 * **Totals:** the whole validation campaign, not the best ratio.
 * **Known hard cases:** the regions people dread (the MHC, a locus with hundreds of
   signals, the largest reference panel), by name.
@@ -417,7 +442,8 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Improved mode compared with the exact mode; every difference counted and explained
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
-- [ ] Benchmarks: totals, the known hard cases, and scaling, on one stated machine
+- [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
+      time and peak memory beside it; machine, storage and runs at once are stated
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts and the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile

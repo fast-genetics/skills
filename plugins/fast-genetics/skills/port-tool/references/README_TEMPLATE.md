@@ -21,7 +21,7 @@ Rules:
 ````markdown
 <h1 align="center">{tool}_fast</h1>
 
-<p align="center"><b>{What it does, in the words of the original's users}.<br>{The original}'s {numbers / output files}, {bit for bit / byte for byte}, at {N}× less {CPU time}.</b></p>
+<p align="center"><b>{What it does, in the words of the original's users}.<br>{The original}'s {numbers / output files}, {bit for bit / byte for byte}, at {N}× less CPU time.</b></p>
 
 <p align="center">
   <a href="https://github.com/fast-genetics/{tool}_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/{tool}_fast?color=2a78d6"></a>
@@ -32,7 +32,7 @@ Rules:
 
 | {N}× | 0 of {count} | 1 file |
 |:---:|:---:|:---:|
-| less {CPU time} {for what} | {runs} differ from {the original and its version} | no dependencies, Linux, macOS, Windows |
+| less CPU time {for what} | {runs} differ from {the original and its version} | no dependencies, Linux, macOS, Windows |
 
 {What this is, in two to four sentences: what was rewritten, that the method is unchanged,
 why the output is the same, and when the original is the better choice.}
