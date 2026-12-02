@@ -48,7 +48,7 @@ jobs:
             os: ubuntu-24.04-arm
             image: quay.io/pypa/manylinux2014_aarch64
           - platform: arm64-macos
-            os: macos-14
+            os: macos-15
           - platform: x86_64-windows
             os: windows-latest
             ext: .exe

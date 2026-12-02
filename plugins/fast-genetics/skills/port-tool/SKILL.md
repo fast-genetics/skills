@@ -29,8 +29,8 @@ Every tool has two modes in one program:
 | **Exact** | The original, operation for operation, errors included. Its output is the original's output | Against the original: identical |
 | **Improved** (the default) | The exact mode, plus the corrections of the original's errors and the speed-ups that leave the original's path of operations | Against the exact mode: every difference counted and explained |
 
-A user who must reproduce a published analysis runs the exact mode (`--exact`; cojo_fast
-calls it `--gcta-compat`). Everyone else gets the improved mode.
+A user who must reproduce a published analysis runs the exact mode (`--exact`). Everyone
+else gets the improved mode.
 
 Model repositories: [cojo_fast](https://github.com/fast-genetics/cojo_fast) (a command-line
 program) and [susie_fast](https://github.com/fast-genetics/susie_fast) (an R function).
