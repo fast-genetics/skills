@@ -4,6 +4,11 @@ fast-genetics holds faster drop-in replacements of statistical-genetics tools th
 original's results. Contributions are welcome: a result that differs from the original, a
 fix, a tool you would like to see, or a tool of your own.
 
+The aim: established, trusted tools made cheap enough to run, and documented well enough,
+that people and AI agents can do analyses that were too costly before. Identity with the
+original is the means: it is what makes a faster tool trustworthy without anyone having to
+validate the method again.
+
 ## Report a result that differs from the original
 
 This is the most useful report there is. Open an "Output differs from the original" issue in
@@ -16,6 +21,19 @@ number differs.
 Open a "Propose a tool" issue. A good target is widely used, costs enough to hurt, has room
 to be faster, is not already ported by someone else, and has a licence that allows it.
 
+* **Scope is the user's goal, not one function.** Propose what someone who sets out to do
+  the analysis needs from start to end, in one tool (for Mendelian randomisation: clumping,
+  harmonisation, the estimators and the sensitivity tests), and list what is out of scope
+  and why.
+* **Estimate the cost of identity.** Not only whether the results can be reproduced exactly,
+  but what they rest on (the language's runtime, random numbers, numerical libraries, the C
+  library), how much of that already exists in the organisation's other tools or its shared
+  library, and the work left, per part and in total.
+* **A point to stop and decide.** The proposal states a factor (2 unless it says otherwise).
+  When the work on a part or on the whole exceeds its estimate by that factor, the work stops
+  and the scope is decided again in the issue: go on with a new estimate, narrow the scope,
+  or give up the target.
+
 ## Add a tool
 
 The method is written down in the
@@ -27,31 +45,39 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    from the paper. Closed binaries are never decompiled.
 2. **The original is pinned.** Version, build and dependencies, available as a container.
 3. **An exact mode that reproduces the original.** Identical output (files byte for byte,
-   or returned numbers bit for bit; for random methods, identical for the same seed) on
-   Linux x86-64, the reference platform, errors of the original included. There is no
+   or returned numbers bit for bit) on Linux x86-64, the reference platform, errors of the
+   original included (for random methods, for the same seed; see point 6). There is no
    tolerance there.
 4. **Native builds for macOS (Apple silicon), Windows and Linux arm64,** whose results agree
-   with the reference platform within the tolerance of the skill (1e-9, and the same
-   discrete results), or are identical; the README says which.
+   with the reference platform within the stated and tested tolerance of the skill (1e-9,
+   and the same discrete results), or are identical; the README says which. This, with
+   point 3, is the whole rule on identity: identical on the reference platform, a stated
+   and tested tolerance elsewhere.
 5. **An improved mode, the default,** with the original's errors corrected and any
    speed-ups that leave the original's path of operations. It is checked against the exact
    mode, and every difference is counted and explained.
-6. **Validated on public data.** The numbers in the README can be reproduced by anyone from
+6. **Random methods.** The exact mode is identical for the same seed: that is the proof that
+   the port is right, since no tolerance can check a random result. The default mode may
+   draw differently (for example one stream per pair or region, so that results do not
+   depend on threads or batch order); the README says what it promises (same generator and
+   distributions, reproducible for the same seed, not the original's draws), and
+   `docs/VALIDATION.md` compares its results with the exact mode over many seeds.
+7. **Validated on public data.** The numbers in the README can be reproduced by anyone from
    the scripts in `validation/` and data that can be downloaded. As a guide: thousands of
-   real regions or runs from at least two public sources, every option of the ported code
-   path, the known hard regions, and damaged or unusual input. Runs on private data may be
+   real regions or runs from at least two public sources, every function and option in
+   scope, the known hard regions, and damaged or unusual input. Runs on private data may be
    reported in addition, marked as such.
-7. **A small set runs in CI.** Bundled synthetic cases against stored results of the
+8. **A small set runs in CI.** Bundled synthetic cases against stored results of the
    original, without the original installed, within the tool's budget of CI minutes.
-8. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
+9. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
    the validation, the known hard cases, and how the gain grows with the size of the
    problem, including where the original is good enough.
-9. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
-   from restricted-access data, no cluster or cloud paths, no credentials, no details of
-   unpublished analyses: not in any commit, release file, container image, CI log, issue or
-   pull request.
-10. **The uniform README, `AGENTS.md` and repository layout**
-   ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
+10. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
+    from restricted-access data, no cluster or cloud paths, no credentials, no details of
+    unpublished analyses: not in any commit, release file, container image, CI log, issue or
+    pull request.
+11. **The uniform README, `AGENTS.md` and repository layout**
+    ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
 directed the work: that person answers for it.

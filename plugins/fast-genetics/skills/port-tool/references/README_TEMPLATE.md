@@ -89,6 +89,11 @@ By default {tool}_fast runs with the corrections listed under
 the other platforms compare with it (identical, or within the tolerance). Which rows can be
 reproduced from public data alone. Link to `docs/VALIDATION.md`.}
 
+{Only for a method that draws random numbers: the exact mode is identical for the same seed;
+what the default mode promises about its random numbers (same generator and distributions,
+reproducible whatever the threads or the batch, not the original's draws) and how it was
+compared with the exact mode.}
+
 <a name="errors-that-are-fixed"></a>
 <details>
 <summary><b>Errors of {the original} that are fixed here</b></summary>
@@ -134,7 +139,7 @@ the largest panel), and the size from which the gain is worth having.}
 <details>
 <summary><b>Limitations</b></summary>
 
-{Platform, input formats, what of the original is not covered, memory.}
+{Platform, input formats, memory. What of the original is out of scope, and why.}
 
 </details>
 

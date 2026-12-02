@@ -2,11 +2,22 @@ name: Propose a tool
 description: Suggest an existing tool that deserves a faster drop-in replacement
 labels: [tool-proposal]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        The aim of fast-genetics: established, trusted tools made cheap enough to run, and documented well enough, that people and AI agents can do analyses that were too costly before. Identity with the original is the means: it makes a faster tool trustworthy without validating the method again. The method is the [port-tool skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/SKILL.md); its step 1 explains the questions below.
   - type: input
     id: tool
     attributes:
-      label: Tool and the part of it people run at scale
-      placeholder: "e.g. coloc: coloc.abf() and coloc.susie()"
+      label: Tool, and the analysis people run it for
+      placeholder: "e.g. coloc: colocalisation of a GWAS and many QTL traits"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, from start to end
+      description: What someone who sets out to do this analysis needs, in one tool (for Mendelian randomisation clumping, harmonisation, the estimators, the sensitivity tests). Then what is out of scope, and why (a web service, plots, another package with its own licence, cannot be reproduced exactly, nobody runs it at scale).
     validations:
       required: true
   - type: textarea
@@ -46,6 +57,7 @@ body:
     id: random
     attributes:
       label: Are the results deterministic?
+      description: For a random method the exact mode must be identical for the same seed, which needs the original's generator and sampling routines ported.
       options:
         - "Yes"
         - Random, with a seed
@@ -53,6 +65,18 @@ body:
         - Not sure
     validations:
       required: true
+  - type: textarea
+    id: identity
+    attributes:
+      label: What would identity cost?
+      description: What the results rest on beyond the original's own code (the language's runtime, such as R's long-double sums, lm, optim or density; random numbers; BLAS, LAPACK or other numerical libraries; the C maths library), what of it already exists in another fast-genetics tool or the shared library, and what is left to port.
+    validations:
+      required: true
+  - type: textarea
+    id: estimate
+    attributes:
+      label: Estimate, and the point to stop
+      description: The work per part and in total, and the factor by which it may be exceeded before the work stops for a decision on scope in this issue (2 unless you say otherwise). "Not known yet" is an answer; it is then filled in before work on the port starts.
   - type: checkboxes
     id: help
     attributes:

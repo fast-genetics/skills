@@ -1,14 +1,26 @@
 ---
 name: port-tool
-description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers choosing the target, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
+description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, estimating the cost of identity, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
 ---
 
 # Porting a tool to fast-genetics
+
+**The aim.** Established, trusted tools made cheap enough to run, and documented well enough,
+that people and AI agents can do analyses that were too costly before. Identity with the
+original is the means, not the aim: it is what makes a faster tool trustworthy without anyone
+having to validate the method again. Every rule below serves one of the two: the analysis
+becomes affordable, and its results can be trusted as the original's are.
 
 A fast-genetics tool does what an existing tool does, reproduces the results the existing
 tool gives, and costs much less to run. It does not change the method. The original's
 output on the same input is the answer key, so the port can be checked by comparison and
 the only new claims are time and memory.
+
+**Identity and platforms, once.** On the reference platform, Linux x86-64, the exact mode is
+identical to the original, with no tolerance. On the other platforms (macOS on Apple silicon,
+Windows x86-64, Linux arm64) it agrees with the reference platform's results within a stated
+and tested tolerance, or is identical. Step 3 gives the rules; nothing else in this skill
+changes them.
 
 Every tool has two modes in one program:
 
@@ -39,14 +51,60 @@ A target is worth porting when all of these hold. Write the answers down in the 
 | Is there headroom? | R, Python, Perl, or C++ that rereads its input and recomputes for every call |
 | Is it already done? | Search GitHub, crates.io, PyPI and bioRxiv for existing fast ports first |
 | Can it be reproduced exactly? | Deterministic, or random with a seed whose generator can be ported |
+| What does identity cost? | Little of what the results rest on is left to port (see below) |
 | May it be ported? | See step 2 |
 
 Poor targets: tools already written for speed by specialists (PLINK, bcftools, REGENIE),
 tools whose pain is a web service or data access and not computation, and tools whose
 results cannot be reproduced exactly (see step 3).
 
-Port one code path, not the whole package: the function or module people run at scale
-(`susie_rss()`, not all of susieR; COJO, not all of GCTA). List what is out of scope.
+### Scope is the user's goal, not one function
+
+Package what someone who sets out to do the analysis needs from start to end, in one tool,
+so that the whole analysis becomes cheap and not one step of it. For fine-mapping that is
+the LD matrix and the fit (`susie_fast ld` and `finemap`); for conditional analysis the
+panel, the selection and the joint fit (COJO, not all of GCTA); for Mendelian randomisation
+clumping, harmonisation, the estimators and the sensitivity tests. A step that costs little
+in the original belongs in the tool when the analysis cannot be done without it: a user who
+has to go back to the original for one step has gained little.
+
+Write down what is in scope and what is out, with the reason for each item out. The usual
+reasons: the cost is a web service or data access, not computation (queries of a remote
+database); it is presentation (plots, reports); it is another original with its own licence
+and answer key (a wrapped package); it cannot be reproduced exactly (a random method whose
+generator cannot be ported); or nobody runs it at scale. Out of scope is not forbidden: an
+item can be proposed later as a subcommand, after its own step 1.
+
+### Estimate the cost of identity
+
+Before the proposal is accepted, estimate what identity will cost, not only whether it is
+possible. The port has to reproduce everything the result rests on, and that is often more
+than the original's own code:
+
+| What the result rests on | Examples | Ask |
+|---|---|---|
+| The language's runtime | R's `long double` sums, `mean`, `var`, `lm`, `optim`, `density`, `quantile`, `solve`; Python's and NumPy's summation order | Which functions does the code path call, and in which precision? |
+| Random numbers | R's Mersenne Twister, `rnorm` by inversion, `sample()` with its rejection sampling; NumPy's generators | Which generator and which sampling routines, and in which order are the draws taken? |
+| Numerical libraries | the reference BLAS and LAPACK in R's order, Eigen, a sparse solver, an optimiser, DCDFLIB | Which routines, and does the result depend on their order of operations? |
+| The C library | `exp`, `log`, `pow`, `printf` of numbers | Which functions decide a printed digit or a discrete result? |
+
+Then check what of it already exists, validated, in another fast-genetics tool or in the
+organisation's shared library
+([fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19)), and
+take it from there rather than writing it again. Write in the proposal: the list above for
+the target, what is already available, what is left to port, and an estimate of the work for
+each part and in total (in working days, or in agent sessions). The
+runtime can be the largest single part: for mr_fast, rewriting the part of R the originals
+rest on was the largest single cost.
+
+### A point to stop and decide
+
+The proposal states the estimate and a factor; the default factor is 2. When the work spent
+on a part, or on the whole, exceeds its estimate by that factor, the work stops and the
+person directing it decides, in the proposal issue, between: going on with a new estimate,
+narrowing the scope (an item moves out of scope, with its reason), or giving up the target.
+The comment says what was estimated, what was spent, and why the estimate was wrong. Do not
+go on past the point silently, and do not narrow the scope silently.
 
 ## 2. Check the licence of the original, first
 
@@ -84,7 +142,8 @@ There is one standard: **the exact mode reproduces the original's results, and a
 verify it.** Reproduced means identical: the files the original writes, byte for byte, or,
 for a function that returns numbers and not files, every number with the same bits. For a
 method that draws random numbers it means identical for the same seed, which requires
-porting the original's generator and sampling routines too.
+porting the original's generator and sampling routines too, and taking the draws in the
+original's order.
 
 Run the original against itself first: twice on the same input, with other thread counts,
 on another machine, with another BLAS. Where the original does not reproduce its own
@@ -92,15 +151,18 @@ output, identity is asked on the platform where it does (for example "R with its
 BLAS on the same machine"), and the README says so and gives the size of the original's
 own run-to-run differences.
 
-A tool for which no platform gives identical results is not a fast-genetics tool. Do not
-replace identity by a tolerance on the reference platform.
+A tool for which no platform gives identical results is not a fast-genetics tool.
 
 ### The reference platform and the other platforms
 
+This is the one rule on identity and platforms; the rest of the skill refers to it.
+
 **Linux x86-64 is the reference platform.** There the exact mode is identical to the
-original, as above. Every tool is also built natively for **macOS on Apple silicon (arm64),
-Windows x86-64 and Linux arm64**. On these the results are compared with the results of the
-reference platform, within a tolerance:
+original, as above, and there is no tolerance: not for a last digit, not for a hard case.
+Every tool is also built natively for **macOS on Apple silicon (arm64), Windows x86-64 and
+Linux arm64**. On these the results are compared with the results of the reference
+platform, not with the original, within a stated tolerance that the bundled cases test on
+every release:
 
 | What | Rule on a platform that is not the reference |
 |---|---|
@@ -127,6 +189,32 @@ used), and the bundled cases and a sample of the public campaign come out bit-id
 the reference results, the README lists it as identical. Otherwise it is listed as "within
 1e-9".
 
+### Random methods
+
+Identity for the same seed is the proof that the port is right. A random result cannot be
+compared with the original's by any tolerance: two correct implementations with different
+draws differ by the Monte Carlo error, which hides an error of the port of the same size.
+With the same draws, every number must agree to the bit, and any difference is an error of
+the port. That is what the exact mode is for, and it is checked on the whole answer key.
+
+It is not a promise that users need from the default mode. The original's stream of random
+numbers is often an accident of its implementation (one stream over all the calls of a
+session, so that a result depends on what ran before it), and keeping it would forbid
+batching, threads and any reordering. The improved mode may therefore draw differently, and
+then promises this, stated in the README:
+
+* the same generator and the same distributions as the original, so the method is the same;
+* reproducible: the same input, seed and version give the same result, whatever the thread
+  count, the batch size or the order of the jobs; each unit of work (a pair, a region, a
+  gene) has its own stream derived from the seed and the unit's name, not from its position;
+* not identical to the original's draws: a user who needs the original's numbers runs
+  `--exact`, which keeps the original's single stream and its order;
+* checked statistically against the exact mode: over many seeds, the distributions of the
+  reported numbers (estimates, p-values, counts) agree, and the comparison is in
+  `docs/VALIDATION.md`.
+
+A change of draws is a change of step 7, with its own switch and its count of what changed.
+
 ## 4. Build the answer key before the port
 
 The answer key is the original's output on a fixed set of inputs, plus the scripts that
@@ -147,7 +235,8 @@ made it. It has three tiers, and the first two are required:
 
 Inputs to cover:
 
-* every option of the code path, alone and in combination (a list of configurations);
+* every function and option in scope (step 1), alone and in combination (a list of
+  configurations), and the steps chained as a user chains them;
 * real data of several kinds and sizes, including the known hard regions (the MHC, long
   LD blocks, loci with many signals, the largest genes);
 * damaged and unusual input (missing values, duplicates, CRLF, extreme values, an empty
@@ -434,12 +523,18 @@ files, the container image and the texts of issues and pull requests for these.
 
 ## 12. Before the tool is announced
 
+- [ ] Scope written down as the user's analysis from start to end, with what is out and why
+- [ ] The cost of identity estimated in the proposal; every point where the estimate was
+      exceeded by its factor decided in the issue
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
 - [ ] Original pinned (version, build, dependencies) and available as a container
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
 - [ ] Native binaries for Linux arm64, macOS arm64 and Windows x86-64 pass the bundled
       cases within the tolerance; the README says which platforms are identical
 - [ ] Improved mode compared with the exact mode; every difference counted and explained
+- [ ] Random methods: exact mode identical for the same seed; the README states what the
+      default mode promises about its random numbers, and the statistical comparison is in
+      `docs/VALIDATION.md`
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
