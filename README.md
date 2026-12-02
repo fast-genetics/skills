@@ -11,7 +11,7 @@ replacements of statistical-genetics software.
 |---|---|---|
 | `susie_fast` | `susieR::susie_rss()` and `plink2 --r-unphased` | [AGENTS.md](https://github.com/fast-genetics/susie_fast/blob/main/AGENTS.md) |
 | `cojo_fast` | GCTA-COJO (`gcta64 --cojo-*`) | [AGENTS.md](https://github.com/fast-genetics/cojo_fast/blob/main/AGENTS.md) |
-| `coloc_fast` | `coloc::coloc.abf()` and `coloc.bf_bf()` for many pairs, with a pipeline in R around them | [AGENTS.md](https://github.com/fast-genetics/coloc_fast/blob/main/AGENTS.md) |
+| `coloc_fast` | `coloc::coloc.abf()` for many pairs, with a pipeline in R around them, and `coloc.susie()` (its SuSiE fits by `susie_fast`) | [AGENTS.md](https://github.com/fast-genetics/coloc_fast/blob/main/AGENTS.md) |
 
 **Making a tool.** The one skill here is the method the tools above were made with, for
 anyone who wants to port another tool. It costs the agent about 60 tokens of context until a
