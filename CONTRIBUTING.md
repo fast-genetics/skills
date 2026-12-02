@@ -25,15 +25,15 @@ to be faster, is not already ported by someone else, and has a licence that allo
   the analysis needs from start to end, in one tool (for Mendelian randomisation: clumping,
   harmonisation, the estimators and the sensitivity tests), and list what is out of scope
   and why.
-* **Estimate the cost of identity.** Not only whether the results can be reproduced exactly,
-  but what they rest on (the language's runtime, random numbers, numerical libraries, the C
-  library), how much of that already exists in the organisation's other tools or its shared
-  library, and the work left, per part and in total, in sessions (one invocation of one
-  agent, its subagents included), not in working days.
-* **A point to stop and decide.** The proposal states a factor (2 unless it says otherwise).
-  When the sessions spent on a part or on the whole exceed its estimate by that factor, the
-  work stops and the scope is decided again in the issue: go on with a new estimate, narrow the scope,
-  or give up the target.
+* **What identity rests on.** Not only whether the results can be reproduced exactly, but
+  what they rest on (the language's runtime, random numbers, numerical libraries, the C
+  library), and for each item whether the organisation's shared library `fast_core` already
+  has it. What is missing and could serve other tools is built in `fast_core`, not in the
+  tool. No estimate of days or sessions is asked for.
+* **Ask for guidance.** When something is missing from `fast_core`, when the work needs
+  something the proposal did not list, when an item proves much larger or cannot be
+  reproduced, or when the scope would change, the person or agent doing the work asks in the
+  issue, with the options and a recommendation, and waits for the answer.
 
 ## Add a tool
 

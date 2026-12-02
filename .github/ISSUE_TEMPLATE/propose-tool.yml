@@ -68,19 +68,7 @@ body:
   - type: textarea
     id: identity
     attributes:
-      label: What would identity cost?
-      description: What the results rest on beyond the original's own code (the language's runtime, such as R's long-double sums, lm, optim or density; random numbers; BLAS, LAPACK or other numerical libraries; the C maths library), what of it already exists in another fast-genetics tool or the shared library, and what is left to port.
+      label: What does identity rest on?
+      description: What the results rest on beyond the original's own code (the language's runtime, such as R's long-double sums, lm, optim or density; random numbers; BLAS, LAPACK or other numerical libraries; the C maths library), and for each item whether it is already in the shared library fast_core (issue 19), in another fast-genetics tool, or missing.
     validations:
       required: true
-  - type: textarea
-    id: estimate
-    attributes:
-      label: Estimate, and the point to stop
-      description: The work per part and in total, in sessions (one invocation of one agent, its subagents included), not in working days, and the factor by which it may be exceeded before the work stops for a decision on scope in this issue (2 unless you say otherwise). "Not known yet" is an answer; it is then filled in before work on the port starts.
-  - type: checkboxes
-    id: help
-    attributes:
-      label: Would you work on it?
-      options:
-        - label: I would like to port it myself
-        - label: I can provide test cases or run the validation

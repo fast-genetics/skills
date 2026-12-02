@@ -1,6 +1,6 @@
 ---
 name: port-tool
-description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, estimating the cost of identity, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
+description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, what identity rests on, when to ask for guidance, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
 ---
 
 # Porting a tool to fast-genetics
@@ -75,9 +75,9 @@ and answer key (a wrapped package); it cannot be reproduced exactly (a random me
 generator cannot be ported); or nobody runs it at scale. Out of scope is not forbidden: an
 item can be proposed later as a subcommand, after its own step 1.
 
-### Estimate the cost of identity
+### What identity rests on
 
-Before the proposal is accepted, estimate what identity will cost, not only whether it is
+Before the proposal is accepted, find out what identity will need, not only whether it is
 possible. The port has to reproduce everything the result rests on, and that is often more
 than the original's own code:
 
@@ -88,25 +88,34 @@ than the original's own code:
 | Numerical libraries | the reference BLAS and LAPACK in R's order, Eigen, a sparse solver, an optimiser, DCDFLIB | Which routines, and does the result depend on their order of operations? |
 | The C library | `exp`, `log`, `pow`, `printf` of numbers | Which functions decide a printed digit or a discrete result? |
 
-Then check what of it already exists, validated, in another fast-genetics tool or in the
-organisation's shared library
-([fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19)), and
-take it from there rather than writing it again. Write in the proposal: the list above for
-the target, what is already available, what is left to port, and an estimate of the work for
-each part and in total, in sessions. A session is one invocation of one agent, its
-subagents included; do not estimate in working days, which agents guess poorly. What is
-spent is counted, not guessed: every session that works on the tool names itself and its
-commits in the proposal issue when it ends. The runtime can be the largest single part: for mr_fast, rewriting the part of R the originals
-rest on was the largest single cost.
+For each item, write in the proposal where it will come from: already in the organisation's
+shared library, `fast_core`
+([fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19));
+in another tool and not yet moved there; or missing. A missing item that other tools could
+use (anything of a language's runtime, a generator, a numerical routine, a file reader)
+belongs in `fast_core`, with its own answer key, and not in the tool: built there once, it
+makes every later tool cheaper. For mr_fast, rewriting the part of R the originals rest on
+was the largest single cost, and it was built inside the tool.
 
-### A point to stop and decide
+Do not estimate the work in days or sessions: such guesses are not a measurement. The list
+above, with what is missing, is what the decision rests on.
 
-The proposal states the estimate and a factor; the default factor is 2. When the sessions
-spent on a part, or on the whole, exceed its estimate by that factor, the work stops and
-the person directing it decides, in the proposal issue, between: going on with a new estimate,
-narrowing the scope (an item moves out of scope, with its reason), or giving up the target.
-The comment says what was estimated, what was spent, and why the estimate was wrong. Do not
-go on past the point silently, and do not narrow the scope silently.
+### Ask for guidance
+
+The agent stops and asks the person directing the work, in the proposal issue, and waits for
+the answer, when:
+
+* the result rests on something missing from `fast_core` that other tools could use: ask
+  whether to build it in `fast_core` first (the usual answer), in the tool, or not at all;
+* the work turns out to need something that is not on the list of the proposal;
+* an item in scope proves much larger than the list made it look, or cannot be reproduced
+  exactly;
+* the scope would change, in either direction.
+
+The question says what was found and what it needs, gives the options (build it in
+`fast_core`; build it in the tool; move an item out of scope, with its reason; give up the
+target) and the agent's recommendation with its reasons. Do not build a foundation inside a
+tool, narrow the scope, or go on past such a point without the answer.
 
 ## 2. Check the licence of the original, first
 
@@ -255,7 +264,8 @@ first difference of a run is reported with its position.
   keep the summation order, the precision (R sums in long double), and the library
   functions (`exp`, `log`, `pow` from the system's C library, as the original calls them).
 * Port the libraries the result depends on where needed (a sparse solver, an optimiser, a
-  random number generator), with their notices in `THIRD_PARTY.md`.
+  random number generator), with their notices in `THIRD_PARTY.md`. Take what `fast_core`
+  already has; what other tools could use is built there, as decided in step 1.
 * Keep the interface: the original's option names, defaults, input and output formats, so
   that an existing command or call needs one word changed.
 * An option that is not ported stops the program with a message. Nothing is ignored
@@ -526,8 +536,8 @@ files, the container image and the texts of issues and pull requests for these.
 ## 12. Before the tool is announced
 
 - [ ] Scope written down as the user's analysis from start to end, with what is out and why
-- [ ] The cost of identity estimated in the proposal; every point where the estimate was
-      exceeded by its factor decided in the issue
+- [ ] What identity rests on listed in the proposal, with where each item comes from;
+      every point of step 1 where guidance was needed asked and answered in the issue
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
 - [ ] Original pinned (version, build, dependencies) and available as a container
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
