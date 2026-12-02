@@ -93,15 +93,17 @@ organisation's shared library
 ([fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19)), and
 take it from there rather than writing it again. Write in the proposal: the list above for
 the target, what is already available, what is left to port, and an estimate of the work for
-each part and in total (in working days, or in agent sessions). The
-runtime can be the largest single part: for mr_fast, rewriting the part of R the originals
+each part and in total, in sessions. A session is one invocation of one agent, its
+subagents included; do not estimate in working days, which agents guess poorly. What is
+spent is counted, not guessed: every session that works on the tool names itself and its
+commits in the proposal issue when it ends. The runtime can be the largest single part: for mr_fast, rewriting the part of R the originals
 rest on was the largest single cost.
 
 ### A point to stop and decide
 
-The proposal states the estimate and a factor; the default factor is 2. When the work spent
-on a part, or on the whole, exceeds its estimate by that factor, the work stops and the
-person directing it decides, in the proposal issue, between: going on with a new estimate,
+The proposal states the estimate and a factor; the default factor is 2. When the sessions
+spent on a part, or on the whole, exceed its estimate by that factor, the work stops and
+the person directing it decides, in the proposal issue, between: going on with a new estimate,
 narrowing the scope (an item moves out of scope, with its reason), or giving up the target.
 The comment says what was estimated, what was spent, and why the estimate was wrong. Do not
 go on past the point silently, and do not narrow the scope silently.

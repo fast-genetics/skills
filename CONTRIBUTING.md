@@ -28,10 +28,11 @@ to be faster, is not already ported by someone else, and has a licence that allo
 * **Estimate the cost of identity.** Not only whether the results can be reproduced exactly,
   but what they rest on (the language's runtime, random numbers, numerical libraries, the C
   library), how much of that already exists in the organisation's other tools or its shared
-  library, and the work left, per part and in total.
+  library, and the work left, per part and in total, in sessions (one invocation of one
+  agent, its subagents included), not in working days.
 * **A point to stop and decide.** The proposal states a factor (2 unless it says otherwise).
-  When the work on a part or on the whole exceeds its estimate by that factor, the work stops
-  and the scope is decided again in the issue: go on with a new estimate, narrow the scope,
+  When the sessions spent on a part or on the whole exceed its estimate by that factor, the
+  work stops and the scope is decided again in the issue: go on with a new estimate, narrow the scope,
   or give up the target.
 
 ## Add a tool

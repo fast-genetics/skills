@@ -76,7 +76,7 @@ body:
     id: estimate
     attributes:
       label: Estimate, and the point to stop
-      description: The work per part and in total, and the factor by which it may be exceeded before the work stops for a decision on scope in this issue (2 unless you say otherwise). "Not known yet" is an answer; it is then filled in before work on the port starts.
+      description: The work per part and in total, in sessions (one invocation of one agent, its subagents included), not in working days, and the factor by which it may be exceeded before the work stops for a decision on scope in this issue (2 unless you say otherwise). "Not known yet" is an answer; it is then filled in before work on the port starts.
   - type: checkboxes
     id: help
     attributes:
