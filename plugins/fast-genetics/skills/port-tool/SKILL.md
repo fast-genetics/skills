@@ -402,9 +402,15 @@ the tool's name.
   change to be merged without a person rereading it, and it shows any visitor that the claim
   still holds. A branch without a pull request is tested on demand (the command is at the
   top of `ci.yml`).
-* **Release** (`release.yml`, on a version tag `v1.2.3`): builds the binary natively on the
-  four platforms of step 3 and runs the bundled cases and `selftest` on each, then attaches
-  the binaries with their checksums to a GitHub release and pushes the Docker image.
+* **Release** (`release.yml`): a release is made by merging a pull request that raises
+  `version` in `Cargo.toml` and adds its notes, `docs/releases/vX.Y.Z.md` (what changed, and
+  any result that changes). On every pull request the shared job `release-version` of
+  `fast-genetics/.github` checks that a new version has its notes. When a new version
+  reaches `main`, the workflow builds the binary natively on the four platforms of step 3,
+  runs the bundled cases and `selftest` on each, and the shared job `release-publish` tags
+  the commit `v1.2.3` and publishes the release with the notes, the binaries and their
+  checksums; then the Docker image is pushed. Nobody makes a tag by hand. A library without
+  binaries (`fast_core`) calls the same two jobs from its `ci.yml`.
 
   | Release file | Built on | Runs on |
   |---|---|---|
@@ -415,7 +421,7 @@ the tool's name.
 
   Started by hand (Actions tab, or the command at the top of `release.yml`), the same
   workflow builds and tests on all four platforms and publishes nothing. Run it before
-  tagging a change that touches platform-specific code.
+  merging a new version that touches platform-specific code.
 * The macOS binary is not signed. Downloaded with `curl` it runs as it is; downloaded with a
   browser, macOS blocks it until `xattr -d com.apple.quarantine <tool>-arm64-macos`. The
   README says so.

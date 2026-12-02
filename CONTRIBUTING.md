@@ -81,6 +81,12 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
     pull request.
 11. **The uniform README, `AGENTS.md` and repository layout**
     ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
+12. **Releases come from merged pull requests.** A pull request raises the version in
+    `Cargo.toml` and adds `docs/releases/vX.Y.Z.md`; when it is merged and every test has
+    passed, CI tags the commit and publishes the release with those notes and the binaries,
+    through the shared workflows of
+    [fast-genetics/.github](https://github.com/fast-genetics/.github). Nobody makes a tag by
+    hand, so whoever may merge may release, and every release is tested and reviewed.
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
 directed the work: that person answers for it.
