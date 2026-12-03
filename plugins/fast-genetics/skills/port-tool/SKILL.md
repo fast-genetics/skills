@@ -454,11 +454,10 @@ for all of them together. Every job is billed in whole minutes, rounded up, and 
 by its runner: Linux 1, Windows 2, macOS 10. Once a repository is public its runs on
 standard runners are free; the rules below stay, because they also keep runs short.
 
-* **Budget: 300 billed minutes per tool and month.** As measured on the model repositories,
-  a CI run costs 2 to 3 billed minutes; a release on four platforms is estimated at 60 to
-  80, most of it the macOS job. 300 is about 60 CI runs and two releases. Four tools at 300
-  leave two fifths of the organisation's minutes for the rest.
-* What the templates do to stay within it, and what a change to them must keep: push runs
+* **There is no budget per tool.** A tool uses the minutes its work needs. As measured on
+  the model repositories, a CI run costs 2 to 3 billed minutes and a release on four
+  platforms 60 to 80, most of it the macOS job.
+* What the templates do to keep runs short, and what a change to them must keep: push runs
   only on `main`, so that a pull request is tested once and not twice; a newer push cancels
   the run in progress; one CI job and not several, since each is rounded up; the Rust build
   is cached; every job has a `timeout-minutes`; the macOS, Windows and arm64 builds run
@@ -468,9 +467,8 @@ standard runners are free; the rules below stay, because they also keep runs sho
 * **Check** the minutes of a tool with
   [references/ci_minutes.sh](references/ci_minutes.sh) (`ci_minutes.sh fast-genetics/<tool>`
   for this month, `... 2026-11` for another; it needs `gh` and read access), at every
-  release and whenever a month looks busy. The organisation's total is on GitHub, in the
-  organisation's Settings, Billing and licensing, Usage (owners only). A tool over its
-  budget finds the cause before it runs more.
+  release, and report the number. The organisation's total is on GitHub, in the
+  organisation's Settings, Billing and licensing, Usage (owners only).
 
 ## 10. README and AGENTS.md
 
@@ -556,7 +554,7 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
 - [ ] A release exists with the four binaries and the Apptainer image; each binary and the
       Docker image pass `selftest`
-- [ ] The workflows are the templates of `references/`; the tool's CI minutes are within
-      budget (`references/ci_minutes.sh`)
+- [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
+      are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
 - [ ] A row for the tool in the organisation's tables

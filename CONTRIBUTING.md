@@ -69,7 +69,7 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    scope, the known hard regions, and damaged or unusual input. Runs on private data may be
    reported in addition, marked as such.
 8. **A small set runs in CI.** Bundled synthetic cases against stored results of the
-   original, without the original installed, within the tool's budget of CI minutes.
+   original, without the original installed.
 9. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
    the validation, the known hard cases, and how the gain grows with the size of the
    problem, including where the original is good enough.
