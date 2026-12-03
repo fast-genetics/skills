@@ -349,6 +349,36 @@ Rules:
 * A speed-up that changes discrete results and is not a correction is not accepted.
 * When a correction changed the result of a run, the log of that run says so.
 
+### Look for: a p-value stored as 0
+
+One thing is looked for in every original, whether or not step 5 met it. A table of a large
+study stores a p-value below the smallest double (4.9e-324, |z| above about 38) as 0. A tool
+that derives a quantity from the stored p-value then loses, or ties, exactly its strongest
+variants: a correlation taken from p has no value, an order by p puts them all in first
+place and the tie rule decides between them, a filter on p drops or stops on them. Found in
+TwoSampleMR (the Steiger test drops every variant with a p-value of 0 and stops when the
+outcome has one) and in PLINK's clumping as ieugwasr calls it (the lead variant among them
+is the first in the panel, not the strongest).
+
+* **The check.** List every place where the original reads a stored p-value, and write
+  down for each: what does it do when the p-value is 0, and when several are 0? Put a
+  p-value of 0, and several, into the answer key (step 4), so that the exact mode is held
+  to what the original does with them.
+* **The rule for the default mode.** A quantity is never derived from a stored p-value when
+  the effect and its standard error are in the table: it comes from the effect and the
+  standard error, and from the p-value only where those are unusable. Where the text of the
+  input still holds what the double lost (`1e-400`), the text may decide before the effect
+  does. The exact mode keeps what the original does.
+* A use that only compares p with a threshold needs no change: 0 passes it as the true
+  value would. A stop with a message on a p-value of 0 is not silent and may stay, if the
+  documentation tells the user to give effects instead.
+* Each such change is a named change like any other of this step, with its switch, its line
+  in the log and its count. Where the original's authors chose the p-value on purpose it is
+  a choice of method and not the correction of a slip: the maintainer decides it first, and
+  the notes mark it as a decision.
+* A tool that reads no p-value says so in its `AGENTS.md`, in one sentence, with a test
+  where a p column exists and must not matter.
+
 Write the corrections up for users in the README (step 10), in a folded section "Errors
 of the original that are fixed here": one short paragraph per error with what the original
 does, what the tool does, and how often it mattered in the validation. The long form, with
