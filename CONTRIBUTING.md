@@ -60,7 +60,10 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    long-double arithmetic from `fast_core` is usually identical everywhere.
 5. **An improved mode, the default,** with the original's errors corrected and any
    speed-ups that leave the original's path of operations. It is checked against the exact
-   mode, and every difference is counted and explained.
+   mode, and every difference is counted and explained. One rule holds in every tool: in
+   the default mode no quantity is derived from a stored p-value when the effect and its
+   standard error are in the table, because a large study stores its smallest p-values as 0
+   (port-tool skill, step 7).
 6. **Random methods.** The exact mode is identical for the same seed: that is the proof that
    the port is right, since no tolerance can check a random result. The default mode may
    draw differently (for example one stream per pair or region, so that results do not
