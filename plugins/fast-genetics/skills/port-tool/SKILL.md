@@ -139,6 +139,9 @@ Record the result in the repository:
 * `THIRD_PARTY.md`: the copyright notice and licence text of every project whose code was
   followed, per source file of the port.
 * Ask users to cite the original authors for the method, not the port.
+* Where the licence allows the port, nothing is asked of the original's authors, and nobody
+  writes to them as part of this method. An error found in the original is written down in
+  the tool's notes; whether it is reported to them is the maintainer's choice.
 
 When the licence is unclear, say so to the person directing the work and wait. This table
 is a working rule, not legal advice.
@@ -146,8 +149,12 @@ is a working rule, not legal advice.
 ## 3. Pin the original and what "reproduced" means
 
 Pin: the version (and commit), how it was built or installed, and everything its numbers
-depend on (BLAS, the C maths library, compiler, R or Python version). Build a container of
-the original so that anyone can run it.
+depend on (BLAS, the C maths library, compiler, R or Python version).
+
+**The original's container is a recipe in the repository** (`container/original/`). It must
+have been built once, and the bundled answer key made again inside it and found identical.
+No image of the original is published: the recipe, with its pinned versions, is what lets
+anyone run the original.
 
 There is one standard: **the exact mode reproduces the original's results, and anyone can
 verify it.** Reproduced means identical: the files the original writes, byte for byte, or,
@@ -157,7 +164,9 @@ porting the original's generator and sampling routines too, and taking the draws
 original's order.
 
 Run the original against itself first: twice on the same input, with other thread counts,
-on another machine, with another BLAS. Where the original does not reproduce its own
+and with another BLAS (a user of R or Python often has another one without knowing it, and
+it is the usual reason for a result that differs in the last digits). A second machine is
+not asked for. Where the original does not reproduce its own
 output, identity is asked on the platform where it does (for example "R with its reference
 BLAS on the same machine"), and the README says so and gives the size of the original's
 own run-to-run differences.
@@ -380,6 +389,12 @@ documented.
   memory), where the data were (local disk or network share), and how many runs were made at
   once.
 * **Totals:** the whole validation campaign, not the best ratio.
+* **No run of hours for a benchmark.** Where the original needs more than about an hour for
+  a case, it is measured on the smaller cases, and the large ones are given as an estimate
+  from the scaling, marked as an estimate wherever the number appears. The tool itself is
+  measured on every case.
+* **Other fast ports** of the same method need not be measured. Where one is, the page says
+  where it is the faster one; where none is, the page claims nothing about other tools.
 * **Known hard cases:** the regions people dread (the MHC, a locus with hundreds of
   signals, the largest reference panel), by name.
 * **Scaling:** time and memory against the size of the problem (number of regions,
@@ -407,9 +422,9 @@ the tool's name.
   any result that changes). On every pull request the shared job `release-version` of
   `fast-genetics/.github` checks that a new version has its notes. When a new version
   reaches `main`, the workflow builds the binary natively on the four platforms of step 3,
-  runs the bundled cases and `selftest` on each, and the shared job `release-publish` tags
-  the commit `v1.2.3` and publishes the release with the notes, the binaries and their
-  checksums; then the Docker image is pushed. Nobody makes a tag by hand. A library without
+  runs the bundled cases and `selftest` on each, builds the Apptainer image, and the shared
+  job `release-publish` tags the commit `v1.2.3` and publishes the release with the notes,
+  the binaries, the image and their checksums; then the Docker image is pushed. Nobody makes a tag by hand. A library without
   binaries (`fast_core`) calls the same two jobs from its `ci.yml`.
 
   | Release file | Built on | Runs on |
@@ -433,37 +448,25 @@ the tool's name.
   pushed by `release.yml`. It needs only the built-in token, and the image is built from the
   tagged source where anyone can see it. It serves Docker and Apptainer alike
   (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest`).
-* **The Apptainer image** is built locally, not in a GitHub Action: Apptainer is not on the
-  runners, and the people who use the image are on clusters that have it. Build it from a
-  clean checkout of the tag, check it, and attach it to the release of that version:
-
-  ```bash
-  git worktree add ../<tool>-v1.2.3 v1.2.3 && cd ../<tool>-v1.2.3
-  apptainer build <tool>-1.2.3-x86_64.sif container/<tool>.def
-  apptainer run <tool>-1.2.3-x86_64.sif selftest
-  apptainer inspect --all <tool>-1.2.3-x86_64.sif     # read it: no paths, user or host names
-  sha256sum <tool>-1.2.3-x86_64.sif > <tool>-1.2.3-x86_64.sif.sha256
-  gh release upload v1.2.3 <tool>-1.2.3-x86_64.sif <tool>-1.2.3-x86_64.sif.sha256
-  ```
-
-  Apptainer 1.1 or newer builds without root where the machine allows user namespaces (most
-  Linux workstations and many clusters; where it does not, use another machine, not root).
-  The image is kept as a file of the GitHub release of its version, and nowhere else: a
-  local copy is a cache and may be deleted. A release file can be at most 2 GiB.
-* **The container of the original** (step 3) is built locally the same way, from
-  `container/original/`, and kept as a file of a release of its own in the tool's
-  repository, tagged `original-<name>-<version>` (for example `original-susieR-0.14.2`) and
-  created with `gh release create original-<name>-<version> --latest=false`, so that
-  `releases/latest` stays the tool. Publish the image only if the original's licence allows
-  redistributing it: under the GPL the release notes link the source of that exact version;
-  under MIT, BSD or Apache the notices are in the image; under terms that do not allow it,
-  publish the recipe only. Keep it under 2 GiB by leaving compilers out of its final stage.
+* **The Apptainer image** `<tool>-<version>-x86_64.sif` is built by `release.yml` too (the
+  job `apptainer`): it installs Apptainer on the runner, builds the image from
+  `container/<tool>.def` and the sources of the commit, runs `selftest` in it, prints
+  `apptainer inspect --all` to the log, and hands the image to `release-publish`, which
+  attaches it to the release with its checksum. Nobody builds an image by hand. Started by
+  hand, the workflow builds and checks the image and publishes nothing: do this once when
+  `container/<tool>.def` is written or changed. The image is kept as a file of the GitHub
+  release of its version, and nowhere else. A release file can be at most 2 GiB.
+* **The container of the original** (step 3) is the recipe in `container/original/`, built
+  once and checked against the bundled answer key. No image of it is published and none is
+  kept: not as a release file, not as a package.
 * `container/<tool>.def` stays in the repository for clusters that must build from source.
 * **Visibility.** While a repository is private, its release files and its image can only
   be fetched by members, so the install commands of the README do not work for anyone
   else. When the repository is made public the releases become public with it; the
   container image does not: set the package's visibility to public once, in the package's
-  settings on GitHub.
+  settings on GitHub. The organisation must allow public packages for this (organisation
+  settings, Packages); while it does not, the image can be pulled by members only, and the
+  binaries and the `.sif` file of the release are what everyone else uses.
 
 ### CI minutes
 
@@ -556,7 +559,8 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] What identity rests on listed in the proposal, with where each item comes from;
       every point of step 1 where guidance was needed asked and answered in the issue
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
-- [ ] Original pinned (version, build, dependencies) and available as a container
+- [ ] Original pinned (version, build, dependencies); its container recipe built once, and
+      the bundled answer key made again inside it and found identical
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
 - [ ] Native binaries for Linux arm64, macOS arm64 and Windows x86-64 pass the bundled
       cases within the tolerance; the README says which platforms are identical
@@ -571,8 +575,8 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts and the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
-- [ ] A release exists with the four binaries and the Apptainer image; each binary and the
-      Docker image pass `selftest`
+- [ ] A release exists with the four binaries and the Apptainer image; each binary and both
+      images pass `selftest`
 - [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
       are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
