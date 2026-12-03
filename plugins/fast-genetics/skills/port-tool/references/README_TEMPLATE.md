@@ -67,9 +67,9 @@ cargo build --release && target/release/{tool}_fast selftest
 | Windows, x86-64 | {identical / within 1e-9 of the reference, same {discrete results}} |
 
 `selftest` checks the build on your machine and says which of the two it checked. Containers:
-`apptainer pull docker://ghcr.io/fast-genetics/{tool}_fast:latest` (or
-`docker run ghcr.io/fast-genetics/{tool}_fast:latest`), or the `.sif` file of the release.
-From source: `./build.sh`.
+`docker run ghcr.io/fast-genetics/{tool}_fast:latest` (or
+`apptainer pull docker://ghcr.io/fast-genetics/{tool}_fast:latest`), or the Apptainer image
+of the release, `{tool}_fast-X.Y.Z-x86_64.sif`.
 
 ## Quick start
 

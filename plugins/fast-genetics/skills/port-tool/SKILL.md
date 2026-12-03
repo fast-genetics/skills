@@ -496,7 +496,7 @@ the tool's name.
   container image does not: set the package's visibility to public once, in the package's
   settings on GitHub. The organisation must allow public packages for this (organisation
   settings, Packages); while it does not, the image can be pulled by members only, and the
-  binaries and the `.sif` file of the release are what everyone else uses.
+  binary and the `.sif` file of the release are what everyone else uses.
 
 ### CI minutes
 
