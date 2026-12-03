@@ -28,8 +28,9 @@ to be faster, is not already ported by someone else, and has a licence that allo
 * **What identity rests on.** Not only whether the results can be reproduced exactly, but
   what they rest on (the language's runtime, random numbers, numerical libraries, the C
   library), and for each item whether the organisation's shared library `fast_core` already
-  has it. What is missing and could serve other tools is built in `fast_core`, not in the
-  tool. No estimate of days or sessions is asked for.
+  has it. What is missing and could serve other tools is built in `fast_core`, with its own
+  answer key, not in the tool; the tool depends on `fast_core` by a pinned tag. No estimate
+  of days or sessions is asked for.
 * **Ask for guidance.** When something is missing from `fast_core`, when the work needs
   something the proposal did not list, when an item proves much larger or cannot be
   reproduced, or when the scope would change, the person or agent doing the work asks in the
@@ -53,7 +54,8 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    with the reference platform within the stated and tested tolerance of the skill (1e-9,
    and the same discrete results), or are identical; the README says which. This, with
    point 3, is the whole rule on identity: identical on the reference platform, a stated
-   and tested tolerance elsewhere.
+   and tested tolerance elsewhere. A tool that takes the maths functions and the
+   long-double arithmetic from `fast_core` is usually identical everywhere.
 5. **An improved mode, the default,** with the original's errors corrected and any
    speed-ups that leave the original's path of operations. It is checked against the exact
    mode, and every difference is counted and explained.
@@ -79,6 +81,12 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
     pull request.
 11. **The uniform README, `AGENTS.md` and repository layout**
     ([template](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md)).
+12. **Releases come from merged pull requests.** A pull request raises the version in
+    `Cargo.toml` and adds `docs/releases/vX.Y.Z.md`; when it is merged and every test has
+    passed, CI tags the commit and publishes the release with those notes and the binaries,
+    through the shared workflows of
+    [fast-genetics/.github](https://github.com/fast-genetics/.github). Nobody makes a tag by
+    hand, so whoever may merge may release, and every release is tested and reviewed.
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
 directed the work: that person answers for it.

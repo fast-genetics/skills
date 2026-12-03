@@ -198,7 +198,10 @@ A platform may still be identical to the reference: where the port carries a por
 path that gives the reference's bits (software 80-bit sums, a port of the maths functions
 used), and the bundled cases and a sample of the public campaign come out bit-identical to
 the reference results, the README lists it as identical. Otherwise it is listed as "within
-1e-9".
+1e-9". A tool that takes the maths functions, the long-double arithmetic and the NaN rules
+from `fast_core` (step 5), and has no other platform-dependent arithmetic, gets the
+reference's bits on every platform: that is the usual case now, and the tolerance is the
+floor for what remains.
 
 ### Random methods
 
@@ -262,10 +265,18 @@ first difference of a run is reported with its position.
 
 * Follow the original's arithmetic in its order. Floating-point sums are not associative:
   keep the summation order, the precision (R sums in long double), and the library
-  functions (`exp`, `log`, `pow` from the system's C library, as the original calls them).
+  functions as the reference platform computes them: `exp`, `log`, `pow` and the other maths
+  functions from `fast_libm` (glibc's, on every platform; never `f64::exp` and the like,
+  which call the platform's own library), long-double sums from `fast_base::ld`, and where
+  NA and NaN meet in double arithmetic, `fast_base::x86`.
 * Port the libraries the result depends on where needed (a sparse solver, an optimiser, a
   random number generator), with their notices in `THIRD_PARTY.md`. Take what `fast_core`
-  already has; what other tools could use is built there, as decided in step 1.
+  already has, by a pinned tag (`fast_rlib = { git = "https://github.com/fast-genetics/fast_core",
+  tag = "vX.Y.Z" }`, with `Cargo.lock` committed). A routine that is missing and that other
+  tools could use is added to `fast_core` with its own answer key, in a pull request there
+  (released by merging it), and the tool moves to the new tag. A routine of `fast_core` is
+  never copied into a tool and never changed for one: one that must follow another version
+  of the original goes beside the old one, under the version's name.
 * Keep the interface: the original's option names, defaults, input and output formats, so
   that an existing command or call needs one word changed.
 * An option that is not ported stops the program with a message. Nothing is ignored
@@ -273,15 +284,16 @@ first difference of a run is reported with its position.
 * No code that only builds on x86-64 without a portable path. Inline assembly (`asm!`, the
   x87 instructions behind R's long-double sums) and vector instructions
   (`std::arch::x86_64`, AVX2, BMI2) sit behind `#[cfg(target_arch = "x86_64")]`, with a
-  portable Rust path next to them. A portable path for vector code gives the same bits
-  (it is the plain path of step 6). A portable path for what the hardware computes
-  differently (x87 long double) gives the reference's bits if it emulates it, and is within
-  the tolerance above if not. The bundled tests run the portable paths on x86-64 too, behind
-  a switch, so that CI on Linux x86-64 checks them without a macOS runner.
-* Reproduce the original's errors too. Each one found is written down for step 7, not
-  fixed here.
-* When a run differs, find the first number that differs and compare the intermediate
-  quantities with an instrumented build of the original. Do not loosen the comparison.
+  portable Rust path next to them. The x87 sums already exist with their portable path in
+  `fast_base::ld`; use them rather than new assembly. A portable path for vector code gives
+  the same bits (it is the plain path of step 6). A portable path for what the hardware
+  computes differently (x87 long double) gives the reference's bits if it emulates it, and
+  is within the tolerance above if not. The bundled tests run the portable paths on x86-64
+  too, behind a switch, so that CI on Linux x86-64 checks them without a macOS runner. *
+  Reproduce the original's errors too. Each one found is written down for step 7, not fixed
+  here. * When a run differs, find the first number that differs and compare the
+  intermediate quantities with an instrumented build of the original. Do not loosen the
+  comparison.
 
 Done when the whole answer key is identical.
 
@@ -390,9 +402,15 @@ the tool's name.
   change to be merged without a person rereading it, and it shows any visitor that the claim
   still holds. A branch without a pull request is tested on demand (the command is at the
   top of `ci.yml`).
-* **Release** (`release.yml`, on a version tag `v1.2.3`): builds the binary natively on the
-  four platforms of step 3 and runs the bundled cases and `selftest` on each, then attaches
-  the binaries with their checksums to a GitHub release and pushes the Docker image.
+* **Release** (`release.yml`): a release is made by merging a pull request that raises
+  `version` in `Cargo.toml` and adds its notes, `docs/releases/vX.Y.Z.md` (what changed, and
+  any result that changes). On every pull request the shared job `release-version` of
+  `fast-genetics/.github` checks that a new version has its notes. When a new version
+  reaches `main`, the workflow builds the binary natively on the four platforms of step 3,
+  runs the bundled cases and `selftest` on each, and the shared job `release-publish` tags
+  the commit `v1.2.3` and publishes the release with the notes, the binaries and their
+  checksums; then the Docker image is pushed. Nobody makes a tag by hand. A library without
+  binaries (`fast_core`) calls the same two jobs from its `ci.yml`.
 
   | Release file | Built on | Runs on |
   |---|---|---|
@@ -403,7 +421,7 @@ the tool's name.
 
   Started by hand (Actions tab, or the command at the top of `release.yml`), the same
   workflow builds and tests on all four platforms and publishes nothing. Run it before
-  tagging a change that touches platform-specific code.
+  merging a new version that touches platform-specific code.
 * The macOS binary is not signed. Downloaded with `curl` it runs as it is; downloaded with a
   browser, macOS blocks it until `xattr -d com.apple.quarantine <tool>-arm64-macos`. The
   README says so.
@@ -508,6 +526,7 @@ AGENTS.md             using the tool, and improving the repository
 CLAUDE.md             the line @AGENTS.md
 CONTRIBUTING.md       three lines pointing to the organisation's rules
 THIRD_PARTY.md        notices of the code that was followed
+Cargo.toml            fast_core by a pinned tag; Cargo.lock committed
 LICENSE               GPL-3.0-or-later unless step 2 says otherwise
 src/  tests/          the port; bundled cases against stored results of the original
 examples/             a runnable example on public data, with expected output
