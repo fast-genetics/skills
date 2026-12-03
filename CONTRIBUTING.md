@@ -52,7 +52,9 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    or returned numbers bit for bit) on Linux x86-64, the reference platform, errors of the
    original included (for random methods, for the same seed; see point 6). There is no
    tolerance there.
-4. **Native builds for macOS (Apple silicon), Windows and Linux arm64,** whose results agree
+4. **It builds from source on macOS (Apple silicon), Windows and Linux arm64** (no binary
+   is released for them; a release holds the Linux x86-64 binary and the containers), and
+   its results there agree
    with the reference platform within the stated and tested tolerance of the skill (1e-9,
    and the same discrete results), or are identical; the README says which. This, with
    point 3, is the whole rule on identity: identical on the reference platform, a stated

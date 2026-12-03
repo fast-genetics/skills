@@ -51,17 +51,22 @@ curl -L -o {tool}_fast https://github.com/fast-genetics/{tool}_fast/releases/lat
 chmod +x {tool}_fast && ./{tool}_fast selftest
 ```
 
-One file, nothing else to install. For other systems replace the last part of the address:
+One file, nothing else to install: Linux on Intel or AMD, glibc 2.17 or newer, the reference
+platform, where results are identical to {the original}. On other systems build it from
+source, which needs a Rust toolchain and a minute:
 
-| System | File | Results |
-|---|---|---|
-| Linux, Intel or AMD (glibc 2.17 or newer) | `{tool}_fast-x86_64-linux` | identical to {the original} (the reference platform) |
-| Linux, arm64 (glibc 2.17 or newer) | `{tool}_fast-aarch64-linux` | {identical / within 1e-9 of the reference, same {discrete results}} |
-| macOS 11 or newer, Apple silicon | `{tool}_fast-arm64-macos` | {identical / within 1e-9 of the reference, same {discrete results}} |
-| Windows 10 or newer, x86-64 | `{tool}_fast-x86_64-windows.exe` | {identical / within 1e-9 of the reference, same {discrete results}} |
+```bash
+git clone https://github.com/fast-genetics/{tool}_fast && cd {tool}_fast
+cargo build --release && target/release/{tool}_fast selftest
+```
 
-`selftest` says which of the two it checked. On macOS, a file downloaded with a browser
-first needs `xattr -d com.apple.quarantine {tool}_fast`. Containers:
+| System | Results |
+|---|---|
+| Linux, arm64 | {identical / within 1e-9 of the reference, same {discrete results}} |
+| macOS on Apple silicon | {identical / within 1e-9 of the reference, same {discrete results}} |
+| Windows, x86-64 | {identical / within 1e-9 of the reference, same {discrete results}} |
+
+`selftest` checks the build on your machine and says which of the two it checked. Containers:
 `apptainer pull docker://ghcr.io/fast-genetics/{tool}_fast:latest` (or
 `docker run ghcr.io/fast-genetics/{tool}_fast:latest`), or the `.sif` file of the release.
 From source: `./build.sh`.
