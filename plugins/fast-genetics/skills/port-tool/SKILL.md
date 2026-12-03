@@ -184,7 +184,7 @@ x86-64 and Linux arm64**. No binary is released for them: whoever needs one runs
 `cargo build --release` and then `selftest`, which checks the build on that machine. On
 these platforms the results are compared with the results of the reference platform, not
 with the original, within a stated tolerance that the bundled cases test wherever they are
-run:
+run (by the user who builds there; no workflow of a tool runs on these platforms):
 
 | What | Rule on a platform that is not the reference |
 |---|---|
@@ -463,13 +463,19 @@ the tool's name.
   Windows or Linux arm64 builds from source (`cargo build --release`, a Rust toolchain is
   all it needs) and runs `selftest`; their agent does both in a minute. What protects them
   is the bundled answer key, `selftest` on their own machine, and the CI of `fast_core`,
-  which runs every routine the results rest on on all four platforms before each of its releases. A release run on four
-  platforms cost 60 to 100 billed minutes and waited for a macOS runner; it bought little
-  beyond that.
+  which runs every routine the results rest on on all four platforms before each of its
+  releases. A release run on four platforms cost 60 to 100 billed minutes and waited for a
+  macOS runner; it bought little beyond that.
+* **No workflow of a tool runs on macOS, Windows or Linux arm64**, on a release or by hand
+  (decided 3 December, issue 26). The other platforms are tested where the shared routines
+  live, in `fast_core`. What a tool has of its own that depends on the platform (vector
+  instructions, file reading at an offset) has a portable path beside it that the tests run
+  on Linux x86-64 behind a switch, and `cargo check --target` for the other three targets
+  finds what does not compile there. That is weaker than running the tests there: say so in
+  the tool's validation document, and do not write "tested on all platforms".
 * Started by hand (Actions tab, or the command at the top of `release.yml`), the workflow
-  builds and tests on all four platforms and publishes nothing. Run it before merging a
-  new version that changes platform-specific code of the tool itself (vector instructions,
-  file reading at an offset), not for every release.
+  builds and tests the Linux x86-64 binary and the Apptainer image and publishes nothing:
+  the way to try a change to the build or to the container recipe before a release.
 * Nothing in CI may need restricted data or a secret other than the built-in token.
 
 ### Containers
@@ -507,12 +513,11 @@ standard runners are free; the rules below stay, because they also keep runs sho
 
 * **There is no budget per tool.** A tool uses the minutes its work needs. As measured on
   the model repositories, a CI run costs 2 to 3 billed minutes, a release (Linux only)
-  about 20, and the run by hand on four platforms 60 to 100, most of it the macOS job.
+  about 20. No workflow of a tool uses a macOS or Windows runner.
 * What the templates do to keep runs short, and what a change to them must keep: push runs
   only on `main`, so that a pull request is tested once and not twice; a newer push cancels
   the run in progress; one CI job and not several, since each is rounded up; the Rust build
-  is cached; every job has a `timeout-minutes`; the macOS, Windows and arm64 builds run
-  only by hand, never on a push, a pull request, a release or a schedule.
+  is cached; every job has a `timeout-minutes`; nothing runs on macOS, Windows or arm64.
 * Push a piece of work when it is done, not after every commit: each push to a pull request
   is a run.
 * **Check** the minutes of a tool with
@@ -592,9 +597,9 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Original pinned (version, build, dependencies), with a container recipe in the
       repository
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
-- [ ] Built from source on Linux arm64, macOS arm64 and Windows x86-64 (`release.yml`
-      started by hand, once), the bundled cases pass within the tolerance; the README says
-      which platforms are identical
+- [ ] `cargo check --release --tests` passes for the Linux arm64, macOS arm64 and Windows
+      x86-64 targets, and every platform-specific path has a portable one beside it that
+      the tests run on Linux x86-64; the README says what is known about the other platforms
 - [ ] Improved mode compared with the exact mode; every difference counted and explained
 - [ ] Random methods: exact mode identical for the same seed; the README states what the
       default mode promises about its random numbers, and the statistical comparison is in
