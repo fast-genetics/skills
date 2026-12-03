@@ -179,10 +179,12 @@ This is the one rule on identity and platforms; the rest of the skill refers to 
 
 **Linux x86-64 is the reference platform.** There the exact mode is identical to the
 original, as above, and there is no tolerance: not for a last digit, not for a hard case.
-Every tool is also built natively for **macOS on Apple silicon (arm64), Windows x86-64 and
-Linux arm64**. On these the results are compared with the results of the reference
-platform, not with the original, within a stated tolerance that the bundled cases test on
-every release:
+Every tool also builds from source, natively, on **macOS on Apple silicon (arm64), Windows
+x86-64 and Linux arm64**. No binary is released for them: whoever needs one runs
+`cargo build --release` and then `selftest`, which checks the build on that machine. On
+these platforms the results are compared with the results of the reference platform, not
+with the original, within a stated tolerance that the bundled cases test wherever they are
+run:
 
 | What | Rule on a platform that is not the reference |
 |---|---|
@@ -451,25 +453,23 @@ the tool's name.
   `version` in `Cargo.toml` and adds its notes, `docs/releases/vX.Y.Z.md` (what changed, and
   any result that changes). On every pull request the shared job `release-version` of
   `fast-genetics/.github` checks that a new version has its notes. When a new version
-  reaches `main`, the workflow builds the binary natively on the four platforms of step 3,
-  runs the bundled cases and `selftest` on each, builds the Apptainer image, and the shared
-  job `release-publish` tags the commit `v1.2.3` and publishes the release with the notes,
-  the binaries, the image and their checksums; then the Docker image is pushed. Nobody makes a tag by hand. A library without
-  binaries (`fast_core`) calls the same two jobs from its `ci.yml`.
-
-  | Release file | Built on | Runs on |
-  |---|---|---|
-  | `<tool>-x86_64-linux` | manylinux2014 | Linux x86-64, glibc 2.17 or newer (the reference platform) |
-  | `<tool>-aarch64-linux` | manylinux2014, arm64 runner | Linux arm64, glibc 2.17 or newer |
-  | `<tool>-arm64-macos` | macOS 14 runner | macOS 11 or newer on Apple silicon |
-  | `<tool>-x86_64-windows.exe` | Windows runner | Windows 10 or newer, x86-64 |
-
-  Started by hand (Actions tab, or the command at the top of `release.yml`), the same
-  workflow builds and tests on all four platforms and publishes nothing. Run it before
-  merging a new version that touches platform-specific code.
-* The macOS binary is not signed. Downloaded with `curl` it runs as it is; downloaded with a
-  browser, macOS blocks it until `xattr -d com.apple.quarantine <tool>-arm64-macos`. The
-  README says so.
+  reaches `main`, the workflow builds the binary for the reference platform
+  (`<tool>-x86_64-linux`, in manylinux2014, for glibc 2.17 or newer), runs the bundled cases
+  and `selftest` on it, builds the Apptainer image, and the shared job `release-publish`
+  tags the commit `v1.2.3` and publishes the release with the notes, the binary, the image
+  and their checksums; then the Docker image is pushed. Nobody makes a tag by hand. A
+  library without binaries (`fast_core`) does the same from its `ci.yml`.
+* **What a release does not hold: binaries for the other platforms.** A user on macOS,
+  Windows or Linux arm64 builds from source (`cargo build --release`, a Rust toolchain is
+  all it needs) and runs `selftest`; their agent does both in a minute. What protects them
+  is the bundled answer key, `selftest` on their own machine, and the CI of `fast_core`,
+  which runs every routine the results rest on on all four platforms before each of its releases. A release run on four
+  platforms cost 60 to 100 billed minutes and waited for a macOS runner; it bought little
+  beyond that.
+* Started by hand (Actions tab, or the command at the top of `release.yml`), the workflow
+  builds and tests on all four platforms and publishes nothing. Run it before merging a
+  new version that changes platform-specific code of the tool itself (vector instructions,
+  file reading at an offset), not for every release.
 * Nothing in CI may need restricted data or a secret other than the built-in token.
 
 ### Containers
@@ -506,13 +506,13 @@ by its runner: Linux 1, Windows 2, macOS 10. Once a repository is public its run
 standard runners are free; the rules below stay, because they also keep runs short.
 
 * **There is no budget per tool.** A tool uses the minutes its work needs. As measured on
-  the model repositories, a CI run costs 2 to 3 billed minutes and a release on four
-  platforms 60 to 80, most of it the macOS job.
+  the model repositories, a CI run costs 2 to 3 billed minutes, a release (Linux only)
+  about 20, and the run by hand on four platforms 60 to 100, most of it the macOS job.
 * What the templates do to keep runs short, and what a change to them must keep: push runs
   only on `main`, so that a pull request is tested once and not twice; a newer push cancels
   the run in progress; one CI job and not several, since each is rounded up; the Rust build
   is cached; every job has a `timeout-minutes`; the macOS, Windows and arm64 builds run
-  only on a tag or by hand, never on a push, a pull request or a schedule.
+  only by hand, never on a push, a pull request, a release or a schedule.
 * Push a piece of work when it is done, not after every commit: each push to a pull request
   is a run.
 * **Check** the minutes of a tool with
@@ -592,8 +592,9 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] Original pinned (version, build, dependencies), with a container recipe in the
       repository
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
-- [ ] Native binaries for Linux arm64, macOS arm64 and Windows x86-64 pass the bundled
-      cases within the tolerance; the README says which platforms are identical
+- [ ] Built from source on Linux arm64, macOS arm64 and Windows x86-64 (`release.yml`
+      started by hand, once), the bundled cases pass within the tolerance; the README says
+      which platforms are identical
 - [ ] Improved mode compared with the exact mode; every difference counted and explained
 - [ ] Random methods: exact mode identical for the same seed; the README states what the
       default mode promises about its random numbers, and the statistical comparison is in
@@ -605,8 +606,8 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts and the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
-- [ ] A release exists with the four binaries and the Apptainer image; each binary and both
-      images pass `selftest`
+- [ ] A release exists with the Linux x86-64 binary and the Apptainer image; the binary and
+      both images pass `selftest`
 - [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
       are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
