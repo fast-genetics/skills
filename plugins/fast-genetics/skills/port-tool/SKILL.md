@@ -151,10 +151,10 @@ is a working rule, not legal advice.
 Pin: the version (and commit), how it was built or installed, and everything its numbers
 depend on (BLAS, the C maths library, compiler, R or Python version).
 
-**The original's container is a recipe in the repository** (`container/original/`). It must
-have been built once, and the bundled answer key made again inside it and found identical.
-No image of the original is published: the recipe, with its pinned versions, is what lets
-anyone run the original.
+**The original's container is a recipe in the repository** (`container/original/`), with the
+pinned versions, for whoever wants to run the original. That is all that is asked: nobody
+has to build it, no workflow builds it, and no image of the original is published. The
+container that is built, checked and published is the tool's own (step 9).
 
 There is one standard: **the exact mode reproduces the original's results, and anyone can
 verify it.** Reproduced means identical: the files the original writes, byte for byte, or,
@@ -456,9 +456,9 @@ the tool's name.
   hand, the workflow builds and checks the image and publishes nothing: do this once when
   `container/<tool>.def` is written or changed. The image is kept as a file of the GitHub
   release of its version, and nowhere else. A release file can be at most 2 GiB.
-* **The container of the original** (step 3) is the recipe in `container/original/`, built
-  once and checked against the bundled answer key. No image of it is published and none is
-  kept: not as a release file, not as a package.
+* **The container of the original** (step 3) is the recipe in `container/original/` and
+  nothing more. It is not built in CI, and no image of it is published or kept: not as a
+  release file, not as a package. Whoever wants the original builds it from the recipe.
 * `container/<tool>.def` stays in the repository for clusters that must build from source.
 * **Visibility.** While a repository is private, its release files and its image can only
   be fetched by members, so the install commands of the README do not work for anyone
@@ -559,8 +559,8 @@ files, the container image and the texts of issues and pull requests for these.
 - [ ] What identity rests on listed in the proposal, with where each item comes from;
       every point of step 1 where guidance was needed asked and answered in the issue
 - [ ] Licence of the original checked and stated in the README; `THIRD_PARTY.md` complete
-- [ ] Original pinned (version, build, dependencies); its container recipe built once, and
-      the bundled answer key made again inside it and found identical
+- [ ] Original pinned (version, build, dependencies), with a container recipe in the
+      repository
 - [ ] Exact mode identical to the original on the whole answer key on Linux x86-64
 - [ ] Native binaries for Linux arm64, macOS arm64 and Windows x86-64 pass the bundled
       cases within the tolerance; the README says which platforms are identical

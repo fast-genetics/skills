@@ -46,8 +46,8 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    the original, its version and licence, what was ported from source and what was written
    from the paper. Closed binaries are never decompiled.
 2. **The original is pinned.** Version, build and dependencies, with a container recipe in
-   the repository that has been built once and gives the bundled answer key again. No image
-   of the original is published.
+   the repository for whoever wants to run it. No image of the original is built or
+   published; the container that is published is the tool's own.
 3. **An exact mode that reproduces the original.** Identical output (files byte for byte,
    or returned numbers bit for bit) on Linux x86-64, the reference platform, errors of the
    original included (for random methods, for the same seed; see point 6). There is no
