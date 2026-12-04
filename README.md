@@ -14,6 +14,7 @@ replacements of statistical-genetics software.
 | `coloc_fast` | `coloc::coloc.abf()` for many pairs, with a pipeline in R around them, and `coloc.susie()` (its SuSiE fits by `susie_fast`) | [AGENTS.md](https://github.com/fast-genetics/coloc_fast/blob/main/AGENTS.md) |
 | `mr_fast` | TwoSampleMR (`harmonise_data()`, `mr()` and its sensitivity analyses, the multivariable functions), MR-PRESSO and clumping with `ieugwasr::ld_clump()`, for many exposure-outcome pairs | [AGENTS.md](https://github.com/fast-genetics/mr_fast/blob/main/AGENTS.md) |
 | `ldsc_fast` | LDSC (CBIIT/ldsc, the Python 3 version of bulik/ldsc): LD scores (`--l2`), heritability (`--h2`), partitioned heritability and cell-type analysis (`--h2-cts`), genetic correlation (`--rg`), `munge_sumstats.py`, `make_annot.py` | [AGENTS.md](https://github.com/fast-genetics/ldsc_fast/blob/main/AGENTS.md) |
+| `hyprcoloc_fast` | the R package hyprcoloc (`hyprcoloc()`, `cred.sets()`, the matrix of `sensitivity.plot()`): multi-trait colocalisation, one region with many traits or many regions in a table | [AGENTS.md](https://github.com/fast-genetics/hyprcoloc_fast/blob/main/AGENTS.md) |
 
 **Making a tool.** The one skill here is the method the tools above were made with, for
 anyone who wants to port another tool. It costs the agent about 60 tokens of context until a
