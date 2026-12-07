@@ -496,20 +496,20 @@ the tool's name.
   nothing more. It is not built in CI, and no image of it is published or kept: not as a
   release file, not as a package. Whoever wants the original builds it from the recipe.
 * `container/<tool>.def` stays in the repository for clusters that must build from source.
-* **Visibility.** While a repository is private, its release files and its image can only
-  be fetched by members, so the install commands of the README do not work for anyone
-  else. When the repository is made public the releases become public with it; the
-  container image does not: set the package's visibility to public once, in the package's
-  settings on GitHub. The organisation must allow public packages for this (organisation
-  settings, Packages); while it does not, the image can be pulled by members only, and the
-  binary and the `.sif` file of the release are what everyone else uses.
+* **Visibility.** The repositories are public, and so are their release files. The
+  container image is not public by itself: after the first release, set the package's
+  visibility to public once, in the package's settings on GitHub. The organisation must
+  allow public packages for this (organisation settings, Packages); until that is done the
+  image can be pulled by members only, and the binary and the `.sif` file of the release
+  are what everyone else uses. Check it without logging in
+  (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest` on a machine with no
+  GitHub login).
 
 ### CI minutes
 
-While the repositories are private, the organisation has 2,000 free Actions minutes a month
-for all of them together. Every job is billed in whole minutes, rounded up, and multiplied
-by its runner: Linux 1, Windows 2, macOS 10. Once a repository is public its runs on
-standard runners are free; the rules below stay, because they also keep runs short.
+The repositories are public, so their runs on standard runners are free. GitHub counts
+every job in whole minutes, rounded up, and multiplies by its runner: Linux 1, Windows 2,
+macOS 10. The rules below stay, because they keep runs short.
 
 * **There is no budget per tool.** A tool uses the minutes its work needs. As measured on
   the model repositories, a CI run costs 2 to 3 billed minutes, a release (Linux only)
@@ -576,7 +576,7 @@ container/            Dockerfile and Apptainer definition; container/original/ f
 .github/              workflows (ci.yml, release.yml) and the issue forms
 ```
 
-Everything here becomes public. Never commit, and never write into an issue, a pull
+Everything here is public. Never commit, and never write into an issue, a pull
 request, a commit message or a CI log:
 
 * genotypes, per-variant statistics, LD matrices or anything else derived from
@@ -585,8 +585,11 @@ request, a commit message or a CI log:
 * credentials, tokens, or the contents of environment variables;
 * details of unpublished analyses the data came from.
 
-Before a repository is made public, check every commit of every branch, the release
-files, the container image and the texts of issues and pull requests for these.
+Before the first push of a new repository, and before every later one, check every commit
+of every branch, the release files, the container image and the texts of issues and pull
+requests for these. Set the author address of git on every machine that commits to a
+`noreply` address: an address made of a machine's user and host name says where the work
+ran.
 
 ## 12. Before the tool is announced
 
