@@ -505,6 +505,20 @@ the tool's name.
   (`apptainer pull docker://ghcr.io/fast-genetics/<tool>:latest` on a machine with no
   GitHub login).
 
+### A new repository is public from its first day
+
+A repository of the organisation is created public, so that nothing has to be switched,
+checked and unlocked later. The rule of step 11 therefore holds from the first commit: there
+is no private phase in which something can be written and cleaned up afterwards. Its
+settings, made once by an owner when it is created (a session cannot change them):
+
+* visibility public; "Automatically delete head branches" on (Settings, General);
+* a branch protection rule on `main` that requires the check `test` of `ci.yml`, added once
+  the first run of CI exists;
+* after the first release, the container package set to public (see "Visibility" above).
+  GitHub creates a package private whatever the repository is, and offers no way to change
+  that from a workflow, so this is one click per tool.
+
 ### CI minutes
 
 The repositories are public, so their runs on standard runners are free. GitHub counts
@@ -619,4 +633,6 @@ ran.
 - [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
       are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
+- [ ] The repository's settings are those of step 9 (public, head branches deleted on merge,
+      `main` protected with the check `test`), and the image pulls without a login
 - [ ] A row for the tool in the organisation's tables
