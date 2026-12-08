@@ -1,6 +1,6 @@
 ---
 name: review-port
-description: Use when asked to review, check or judge a fast-genetics tool or a part of one that someone else ported (an agent on another model, a member's agent, or a contributor from outside the organisation), or to make its held-out test set. Covers who may review, making an independent data set before reading the port's own tests, running the original and the port on it as the verdict, looking for tests that cannot fail and claims wider than what was tested, what happens after a failure, and how the result is reported. Not for porting (port-tool) or adding a part (extend-tool).
+description: Use when you are the independent reviewer of a fast-genetics tool or a part of one that another agent or person ported: started by the porting session as a separate agent for the held-out review that every tool gets, or asked to review, check or judge one that someone else ported (an agent on another model, a member's agent, or a contributor from outside the organisation), or to make its held-out test set. Covers who may review, making an independent data set before reading the port's own tests, running the original and the port on it as the verdict, looking for tests that cannot fail and claims wider than what was tested, what happens after a failure, and how the result is reported. Not for porting (port-tool) or adding a part (extend-tool).
 ---
 
 # Reviewing a port
@@ -10,21 +10,32 @@ can fit its own tests: the cases it thought of pass, and the ones it did not thi
 never run. This skill is the second pair of eyes. It judges the port on inputs the porter
 never saw, and then reads the port for what cannot be trusted.
 
-It is used for every tool before it is announced (step 12 of
-[`port-tool`](../port-tool/SKILL.md)), for a part added with
-[`extend-tool`](../extend-tool/SKILL.md), and as the maintainer's check of a tool that a
-contributor from outside the organisation built ("If you are not a member of the
-organisation" in
-[CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md)).
+It is used in two situations, with the same steps:
+
+* **As a step of making a tool.** The porting session starts the reviewer itself, as a
+  separate agent with a brief and none of its conversation, before the tool is announced
+  (step 4 of [`port-tool`](../port-tool/SKILL.md), "The development key and the held-out
+  set", which says what the brief holds), and again for a part added with
+  [`extend-tool`](../extend-tool/SKILL.md). Nobody has to submit anything first, and the
+  porter does not wait for a maintainer.
+* **As a review of someone else's work.** A maintainer starts a session to check a pull
+  request, or a tool that a contributor from outside the organisation built ("If you are
+  not a member of the organisation" in
+  [CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md));
+  section 8 adds what comes first then.
+
+If you are the reviewer, you are in one of the two, and the steps below are yours.
 
 Work in this order. The order is the method: the held-out set is fixed before the port's
 own tests are read.
 
 ## 1. Who reviews
 
-* **Not the porter.** A new session that has not seen the porting work, started by a
-  maintainer. A session that wrote any of the port, or was handed its conversation, cannot
-  review it.
+* **Not the porter.** An agent that has not seen the porting work: a separate agent that
+  the porting session starts with a brief alone, or a new session that a maintainer starts.
+  A session that wrote any of the port, or was handed its conversation, cannot review it;
+  it can start the reviewer, post the reviewer's manifest hash, and fix what the reviewer
+  reports.
 * **Another model.** The review is run on a different model from the one that wrote the
   port, of another maker where one is available: two sessions of one model share their
   blind spots. The pull request of the port names the model and the harness that wrote it
@@ -94,6 +105,22 @@ issue of the review. From here on the set does not change. A case that turns out
 wrong (the reviewer's mistake, an input the original itself does not handle the same way
 twice) is taken out by name in the report, with its reason, not silently.
 
+Four things to settle before the hash is posted, because nothing can be changed after it:
+
+* **What of the log and of standard error is compared**, written down from the wording of
+  the tool's documents as they stand. If the tool then writes less than the documents
+  say, that is a finding about the claim; the rule is not bent to the tool afterwards.
+* **Hash what the original writes the same way twice.** A raw log holds the time of the
+  run, so its hash cannot be made again; hash the log without those lines, so that anyone
+  can make the set again from the script and compare the manifest.
+* **Run the repository's secret scan over the manifest.** A scanner takes a long
+  hexadecimal string after a word such as `token` or `key` for a secret, and a call named
+  `p_nan_tokens` is enough. Rename such a call now: a manifest whose hash is posted cannot
+  be reworded, and a scan is not switched off for it.
+* **Which executable of the original was run.** Run it in the pinned container; where the
+  reviewer runs a copy outside it, the report gives its SHA-256, and the recipe of the
+  original should check that hash too (ask the porter to add it when it does not).
+
 ## 4. The verdict: run it once
 
 * Run the tool under review (the released binary, or the commit named in the issue) in its
@@ -108,6 +135,8 @@ twice) is taken out by name in the report, with its reason, not silently.
 * **The first run is the result.** Record it before anything is fixed: the number of calls,
   how many were identical, and each one that differed. This number is reported whatever
   happens afterwards.
+* Note the SHA-256 of the binary that was run. The porter does not rebuild it while a run
+  is under way.
 * Then compare the set with the port's own key: calls that the porter already had are
   counted and reported. They are not a fault, and they are not evidence either.
 

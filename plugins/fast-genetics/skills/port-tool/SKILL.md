@@ -335,11 +335,42 @@ Limit the published claim to what the comparison checks.
 Everything above is the **development key**: the porter builds it, sees it, and works
 against it. A port can fit its own key, so the verdict on a tool does not come from it.
 
-* **The held-out set is made by someone else,** with the
-  [`review-port` skill](../review-port/SKILL.md): another agent, in a new session, on
-  another model than the one that ported, from the original's documentation and the scope
-  table of `AGENTS.md` alone, before it reads the port's tests. The porter does not make
-  it, does not choose its cases and does not see it before it has been run.
+* **The held-out set is made by someone else:** another agent, with no memory of the
+  porting work, on another model than the one that ported, from the original's
+  documentation and the scope table of `AGENTS.md` alone, before it reads the port's tests.
+  The porter does not make it, does not choose its cases and does not see it before it has
+  been run.
+* **The porter starts it. It is a step of making the tool, not something to wait for.** When
+  the development key and the public campaign pass, the porting session starts the reviewer
+  itself, as a separate agent:
+  * a fresh agent, not a copy of this session: it gets a brief and nothing of the
+    conversation. On another model where the harness offers one (of another maker where one
+    is available); where it offers none, say so in the report and ask the person who directs
+    the work whether a review on the same model will do for now.
+  * **The brief** names what the reviewer may read (sections 2 and 3 of
+    [`review-port`](../review-port/SKILL.md): the original's documentation, the scope table
+    and the interface in `AGENTS.md`, `container/original/`), what it may not open before
+    its set is fixed (`tests/`, `validation/`, `docs/`, the source, the README, the issue),
+    where the pinned original and the public data are, and a work directory of its own. It
+    says nothing about which cases the key holds, what was hard, or what is expected to
+    pass. An agent on the same machine can open the forbidden paths, so the brief forbids
+    them by name and the reviewer confirms in its report that it opened none.
+  * **In two phases.** First the reviewer makes its set, runs the original on it, and
+    returns the SHA-256 of its manifest, without having run the tool. The porter posts that
+    hash in the tool's issue. Only then is the same reviewer told where the tool's binary
+    is, runs it once, and reads the port (sections 4 and 5 of `review-port`).
+  * **The porter posts the first-run result in the issue before fixing anything**, as it
+    came, failures first. A result that is reported only after the fixes is not a first run.
+  * The reviewer reports and does not fix. The porter fixes at the cause, adds the failing
+    calls and the classes the reviewer's set had and the key lacked to the bundled key, and
+    has the same reviewer run its whole unchanged set again, on a binary that is not
+    rebuilt meanwhile, and read the changed code: fixes made in a hurry have errors of
+    their own (the first review run this way found two in the fixes).
+  * A finding about a claim ("the log holds every line that...") is answered by making
+    the tool do what is claimed or by making the claim exact, and the account says which.
+    It is not answered by widening the filter of the comparison without saying so.
+  A review asked for by a maintainer, or of a pull request from someone else, is the same
+  method started from the other side: `review-port` says how.
 * **What the porter owes the reviewer:** the scope table and the interface in `AGENTS.md`
   exact enough to call the tool from them alone, the recipe of the original's container
   (step 3), and the name of the model and the harness that wrote the port, in the pull
@@ -794,7 +825,8 @@ ran.
       `docs/VALIDATION.md`
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
-- [ ] Held-out review done with `review-port` by another agent on another model; the
+- [ ] Held-out review started by the porter and done by another agent on another model (the
+      method of `review-port`); the
       first-run result, the fixes and the result after them are in `docs/VALIDATION.md`,
       with the model and harness that ported and that reviewed
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
