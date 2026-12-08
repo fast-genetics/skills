@@ -48,7 +48,8 @@ plain, ask in the proposal; the owner decides.
 
 ## 2. Propose it, briefly
 
-In an issue of `fast-genetics/skills`, with the label of the tool. No form, five answers:
+In an issue of `fast-genetics/skills` that names the tool (with its label, where it has
+one). No form, five answers:
 
 * **What** is added, in the original's own names (functions, options, formats), and what
   stays out.

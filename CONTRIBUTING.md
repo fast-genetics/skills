@@ -50,8 +50,8 @@ to be faster, is not already ported by someone else, and has a licence that allo
 ## Add to a tool
 
 A function, command, option, input format or version of the original that a tool does not
-cover yet is added to that tool; it is not a new tool. Open an issue with the tool's label
-that says what is added, who needs it and what it costs in the original, why it was left
+cover yet is added to that tool; it is not a new tool. Open an issue that names the
+tool and says what is added, who needs it and what it costs in the original, why it was left
 out, what its results rest on, and whether it can be reproduced exactly. The method is the
 [`extend-tool` skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/extend-tool/SKILL.md):
 the answer key of the new part first, the exact mode identical to the original, nothing that
