@@ -565,8 +565,22 @@ the tool's name.
 
 A repository of the organisation is created public, so that nothing has to be switched,
 checked and unlocked later. The rule of step 11 therefore holds from the first commit: there
-is no private phase in which something can be written and cleaned up afterwards. Its
-settings, made once by an owner when it is created (a session cannot change them):
+is no private phase in which something can be written and cleaned up afterwards.
+
+**Who creates it.** Where the agent runs with the owner's own GitHub login (a terminal on
+their machine), it creates the repository itself, public, with `main` as its first branch:
+`gh repo create fast-genetics/<tool> --public`, then
+`gh api -X PATCH repos/fast-genetics/<tool> -F delete_branch_on_merge=true`, and the first
+push goes to `main`. A cloud session cannot: it may create only a private repository, may not
+change a repository's settings, and pushes to its own working branch, which then becomes the
+default branch of an empty repository. There, before the first push, say so to the owner and
+give them the three settings to make by hand (Settings, General: default branch `main` once
+it exists, "Automatically delete head branches" on, visibility public), or ask them to
+create the repository public themselves and attach it. Do not start work in a private
+repository and leave the switch for later: a job queued while the repository is private can
+wait for a runner that never comes (macOS), and no tool can pin a tag of a private repository.
+
+Its settings, made once when it is created:
 
 * visibility public; "Automatically delete head branches" on (Settings, General);
 * after the first release, the container package set to public (see "Visibility" above).
