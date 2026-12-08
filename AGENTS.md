@@ -8,6 +8,9 @@ organisation (`plugins/fast-genetics/skills/`), the organisation's rules for con
   keep `CONTRIBUTING.md` and `references/README_TEMPLATE.md` in step with it.
 * `plugins/fast-genetics/skills/extend-tool/`: how a part of an original is added to the tool
   that already holds the rest. It names steps of `port-tool` by number: keep the two in step.
+* `plugins/fast-genetics/skills/review-port/`: how a port is judged by an agent that did not
+  write it, on a held-out set. `port-tool` (step 4 and step 12), `extend-tool` (step 3) and
+  `CONTRIBUTING.md` refer to it: keep them in step.
 * There is no skill for using a tool, and none is to be added. How to use a tool is written
   in one place, the `AGENTS.md` of the tool's repository. A new tool adds a row to the table
   of `README.md` here, nothing else.

@@ -24,13 +24,14 @@ end. Each `AGENTS.md` begins with what of the original is here and what is not, 
 missing part is added to the tool that holds the rest (`extend-tool` below), not made as a
 new tool.
 
-**Making a tool, and adding to one.** The two skills here are the method the tools above
-were made with. Each costs the agent only its description, a few lines of context, until a task needs it.
+**Making a tool, adding to one, and reviewing one.** The three skills here are the method the tools above
+are made and checked with. Each costs the agent only its description, a few lines of context, until a task needs it.
 
 | Skill | Use when |
 |---|---|
 | [`port-tool`](plugins/fast-genetics/skills/port-tool/SKILL.md) | making a faster drop-in replacement of an existing tool that must give the original's results: choosing the target, the licence check, the answer key, the exact port and the improved mode, validation on public data, benchmarks, releases and the [README template](plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md) |
 | [`extend-tool`](plugins/fast-genetics/skills/extend-tool/SKILL.md) | adding to a tool that exists a function, command, option, input format or version of its original that it does not cover yet, or asked for a new tool whose original is already ported in part: what is already there, the short proposal, the answer key and the port of the new part, its validation, benchmark, documents and release |
+| [`review-port`](plugins/fast-genetics/skills/review-port/SKILL.md) | reviewing a tool or a part that someone else ported, from inside or outside the organisation: who may review (another agent on another model), a held-out set made before the port's own tests are read, the verdict of its first run, tests that cannot fail and claims wider than what was tested, and the report |
 
 ## Install
 

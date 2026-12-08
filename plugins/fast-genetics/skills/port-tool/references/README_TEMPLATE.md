@@ -127,6 +127,10 @@ If no error was found, say so in one line and keep the section.}
 {Data, configurations and result in one paragraph, and how to repeat it. Behaviour of the
 original that is odd but intended, and reproduced.}
 
+{The held-out review, in one sentence: how many calls an independent reviewer made and ran,
+how many were identical on the first run, and a link to "Held-out review" in
+`docs/VALIDATION.md`.}
+
 </details>
 
 <details>

@@ -1,6 +1,6 @@
 ---
 name: port-tool
-description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, what identity rests on, when to ask for guidance, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, simulated data for scale, benchmarks, releases and the repository layout.
+description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, what identity rests on, when to ask for guidance, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, simulated data for scale, the held-out review, benchmarks, releases and the repository layout.
 ---
 
 # Porting a tool to fast-genetics
@@ -328,6 +328,30 @@ For each public interface advertised as compatible, substitute the port in a rep
 workflow and verify that the result can be used the same way. For each headline claim,
 introduce a difference that should violate it and confirm that the comparison detects it.
 Limit the published claim to what the comparison checks.
+
+### The development key and the held-out set
+
+Everything above is the **development key**: the porter builds it, sees it, and works
+against it. A port can fit its own key, so the verdict on a tool does not come from it.
+
+* **The held-out set is made by someone else,** with the
+  [`review-port` skill](../review-port/SKILL.md): another agent, in a new session, on
+  another model than the one that ported, from the original's documentation and the scope
+  table of `AGENTS.md` alone, before it reads the port's tests. The porter does not make
+  it, does not choose its cases and does not see it before it has been run.
+* **What the porter owes the reviewer:** the scope table and the interface in `AGENTS.md`
+  exact enough to call the tool from them alone, the recipe of the original's container
+  (step 3), and the name of the model and the harness that wrote the port, in the pull
+  request or the proposal issue. Where the session may not write the name of its own model
+  into a repository, the person who directs the work adds it.
+* **It is run once, and the first run is the result.** `docs/VALIDATION.md` reports it in a
+  section "Held-out review": how many calls, how many identical on the first run, what was
+  fixed, and the result after the fixes.
+* **A failure is fixed at its cause.** The failing calls go into the bundled key. A fix
+  that makes the reported input pass and nothing else is not a fix.
+* **A used set is spent.** It is committed under `validation/heldout/` and becomes part of
+  the development key. A later review (a new major version, a part added with
+  `extend-tool`) makes a new one.
 
 ### Simulated data for scale
 
@@ -721,7 +745,8 @@ LICENSE               GPL-3.0-or-later unless step 2 says otherwise
 src/  tests/          the port; bundled cases against stored results of the original
 examples/             a runnable example on public data, with expected output
 validation/           scripts of the public campaign; validation/public for its job lists;
-                      validation/synthetic for the simulator, its cohort lists and hashes
+                      validation/synthetic for the simulator, its cohort lists and hashes;
+                      validation/heldout for the sets of the reviews, once they are spent
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
 docs/<TOOL>_NOTES.md  the errors of the original, and what else was learned about it
 docs/img/             the charts of the README, light and dark
@@ -762,6 +787,9 @@ ran.
       `docs/VALIDATION.md`
 - [ ] Bundled cases pass in CI without the original installed
 - [ ] Public campaign reproducible from `validation/` with public data only
+- [ ] Held-out review done with `review-port` by another agent on another model; the
+      first-run result, the fixes and the result after them are in `docs/VALIDATION.md`,
+      with the model and harness that ported and that reviewed
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
       time and peak memory beside it; machine, storage and runs at once are stated
 - [ ] Where simulated data were used: the script, the cohort list and the hashes are
