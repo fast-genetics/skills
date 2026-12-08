@@ -695,10 +695,12 @@ other details, and the original's licence.
    rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
    case; a link to `CONTRIBUTING.md`.
    It ends with the sections "What must never be written here" (the privacy rule of step
-   11, as what a session looks for before every commit, issue and pull request) and "Where
-   the work is tracked" (the board, and that all issues are filed in `fast-genetics/skills`),
-   both copied from a model repository. `AGENTS.md` is the file every session in the
-   repository reads, so the rule has to be there and not only in this skill.
+   11, as what a session looks for before every commit, issue and pull request), copied
+   from a model repository, and "Contributing, and where the work is tracked", which is a
+   link to the organisation's `CONTRIBUTING.md` and nothing more: where issues are filed,
+   how work is tracked and who merges a pull request are written there once, and no
+   repository repeats or changes them. `AGENTS.md` is the file every session in the
+   repository reads, so the privacy rule has to be there in full and not only in this skill.
 
 `CLAUDE.md` holds the one line `@AGENTS.md`, so that Claude Code loads the same guide.
 
