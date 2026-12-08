@@ -592,7 +592,9 @@ the tool's name.
   top of `ci.yml`).
 * **Release** (`release.yml`): a release is made by merging a pull request that raises
   `version` in `Cargo.toml` and adds its notes, `docs/releases/vX.Y.Z.md` (what changed, and
-  any result that changes). On every pull request the shared job `release-version` of
+  any result that changes). The same pull request puts the new version into the sentences of
+  the README's "How to cite", and changes what they say the default mode changes if the
+  release changes that. On every pull request the shared job `release-version` of
   `fast-genetics/.github` checks that a new version has its notes. When a new version
   reaches `main`, the workflow builds the binary for the reference platform
   (`<tool>-x86_64-linux`, in manylinux2014, for glibc 2.17 or newer), runs the bundled cases
