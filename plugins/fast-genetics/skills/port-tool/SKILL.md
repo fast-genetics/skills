@@ -97,6 +97,24 @@ belongs in `fast_core`, with its own answer key, and not in the tool: built ther
 makes every later tool cheaper. For mr_fast, rewriting the part of R the originals rest on
 was the largest single cost, and it was built inside the tool.
 
+**A crate of `fast_core`, or a tool of its own?** What results rest on is a crate of
+`fast_core`; what a person runs to reach a goal is a tool with its own repository
+([issue 32](https://github.com/fast-genetics/skills/issues/32)). A part is made as a tool,
+through this whole skill, only when all three hold:
+
+* someone would run it by itself, through the original's own command or function;
+* the original is slow enough for that user that a benchmark can show a gain;
+* it covers what that user needs from start to end (the scope rule of the proposal), not
+  only the routines some other tool happened to call.
+
+Otherwise it is a crate. A crate holds the slice of its original that the tools need
+(`fast_numpy` is what LDSC calls of NumPy, not NumPy); its answer key against the pinned
+original is its validation, and it has no command line, benchmark, container or binary.
+A tool made by this rule still takes its routines from `fast_core`, and leaves there the
+ones a second tool uses. The crates stay in one repository under one tag: a released
+routine never changes a bit, so a newer tag costs a tool nothing, one tag means one copy of
+each shared crate in a tool's build, and the other platforms are tested in one place.
+
 Do not estimate the work in days or sessions: such guesses are not a measurement. The list
 above, with what is missing, is what the decision rests on.
 
