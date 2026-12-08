@@ -149,6 +149,24 @@ build, test and find your way around. A new upstream
 version is supported by adding it next to the existing ones (as `--susier-version` does),
 not by replacing them.
 
+## Who merges a pull request
+
+Different rules hold for work from inside the organisation and from outside it.
+
+* **From a member of the organisation, or an agent a member directs** (the pull request
+  comes from a branch of the repository itself): no reviewer is asked for by default, and
+  nothing waits for one. When the pull request has no conflict and its checks have passed
+  (or the repository runs none on it), it is ready: the member merges it, or tells their
+  agent to. An agent says that it is ready and asks its person whether to merge; it does not
+  wait for a review that nobody was asked to give, and it does not merge without being
+  told to. A member who wants a second pair of eyes requests a reviewer by name, and then
+  that review is waited for.
+* **From outside the organisation** (the pull request comes from a fork): a maintainer
+  reviews it and merges it. The contributor, and an agent working for them, waits for that
+  review, answers it, and does not merge.
+
+Pull requests are merged by squashing, so that `main` has one commit per pull request.
+
 ## Licence
 
 Contributions are under the licence of the repository they go into (GPL-3.0-or-later unless
