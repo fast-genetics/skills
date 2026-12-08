@@ -31,6 +31,13 @@ to be faster, is not already ported by someone else, and has a licence that allo
   has it. What is missing and could serve other tools is built in `fast_core`, with its own
   answer key, not in the tool; the tool depends on `fast_core` by a pinned tag. No estimate
   of days or sessions is asked for.
+* **A crate or a tool.** What results rest on is a crate of `fast_core`; what a person runs
+  to reach a goal is a tool with its own repository. A part becomes a tool only when someone
+  would run it by itself through the original's own interface, a benchmark can show that
+  user a gain, and it covers their goal from start to end. When such a tool is accepted, the
+  crates of its original move from `fast_core` into its repository, without a changed bit,
+  and that repository tests them on all four platforms; everything else stays in `fast_core`
+  under one tag (issue 32; the conditions are in the `port-tool` skill, step 1).
 * **Ask for guidance.** When something is missing from `fast_core`, when the work needs
   something the proposal did not list, when an item proves much larger or cannot be
   reproduced, or when the scope would change, the person or agent doing the work asks in the

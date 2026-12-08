@@ -57,6 +57,10 @@ A target is worth porting when all of these hold. Write the answers down in the 
 Poor targets: tools already written for speed by specialists (PLINK, bcftools, REGENIE),
 tools whose pain is a web service or data access and not computation, and tools whose
 results cannot be reproduced exactly (see step 3).
+A poor target as a whole can hold a good one: a use the original serves badly, such as
+many small runs on one panel, each of which loads it again (clumping thousands of traits
+with PLINK, one run per trait). Propose that use, with its measurement against the
+original's fastest way of doing it, not the whole tool.
 
 ### Scope is the user's goal, not one function
 
@@ -96,6 +100,43 @@ use (anything of a language's runtime, a generator, a numerical routine, a file 
 belongs in `fast_core`, with its own answer key, and not in the tool: built there once, it
 makes every later tool cheaper. For mr_fast, rewriting the part of R the originals rest on
 was the largest single cost, and it was built inside the tool.
+
+**A crate of `fast_core`, or a tool of its own?** What results rest on is a crate of
+`fast_core`; what a person runs to reach a goal is a tool with its own repository (decided in
+[issue 32](https://github.com/fast-genetics/skills/issues/32)). A part is made as a tool,
+through this whole skill, only when all three hold:
+
+* someone would run it by itself, through the original's own command or function;
+* the original is slow enough for that user that a benchmark can show a gain;
+* it covers what that user needs from start to end (the scope rule above), not only the
+  routines some other tool happened to call.
+
+Otherwise it is a crate. A crate holds the part of its original that the tools call
+(`fast_numpy` is what LDSC calls of NumPy, not NumPy); its answer key against the pinned
+original is its validation (`docs/VALIDATION.md` of `fast_core`), and it has no command
+line, benchmark, container or binary. A language's runtime, a numerical library and a file
+reader are crates by this test.
+
+When a tool is accepted by this test and `fast_core` holds crates of its original, the
+crates move into the tool's repository, and the other tools take them from there by a
+pinned tag. PLINK is the case: a `plink_fast`, once proposed and accepted, takes
+`fast_plink` and `fast_plink2`, and mr_fast and susie_fast then pin its tag beside
+`fast_core`'s. Such a move has conditions:
+
+* The crates move when the tool's repository exists and has released them, not before.
+  `fast_core` keeps them in its earlier tags, which never change, and drops them from `main`
+  in the release after every tool that used them has moved.
+* Nothing changes a bit in the move: the crate's answer key moves with it, and each tool
+  that changes its dependency shows its own key identical.
+* A repository that other tools depend on tests those crates on all four platforms before
+  each release, as `fast_core` does. This is the one case in which a tool's workflow runs
+  on macOS, Windows and Linux arm64.
+* A crate that moves must not depend on a crate of `fast_core` whose types it hands on, or
+  a tool that pins the two tags gets two copies of them. (`fast_plink` and `fast_plink2`
+  depend on none.)
+
+Everything else stays in `fast_core` under one tag: a released routine never changes a bit,
+so a newer tag costs a tool nothing.
 
 Do not estimate the work in days or sessions: such guesses are not a measurement. The list
 above, with what is missing, is what the decision rests on.
@@ -467,7 +508,9 @@ the tool's name.
   releases. A release run on four platforms cost 60 to 100 billed minutes and waited for a
   macOS runner; it bought little beyond that.
 * **No workflow of a tool runs on macOS, Windows or Linux arm64**, on a release or by hand
-  (decided 3 December, issue 26). The other platforms are tested where the shared routines
+  (decided 3 December, issue 26). The one exception is a tool whose repository holds crates
+  that other tools depend on (step 1, "A crate of `fast_core`, or a tool of its own?"): it
+  tests those crates on all four platforms before a release. The other platforms are tested where the shared routines
   live, in `fast_core`. What a tool has of its own that depends on the platform (vector
   instructions, file reading at an offset) has a portable path beside it that the tests run
   on Linux x86-64 behind a switch, and `cargo check --target` for the other three targets
