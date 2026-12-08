@@ -37,6 +37,9 @@ Rules:
 {What this is, in two to four sentences: what was rewritten, that the method is unchanged,
 why the output is the same, and when the original is the better choice.}
 
+{One sentence, when the tool is not the whole original: "It covers {the part}, not all of
+{the original}: [what is here and what is not](AGENTS.md#what-of-the-original-is-here-and-what-is-not)."}
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/{chart}-dark.svg">
   <img alt="{The chart in one sentence, with its numbers}" src="docs/img/{chart}-light.svg" width="760">

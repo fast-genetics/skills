@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The aim of fast-genetics: established, trusted tools made cheap enough to run, and documented well enough, that people and AI agents can do analyses that were too costly before. Identity with the original is the means: it makes a faster tool trustworthy without validating the method again. The method is the [port-tool skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/SKILL.md); its step 1 explains the questions below.
+        The aim of fast-genetics: established, trusted tools made cheap enough to run, and documented well enough, that people and AI agents can do analyses that were too costly before. Identity with the original is the means: it makes a faster tool trustworthy without validating the method again. The method is the [port-tool skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/SKILL.md); its step 1 explains the questions below. First look whether a tool of the organisation already covers part of the original (the table in the [README](https://github.com/fast-genetics/skills#readme), and the top of that tool's `AGENTS.md`): a missing part is added to that tool, with a plain issue and the [extend-tool skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/extend-tool/SKILL.md), not proposed as a new tool here.
   - type: input
     id: tool
     attributes:

@@ -1,6 +1,6 @@
 {
   "name": "fast-genetics",
-  "description": "The skill for making exact, faster drop-in replacements of statistical-genetics tools (susieR, GCTA-COJO, ...)",
+  "description": "The skills for making and extending exact, faster drop-in replacements of statistical-genetics tools (susieR, GCTA-COJO, ...)",
   "owner": {
     "name": "fast-genetics"
   },
