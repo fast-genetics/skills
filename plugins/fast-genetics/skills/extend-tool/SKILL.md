@@ -77,6 +77,10 @@ before the owner has answered the proposal.
   cases, input the original stops on (with its message), and input that is damaged.
 * The cases that exist are not made again with other results. If the script changes one of
   them, find out why before going on.
+* This key is the development key of the part. Its verdict is a held-out set for the part,
+  made and run by another agent on another model with the
+  [`review-port` skill](../review-port/SKILL.md); say in the pull request which model and
+  harness wrote the part.
 
 ## 4. The port
 

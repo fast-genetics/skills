@@ -100,7 +100,11 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    the scripts in `validation/` and data that can be downloaded. As a guide: thousands of
    real regions or runs from at least two public sources, every function and option in
    scope, the known hard regions, and damaged or unusual input. Runs on private data may be
-   reported in addition, marked as such.
+   reported in addition, marked as such. All of this is the key the porter built and saw.
+   The verdict is a held-out set that the porter never saw, made and run once by another
+   agent on another model
+   ([`review-port`](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/review-port/SKILL.md));
+   `docs/VALIDATION.md` reports its first-run result, what was fixed, and the result after.
 8. **A small set runs in CI.** Bundled synthetic cases against stored results of the
    original, without the original installed.
 9. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
@@ -123,7 +127,11 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
     hand, so whoever may merge may release, and every release is tested and reviewed.
 
 Code written by an AI agent is welcome and is held to the same bar. Say in the README who
-directed the work: that person answers for it.
+directed the work: that person answers for it. A pull request that adds a tool, or a part
+of an original to a tool, also names the model and the harness that wrote it, so that the
+review can be given to another model. An agent whose session does not allow it to write the
+name of its own model into a repository says so, and the person who directs it adds the
+name.
 
 ### If you are not a member of the organisation
 
@@ -131,8 +139,12 @@ You cannot create a repository here, and you do not need to:
 
 1. Open a "Propose a tool" issue in this repository, so that nobody does the same work twice.
 2. Build the tool in a repository of your own account, following the skill.
-3. When it meets the bar above, say so on the issue. A maintainer checks it (the bundled
-   cases, a sample of the public campaign, the licence and the privacy rule).
+3. When it meets the bar above, say so on the issue, with the model and harness that
+   wrote it. A maintainer has it reviewed with the
+   [`review-port` skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/review-port/SKILL.md):
+   the licence and the privacy rule, the bundled cases from a fresh clone, and a held-out
+   set made for the review, on which the tool is run once. What differs is reported to you
+   to fix.
 4. You transfer the repository to the organisation (Settings, Transfer ownership). The
    history, issues and stars move with it, your old address redirects, and you keep write
    access to it as its maintainer.
