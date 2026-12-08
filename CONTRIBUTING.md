@@ -149,6 +149,22 @@ build, test and find your way around. A new upstream
 version is supported by adding it next to the existing ones (as `--susier-version` does),
 not by replacing them.
 
+## Where the work is tracked
+
+* The organisation's board is https://github.com/orgs/fast-genetics/projects/1.
+* Every issue of the organisation is filed in one repository,
+  [fast-genetics/skills](https://github.com/fast-genetics/skills/issues), whatever tool it is
+  about, and is added to the board automatically. Do not file issues in the tool
+  repositories or in `.github`.
+* Labels: the tool (`cojo_fast`, `susie_fast` and so on, `skills`, `org`), `new-tool`, and
+  what an issue waits for (`decision`, `needs-owner`, `needs-cluster`).
+* Before starting work, read the open issues; when work is done, tick its boxes or close the
+  issue and name the commit. A project board cannot be read through a repository's API, so
+  an agent without access to it reads the issue list instead, which holds the same items:
+  `gh api "repos/fast-genetics/skills/issues?state=open&per_page=100"`.
+* These rules are written here only. The `AGENTS.md` of every repository links to this
+  file and does not repeat them.
+
 ## Who merges a pull request
 
 Different rules hold for work from inside the organisation and from outside it.
