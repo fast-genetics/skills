@@ -510,23 +510,17 @@ the tool's name.
 A repository of the organisation is created public, so that nothing has to be switched,
 checked and unlocked later. The rule of step 11 therefore holds from the first commit: there
 is no private phase in which something can be written and cleaned up afterwards. Its
-settings are made by an owner with one command when it is created (a session cannot change
-them), [references/repo_settings.sh](references/repo_settings.sh):
+settings, made once by an owner when it is created (a session cannot change them):
 
-```bash
-repo_settings.sh fast-genetics/<tool>        # needs gh, logged in as an owner, and jq
-```
-
-* It turns on "Automatically delete head branches" and writes one ruleset named `main` on
-  the default branch: no deletion, no force push, a pull request before merging, and the
-  check `test` of `ci.yml` passing (other checks are named as arguments, `--no-check` for a
-  repository without CI). Run again, it replaces what it wrote.
-* The rules are set per repository because GitHub enforces rulesets of an organisation only
-  on a paid plan; those of a public repository are free.
-* Visibility is public from the start, chosen when the repository is created.
-* After the first release, the container package is set to public (see "Visibility" above).
+* visibility public; "Automatically delete head branches" on (Settings, General);
+* after the first release, the container package set to public (see "Visibility" above).
   GitHub creates a package private whatever the repository is, and offers no way to change
   that from a workflow, so this is one click per tool.
+
+No rule protects `main` (decided 8 December 2026: rulesets of an organisation are enforced
+only on a paid plan, and for a few maintainers the gain is small). What stands in its place:
+changes reach `main` through a pull request whose CI has passed, by agreement, and
+`release.yml` builds and tests before it publishes anything.
 
 ### CI minutes
 
@@ -642,6 +636,6 @@ ran.
 - [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
       are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
-- [ ] The repository's settings are those of step 9 (public; `references/repo_settings.sh`
-      run by an owner), and the image pulls without a login
+- [ ] The repository's settings are those of step 9 (public, head branches deleted on merge),
+      and the image pulls without a login
 - [ ] A row for the tool in the organisation's tables
