@@ -187,7 +187,8 @@ Record the result in the repository:
   the port.
 * `THIRD_PARTY.md`: the copyright notice and licence text of every project whose code was
   followed, per source file of the port.
-* Ask users to cite the original authors for the method, not the port.
+* Ask users to cite the original's papers, first and always: the README ends with "How to
+  cite" (step 10).
 * Where the licence allows the port, nothing is asked of the original's authors, and nobody
   writes to them as part of this method. An error found in the original is written down in
   the tool's notes; whether it is reported to them is the maintainer's choice.
@@ -701,7 +702,11 @@ order, it says: what this is and what it replaces; how it is better (three numbe
 chart); how to install and run it on each platform; whether it is really the same (the
 validation table, with which platforms are identical to the original and which are within
 the tolerance of step 3); then, folded, the errors of the original that are fixed, the
-other details, and the original's licence.
+other details, and the original's licence. It ends with "How to cite": the original's papers
+with links to their DOIs, then a sentence to copy into a paper's methods for each mode, which
+names the method and its papers, the tool and its version, the original and its version, and
+for the default mode what it changes. The credit goes to the original's authors; the
+sentence makes plain which program gave the numbers.
 
 `AGENTS.md` is the one compact guide for scripts and AI agents, in two parts:
 
@@ -795,7 +800,9 @@ ran.
 - [ ] Where simulated data were used: the script, the cohort list and the hashes are
       committed and the data are not; every number from them is labelled as simulated; no
       claim of identity cites them
-- [ ] README follows the template, with the folded section on the errors that are fixed
+- [ ] README follows the template, with the folded section on the errors that are fixed,
+      and ends with "How to cite": the original's papers with their DOIs, and a sentence to
+      copy for each mode
 - [ ] `AGENTS.md` has both parts, begins its first with "What of the original is here, and
       what is not", and has the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
