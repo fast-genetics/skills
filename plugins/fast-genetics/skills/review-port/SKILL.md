@@ -1,6 +1,6 @@
 ---
 name: review-port
-description: Use when asked to review, check or judge a fast-genetics tool or a part of one that someone else ported (an agent on another model, a member's agent, or a contributor from outside the organisation), or to make its held-out test set. Covers who may review, making an independent data set before reading the port's own tests, running the original and the port on it as the verdict, looking for tests that cannot fail and claims wider than what was tested, what happens after a failure, and how the result is reported. Not for porting (port-tool) or adding a part (extend-tool).
+description: Use when you are the independent reviewer of a fast-genetics tool or a part of one that another agent or person ported: started by the porting session as a separate agent for the held-out review that every tool gets, or asked to review, check or judge one that someone else ported (an agent on another model, a member's agent, or a contributor from outside the organisation), or to make its held-out test set. Covers who may review, making an independent data set before reading the port's own tests, running the original and the port on it as the verdict, looking for tests that cannot fail and claims wider than what was tested, what happens after a failure, and how the result is reported. Not for porting (port-tool) or adding a part (extend-tool).
 ---
 
 # Reviewing a port
@@ -10,21 +10,32 @@ can fit its own tests: the cases it thought of pass, and the ones it did not thi
 never run. This skill is the second pair of eyes. It judges the port on inputs the porter
 never saw, and then reads the port for what cannot be trusted.
 
-It is used for every tool before it is announced (step 12 of
-[`port-tool`](../port-tool/SKILL.md)), for a part added with
-[`extend-tool`](../extend-tool/SKILL.md), and as the maintainer's check of a tool that a
-contributor from outside the organisation built ("If you are not a member of the
-organisation" in
-[CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md)).
+It is used in two situations, with the same steps:
+
+* **As a step of making a tool.** The porting session starts the reviewer itself, as a
+  separate agent with a brief and none of its conversation, before the tool is announced
+  (step 4 of [`port-tool`](../port-tool/SKILL.md), "The development key and the held-out
+  set", which says what the brief holds), and again for a part added with
+  [`extend-tool`](../extend-tool/SKILL.md). Nobody has to submit anything first, and the
+  porter does not wait for a maintainer.
+* **As a review of someone else's work.** A maintainer starts a session to check a pull
+  request, or a tool that a contributor from outside the organisation built ("If you are
+  not a member of the organisation" in
+  [CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md));
+  section 8 adds what comes first then.
+
+If you are the reviewer, you are in one of the two, and the steps below are yours.
 
 Work in this order. The order is the method: the held-out set is fixed before the port's
 own tests are read.
 
 ## 1. Who reviews
 
-* **Not the porter.** A new session that has not seen the porting work, started by a
-  maintainer. A session that wrote any of the port, or was handed its conversation, cannot
-  review it.
+* **Not the porter.** An agent that has not seen the porting work: a separate agent that
+  the porting session starts with a brief alone, or a new session that a maintainer starts.
+  A session that wrote any of the port, or was handed its conversation, cannot review it;
+  it can start the reviewer, post the reviewer's manifest hash, and fix what the reviewer
+  reports.
 * **Another model.** The review is run on a different model from the one that wrote the
   port, of another maker where one is available: two sessions of one model share their
   blind spots. The pull request of the port names the model and the harness that wrote it
