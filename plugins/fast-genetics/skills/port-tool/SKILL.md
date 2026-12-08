@@ -321,6 +321,11 @@ Inputs to cover:
 Compare everything the original returns, not a summary. Write the comparison so that the
 first difference of a run is reported with its position.
 
+For each public interface advertised as compatible, substitute the port in a representative
+workflow and verify that the result can be used the same way. For each headline claim,
+introduce a difference that should violate it and confirm that the comparison detects it.
+Limit the published claim to what the comparison checks.
+
 ## 5. The exact port, operation for operation
 
 * Follow the original's arithmetic in its order. Floating-point sums are not associative:
