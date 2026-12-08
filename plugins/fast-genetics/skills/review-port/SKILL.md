@@ -105,6 +105,22 @@ issue of the review. From here on the set does not change. A case that turns out
 wrong (the reviewer's mistake, an input the original itself does not handle the same way
 twice) is taken out by name in the report, with its reason, not silently.
 
+Four things to settle before the hash is posted, because nothing can be changed after it:
+
+* **What of the log and of standard error is compared**, written down from the wording of
+  the tool's documents as they stand. If the tool then writes less than the documents
+  say, that is a finding about the claim; the rule is not bent to the tool afterwards.
+* **Hash what the original writes the same way twice.** A raw log holds the time of the
+  run, so its hash cannot be made again; hash the log without those lines, so that anyone
+  can make the set again from the script and compare the manifest.
+* **Run the repository's secret scan over the manifest.** A scanner takes a long
+  hexadecimal string after a word such as `token` or `key` for a secret, and a call named
+  `p_nan_tokens` is enough. Rename such a call now: a manifest whose hash is posted cannot
+  be reworded, and a scan is not switched off for it.
+* **Which executable of the original was run.** Run it in the pinned container; where the
+  reviewer runs a copy outside it, the report gives its SHA-256, and the recipe of the
+  original should check that hash too (ask the porter to add it when it does not).
+
 ## 4. The verdict: run it once
 
 * Run the tool under review (the released binary, or the commit named in the issue) in its
@@ -119,6 +135,8 @@ twice) is taken out by name in the report, with its reason, not silently.
 * **The first run is the result.** Record it before anything is fixed: the number of calls,
   how many were identical, and each one that differed. This number is reported whatever
   happens afterwards.
+* Note the SHA-256 of the binary that was run. The porter does not rebuild it while a run
+  is under way.
 * Then compare the set with the port's own key: calls that the porter already had are
   counted and reported. They are not a fault, and they are not evidence either.
 
