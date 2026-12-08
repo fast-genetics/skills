@@ -190,9 +190,7 @@ Written by {who} under the direction of {whom}.
 
 * {Authors} ({year}). [{Title}](https://doi.org/{doi}). *{Journal}* {volume}:{pages}.
 
-In your methods, also say that you used {tool}_fast, which version, and whether you ran it
-with `--exact`. A sentence to copy; change the version to the one you ran
-(`{tool}_fast --version`).
+A sentence to copy if you have used {tool}_fast:
 
 **With `--exact`:**
 
