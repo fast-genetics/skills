@@ -513,8 +513,6 @@ is no private phase in which something can be written and cleaned up afterwards.
 settings, made once by an owner when it is created (a session cannot change them):
 
 * visibility public; "Automatically delete head branches" on (Settings, General);
-* a branch protection rule on `main` that requires the check `test` of `ci.yml`, added once
-  the first run of CI exists;
 * after the first release, the container package set to public (see "Visibility" above).
   GitHub creates a package private whatever the repository is, and offers no way to change
   that from a workflow, so this is one click per tool.
@@ -633,6 +631,6 @@ ran.
 - [ ] The workflows are the templates of `references/`; the tool's CI minutes of the month
       are reported (`references/ci_minutes.sh`)
 - [ ] Nothing restricted or private anywhere in the history, releases, image or texts
-- [ ] The repository's settings are those of step 9 (public, head branches deleted on merge,
-      `main` protected with the check `test`), and the image pulls without a login
+- [ ] The repository's settings are those of step 9 (public, head branches deleted on merge),
+      and the image pulls without a login
 - [ ] A row for the tool in the organisation's tables
