@@ -57,6 +57,11 @@ without repeating it in a new public text, and do not rewrite history on your ow
   issue and name the commit. A project board cannot be read through a repository's API, so
   an agent without access to it reads the issue list instead, which holds the same items:
   `gh api "repos/fast-genetics/skills/issues?state=open&per_page=100"`.
+* Who merges a pull request depends on where the work comes from. Directed by a member of
+  the organisation (a branch of the repository): no reviewer is waited for; when the pull
+  request is mergeable, say so and ask your person whether to merge. From outside (a fork):
+  a maintainer reviews and merges, and you wait. See "Who merges a pull request" in
+  `CONTRIBUTING.md`.
 * The rules for contributions are in
   [CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md), the
   method for making a tool in the
