@@ -16,6 +16,14 @@ Rules:
 * Every number in the README comes from `docs/VALIDATION.md` and can be reproduced from
   `validation/`.
 * The "Upstream and licence" section is required (see the licence step of the skill).
+* The page ends with "How to cite". The original's papers come first, each with a link to
+  its DOI, and with a word on which analysis needs which paper when there are several. Then
+  a sentence to copy into the methods of a paper for each mode: it names the method with its
+  papers, the tool with its version, and the original with its version, and for the default
+  mode it says what that mode changes, in a few words, as the folded section on errors
+  states it. A tool with one mode has one sentence. The port is named, not cited: how to
+  cite the port itself (a `CITATION.cff`, a DOI) is still to be decided
+  ([#52](https://github.com/fast-genetics/skills/issues/52)).
 * No section is added above "Install". Long explanations go to `docs/`.
 
 ````markdown
@@ -167,10 +175,6 @@ that makes the cohort.}
 | Other code followed | {library, licence; ...} (notices in [THIRD_PARTY.md](THIRD_PARTY.md)) |
 | Licence of {tool}_fast | GPL-3.0-or-later |
 
-The method is {method} by {authors}; please cite their papers, not this repository:
-
-* {reference}
-
 ## More
 
 - [AGENTS.md](AGENTS.md): every command and option, compact, for people, scripts and AI agents, and how to work on this repository
@@ -179,4 +183,20 @@ The method is {method} by {authors}; please cite their papers, not this reposito
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report a result that differs from the original, and how to contribute
 
 Written by {who} under the direction of {whom}.
+
+## How to cite
+
+{Method} is the work of {authors}. Please cite their papers:
+
+* {Authors} ({year}). [{Title}](https://doi.org/{doi}). *{Journal}* {volume}:{pages}.
+
+A sentence to copy if you have used {tool}_fast:
+
+**With `--exact`:**
+
+> {Analysis} was performed with {Method} ([{First author} et al., {year}](https://doi.org/{doi})) using {tool}_fast v{X.Y.Z}, a reimplementation of {original} {version} that, run with `--exact` as here, reproduces its results exactly.
+
+**Without `--exact` (the default mode):**
+
+> {Analysis} was performed with {Method} ([{First author} et al., {year}](https://doi.org/{doi})) using {tool}_fast v{X.Y.Z}, a reimplementation of {original} {version} that, in the default mode used here, gives the results of {original} apart from {n} documented corrections: {what each changes, in a few words}.
 ````
