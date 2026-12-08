@@ -517,11 +517,6 @@ settings, made once by an owner when it is created (a session cannot change them
   GitHub creates a package private whatever the repository is, and offers no way to change
   that from a workflow, so this is one click per tool.
 
-No rule protects `main` (decided 8 December 2026: rulesets of an organisation are enforced
-only on a paid plan, and for a few maintainers the gain is small). What stands in its place:
-changes reach `main` through a pull request whose CI has passed, by agreement, and
-`release.yml` builds and tests before it publishes anything.
-
 ### CI minutes
 
 The repositories are public, so their runs on standard runners are free. GitHub counts
