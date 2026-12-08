@@ -133,7 +133,9 @@ original that is odd but intended, and reproduced.}
 <summary><b>Time and memory as the problem grows</b></summary>
 
 {The scaling charts and the known hard cases (the MHC, a locus with hundreds of signals,
-the largest panel), and the size from which the gain is worth having.}
+the largest panel), and the size from which the gain is worth having. Numbers from
+simulated cohorts are labelled "simulated" in the text and in the charts, with the command
+that makes the cohort.}
 
 </details>
 

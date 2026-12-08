@@ -105,7 +105,10 @@ for people and for AI coding agents alike. A tool is accepted when it meets this
    original, without the original installed.
 9. **Honest benchmarks.** Same machine and thread count, time and peak memory; totals over
    the validation, the known hard cases, and how the gain grows with the size of the
-   problem, including where the original is good enough.
+   problem, including where the original is good enough. Where no public data are large
+   enough to show the gain, simulated data from a committed, seeded script may be used for
+   time and memory, labelled as simulated wherever a number from them is quoted; identity
+   with the original still rests on points 7 and 8.
 10. **Nothing restricted or private, anywhere.** No genotypes, per-variant statistics or LD
     from restricted-access data, no cluster or cloud paths, no credentials, no details of
     unpublished analyses: not in any commit, release file, container image, CI log, issue or
