@@ -1,6 +1,6 @@
 ---
 name: port-tool
-description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, what identity rests on, when to ask for guidance, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, benchmarks, releases and the repository layout.
+description: Use when asked to make a faster or lighter drop-in replacement of an existing statistical-genetics tool (an R or Python package, a slow command-line program, a closed binary) that must reproduce the original's results, or to add a tool to the fast-genetics organisation. Covers the aim, choosing the target and its scope, what identity rests on, when to ask for guidance, the licence check, building the answer key from the original, the exact port, the improved mode, validation on public data, simulated data for scale, benchmarks, releases and the repository layout.
 ---
 
 # Porting a tool to fast-genetics
@@ -292,7 +292,7 @@ A change of draws is a change of step 7, with its own switch and its count of wh
 ## 4. Build the answer key before the port
 
 The answer key is the original's output on a fixed set of inputs, plus the scripts that
-made it. It has three tiers, and the first two are required:
+made it. It has four tiers, and the first two are required:
 
 1. **Bundled.** Small synthetic data made by a deterministic script, and the original's
    stored results on it. Runs in seconds in `cargo test` and in CI, without the original
@@ -303,7 +303,10 @@ made it. It has three tiers, and the first two are required:
    Catalogue, the GWAS Catalog and the like), with scripts in `validation/` that download
    it, run the original and the port, and compare. This is what the README's numbers must
    be reproducible from.
-3. **Private data**, optional. More runs on data that cannot be shared add confidence, and
+3. **Simulated data at scale**, where the gain only shows at a size no public data has (a
+   biobank). A cohort made by a committed, seeded script, so that anyone can make it again.
+   It supports claims about time and memory; see "Simulated data for scale" below.
+4. **Private data**, optional. More runs on data that cannot be shared add confidence, and
    the README may report them, marked as not reproducible by others. Nothing derived from
    such data is committed (see step 11).
 
@@ -325,6 +328,58 @@ For each public interface advertised as compatible, substitute the port in a rep
 workflow and verify that the result can be used the same way. For each headline claim,
 introduce a difference that should violate it and confirm that the comparison detects it.
 Limit the published claim to what the comparison checks.
+
+### Simulated data for scale
+
+Some gains show only at the size of a biobank, and no public data of that size exists. Then
+the third tier is used. Its rules:
+
+* **A committed, seeded script makes the data,** and nothing of the data is committed: the
+  script, the list of cohorts with their settings, and for every cohort the hash of its
+  files (`validation/synthetic/`). A reader makes the cohort again and checks the hash.
+  Where the generator's stream is not promised across versions (numpy's is not), the version
+  is written beside the hash.
+* **The reference script is [references/simulate.py](references/simulate.py)** (numpy only): a PLINK fileset of any
+  size with subpopulations, admixture, families, duplicates, missing genotypes and two
+  frequency spectra; with `--ld`, linkage disequilibrium between neighbouring loci; with
+  `--traits`, simulated traits and the table of summary statistics of each. Copy it into
+  the tool and extend it there; do not write another. What it cannot do is written at its
+  top: its LD is not that of a real population, so a tool whose cost or result depends on
+  real haplotypes (long blocks, the MHC) keeps those claims on the public campaign, or
+  resamples a public panel.
+* **Decide per tool what makes a cohort realistic enough,** by asking what changes the cost
+  of the method, and make each of those a setting that is named and varied. For a kinship
+  estimator it was the frequency spectrum, the share of missing genotypes (the original's
+  time doubled as soon as one genotype of a chunk was missing) and the number of
+  subpopulations; relatedness changed no cost, but a cohort without relatives does not
+  exercise the range of values. For fine-mapping it would be the variants per region, the
+  strength of LD and the number of signals. A cohort that leaves such a setting at one
+  value measures one case.
+* **The size is chosen from the machine the work runs on.** Measure first: the memory the
+  process may use (the limit of its job or container, not the machine's total), the cores,
+  the free disk, and the time there is. `simulate.py --plan` prints these and what the
+  simulation itself needs, and the script refuses a run that does not fit. What the tools
+  need is found on a ladder: start small, double the size, record time and peak memory of
+  each program at each rung, and before the next rung estimate it from the last two; stop a
+  program where the estimate passes the machine or the hour of step 8. The largest rung is
+  what the machine allows, and the page says which machine that was.
+* **Where the original cannot run the whole cohort, it runs a part of the same cohort.**
+  For time: the first loci (or regions, or people) of it, where its cost per unit is
+  constant, which is shown on the rungs it can run and not assumed; the figure for the
+  whole is then an estimate and marked as one (step 8). For identity at that number of
+  people: a part small enough for the original, compared in full.
+* **Every number from it is labelled as simulated,** wherever it is quoted: the README, the
+  charts (in the title or the axis), `docs/BENCHMARKS.md`, `AGENTS.md`, a release note.
+
+**What it supports.** Time and memory. The tool's claim of identity with the original
+rests on the bundled cases and the public campaign, and the README does not cite simulated
+data for it. The comparison is run on the simulated cohorts all the same, wherever the
+original can run, and reported in `docs/VALIDATION.md` as an additional check on simulated
+data: it costs little, and size finds errors that small data cannot show (a fast
+implementation in single precision agreed with its original to 1e-6 at 3,000 people and
+was off by 0.02 at 20,000). At sizes the original cannot reach, fast tools can only be
+compared with each other: say that, and say what the comparison rests on (the tool was
+identical to the original up to the largest size the original ran).
 
 ## 5. The exact port, operation for operation
 
@@ -488,6 +543,13 @@ documented.
   that was run, for the original and the tool. The chart must show where the gain becomes
   worth having, and where it is not: say when the original is the better choice ("for a
   handful of loci, GCTA is fine").
+* **Scaling beyond the public data.** Where the largest public data are too small to show
+  the gain, the scaling section continues on simulated cohorts (step 4, "Simulated data for
+  scale"): sizes on a ladder up to what the machine allows, the settings that change the
+  cost varied one at a time, the original measured where it can run and estimated beyond,
+  each estimate marked. Points from simulated data are told apart from points from public
+  data in every chart and table, and the totals of the public campaign are not mixed with
+  them. The page gives the command that makes each cohort and its hash.
 
 ## 9. Continuous integration, releases and containers
 
@@ -656,7 +718,8 @@ Cargo.toml            fast_core by a pinned tag; Cargo.lock committed
 LICENSE               GPL-3.0-or-later unless step 2 says otherwise
 src/  tests/          the port; bundled cases against stored results of the original
 examples/             a runnable example on public data, with expected output
-validation/           scripts of the public campaign; validation/public for its job lists
+validation/           scripts of the public campaign; validation/public for its job lists;
+                      validation/synthetic for the simulator, its cohort lists and hashes
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
 docs/<TOOL>_NOTES.md  the errors of the original, and what else was learned about it
 docs/img/             the charts of the README, light and dark
@@ -699,6 +762,9 @@ ran.
 - [ ] Public campaign reproducible from `validation/` with public data only
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
       time and peak memory beside it; machine, storage and runs at once are stated
+- [ ] Where simulated data were used: the script, the cohort list and the hashes are
+      committed and the data are not; every number from them is labelled as simulated; no
+      claim of identity cites them
 - [ ] README follows the template, with the folded section on the errors that are fixed
 - [ ] `AGENTS.md` has both parts, begins its first with "What of the original is here, and
       what is not", and has the section "What must never be written here"
