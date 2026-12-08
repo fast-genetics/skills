@@ -41,6 +41,14 @@ Work in this order. Do not write code of the port before step 4 is done.
 
 ## 1. Choose the target
 
+**First, is the original already here in part?** A tool of the organisation covers the part
+of its original that one analysis needs, not the whole original. Look for the original, and
+for the package or program it belongs to, in the table of the
+[README of fast-genetics/skills](https://github.com/fast-genetics/skills#readme) and in
+"What of the original is here, and what is not" of that tool's `AGENTS.md`. If a tool holds
+part of it, the missing part is added to that tool with the
+[`extend-tool` skill](../extend-tool/SKILL.md), not made as a new tool with this one.
+
 A target is worth porting when all of these hold. Write the answers down in the proposal
 (the "Propose a tool" issue form asks for them).
 
@@ -77,7 +85,7 @@ reasons: the cost is a web service or data access, not computation (queries of a
 database); it is presentation (plots, reports); it is another original with its own licence
 and answer key (a wrapped package); it cannot be reproduced exactly (a random method whose
 generator cannot be ported); or nobody runs it at scale. Out of scope is not forbidden: an
-item can be proposed later as a subcommand, after its own step 1.
+item can be proposed later and added to the tool, by the `extend-tool` skill.
 
 ### What identity rests on
 
@@ -595,6 +603,12 @@ other details, and the original's licence.
 1. **Using the tool:** when to use it and when the original is fine, how to get it, the
    commands, the two modes, inputs and outputs, exit statuses, what goes wrong, what not
    to do. An agent that reads only this file can run the tool correctly.
+   It begins with the section **"What of the original is here, and what is not"**: a table
+   of the original's parts (its commands, functions, input formats, versions), each marked
+   as here or not here, with the reason for every part that is not, and how to have one
+   added (the `extend-tool` skill). A tool is rarely the whole original, and a reader must
+   not have to find that out from an error. The README says the same in one sentence under
+   its three numbers, with a link to this section.
 2. **Improving this repository:** how to build and run the tests; which files hold what;
    the rule that a change to a code path that affects results comes with the validation
    rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
@@ -667,7 +681,8 @@ ran.
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
       time and peak memory beside it; machine, storage and runs at once are stated
 - [ ] README follows the template, with the folded section on the errors that are fixed
-- [ ] `AGENTS.md` has both parts and the section "What must never be written here"
+- [ ] `AGENTS.md` has both parts, begins its first with "What of the original is here, and
+      what is not", and has the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
 - [ ] A release exists with the Linux x86-64 binary and the Apptainer image; the binary and
       both images pass `selftest`

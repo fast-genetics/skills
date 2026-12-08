@@ -18,13 +18,18 @@ replacements of statistical-genetics software.
 | `popkin_fast` | the R package popkin (`popkin()`, `inbr()`, `fst()`, `pwfst()` and the other functions on a kinship matrix): kinship and FST for a population of any structure, from a PLINK fileset; the output files of popkin-suite | [AGENTS.md](https://github.com/fast-genetics/popkin_fast/blob/main/AGENTS.md) |
 | `saige_fast` | the first command of SAIGE (`createSparseGRM.R`): the sparse genetic relationship matrix from a PLINK fileset, also written for GCTA fastGWA and GRAB and read into R for GMMAT and STAAR | [AGENTS.md](https://github.com/fast-genetics/saige_fast/blob/main/AGENTS.md) |
 
-**Making a tool.** The one skill here is the method the tools above were made with, for
-anyone who wants to port another tool. It costs the agent about 60 tokens of context until a
-task needs it.
+**A tool is rarely the whole original.** It covers what one analysis needs from start to
+end. Each `AGENTS.md` begins with what of the original is here and what is not, and a
+missing part is added to the tool that holds the rest (`extend-tool` below), not made as a
+new tool.
+
+**Making a tool, and adding to one.** The two skills here are the method the tools above
+were made with. Each costs the agent only its description, a few lines of context, until a task needs it.
 
 | Skill | Use when |
 |---|---|
 | [`port-tool`](plugins/fast-genetics/skills/port-tool/SKILL.md) | making a faster drop-in replacement of an existing tool that must give the original's results: choosing the target, the licence check, the answer key, the exact port and the improved mode, validation on public data, benchmarks, releases and the [README template](plugins/fast-genetics/skills/port-tool/references/README_TEMPLATE.md) |
+| [`extend-tool`](plugins/fast-genetics/skills/extend-tool/SKILL.md) | adding to a tool that exists a function, command, option, input format or version of its original that it does not cover yet, or asked for a new tool whose original is already ported in part: what is already there, the short proposal, the answer key and the port of the new part, its validation, benchmark, documents and release |
 
 ## Install
 

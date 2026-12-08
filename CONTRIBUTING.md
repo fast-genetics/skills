@@ -18,6 +18,10 @@ number differs.
 
 ## Propose a tool
 
+First look whether the original is already here in part: a tool covers what one analysis
+needs, not the whole original, and its `AGENTS.md` begins with what is here and what is
+not. If a tool holds part of it, see "Add to a tool" below.
+
 Open a "Propose a tool" issue. A good target is widely used, costs enough to hurt, has room
 to be faster, is not already ported by someone else, and has a licence that allows it.
 
@@ -42,6 +46,19 @@ to be faster, is not already ported by someone else, and has a licence that allo
   something the proposal did not list, when an item proves much larger or cannot be
   reproduced, or when the scope would change, the person or agent doing the work asks in the
   issue, with the options and a recommendation, and waits for the answer.
+
+## Add to a tool
+
+A function, command, option, input format or version of the original that a tool does not
+cover yet is added to that tool; it is not a new tool. Open an issue that names the
+tool and says what is added, who needs it and what it costs in the original, why it was left
+out, what its results rest on, and whether it can be reproduced exactly. The method is the
+[`extend-tool` skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/extend-tool/SKILL.md):
+the answer key of the new part first, the exact mode identical to the original, nothing that
+is released changed, the new part validated on public data and benchmarked, and a release
+by a pull request that raises the minor version. The licence check, the pinning of the
+original and the repository's set-up are not repeated, unless the part comes from another
+original or another version.
 
 ## Add a tool
 
