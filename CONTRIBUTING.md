@@ -161,6 +161,42 @@ build, test and find your way around. A new upstream
 version is supported by adding it next to the existing ones (as `--susier-version` does),
 not by replacing them.
 
+## Raising a pin
+
+A tool takes the shared crates (`fast_core`, `plink_fast`) by a tag in `Cargo.toml`, with
+`Cargo.lock` committed, so that the source of a version of the tool decides its bits. A
+dependency on "the latest" would not change that: Cargo records the commit in `Cargo.lock`
+all the same, and without that file two builds of one version could differ. So a pin is
+raised by a commit, and the question is only what that commit has to come with.
+
+**The guarantee is the shared crate's, and it is kept there:**
+
+* A released routine never changes a bit. A fix, or another version of the original, is a
+  new routine beside the old one, under its own name, with its own key.
+* A released routine may be rewritten (to be faster, to share code) only with a test, in the
+  same pull request, that runs the old form and the new one on fresh random inputs and
+  compares every bit. The old form stays in the tests as the reference. The stored key alone
+  is not enough for a rewrite: it holds the inputs somebody thought of.
+* A key file that a release holds may gain lines and never loses or changes one. CI of the
+  shared crate checks this on every pull request.
+
+**In the tool, raising a pin is then not a change to a result path.** It comes with the
+tool's bundled key, which CI runs on the pull request, and with nothing more. The public
+campaign is for changes to the tool's own code. One exception: when a routine the tool calls
+was rewritten between the two tags and the shared crate's release notes do not name the
+test that compared the two forms, run the campaign before the tool's next release, or get
+the test added.
+
+**Nobody has to remember it.** When a shared crate is released, the workflow
+`bump-dependents` of [fast-genetics/.github](https://github.com/fast-genetics/.github) looks
+at every repository of the organisation and opens a pull request in each that pins an older
+tag: the tags and `Cargo.lock`, nothing else, and no version raised. The pull request lists,
+for the crates that repository uses, what changed between the two tags, and says whether
+lines were removed or changed. A person merges it, by the rules below. A new tool needs no
+set-up for this. A tool whose results do change with the new tag (it moves to a routine
+that was added beside an old one) does that in a pull request of its own, with a new
+version and its notes.
+
 ## Where the work is tracked
 
 * The organisation's board is https://github.com/orgs/fast-genetics/projects/1.
