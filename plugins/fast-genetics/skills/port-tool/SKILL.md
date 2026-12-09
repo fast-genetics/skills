@@ -453,6 +453,13 @@ identical to the original up to the largest size the original ran).
   (released by merging it), and the tool moves to the new tag. A routine of `fast_core` is
   never copied into a tool and never changed for one: one that must follow another version
   of the original goes beside the old one, under the version's name.
+* Raising a pin later is not a change to a result path of the tool: the shared crate
+  guarantees that a released routine never changes a bit (a rewrite there needs a test of
+  the old form against the new on fresh random inputs, and its CI refuses a changed line in
+  a released key). It comes with the tool's bundled key and nothing more, and the pull
+  request for it is opened by the shared crate's release, in every repository that pins an
+  older tag. The rule is in `CONTRIBUTING.md`, "Raising a pin"; a tool's `AGENTS.md` repeats
+  it in one bullet.
 * Keep the interface: the original's option names, defaults, input and output formats, so
   that an existing command or call needs one word changed.
 * An option that is not ported stops the program with a message. Nothing is ignored
@@ -754,7 +761,8 @@ sentence makes plain which program gave the numbers.
    its three numbers, with a link to this section.
 2. **Improving this repository:** how to build and run the tests; which files hold what;
    the rule that a change to a code path that affects results comes with the validation
-   rerun; how to add a correction or a logical speed-up (step 7); how to add a bundled
+   rerun, and that raising the tag of a shared crate is not such a change (it comes with
+   the bundled key; `CONTRIBUTING.md`, "Raising a pin"); how to add a correction or a logical speed-up (step 7); how to add a bundled
    case; a link to `CONTRIBUTING.md`.
    It ends with the sections "What must never be written here" (the privacy rule of step
    11, as what a session looks for before every commit, issue and pull request), copied
