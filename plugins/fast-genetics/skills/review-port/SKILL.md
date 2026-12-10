@@ -169,8 +169,10 @@ Now everything may be read. Two kinds of finding are wanted, and no others.
 Check a suspicion with a small test before reporting it, and say plainly when something
 is a suspicion and not a confirmed error. Do not report style, naming, structure, speed
 ideas, missing features, or anything that would change neither a result a user gets nor
-their trust in a claim. "Nothing found" is a valid result. Nothing is reported to the
-authors of the original (that is the maintainer's choice).
+their trust in a claim. "Nothing found" is a valid result. The reviewer reports nothing to
+the authors of the original: an error of the original that the review finds goes into the
+findings, and the tool's notes mark it by the rule of `port-tool`, step 7 ("Reporting an
+error to the original").
 
 ## 6. After a failure
 

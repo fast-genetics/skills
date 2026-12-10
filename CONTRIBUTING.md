@@ -16,6 +16,21 @@ the tool's repository with the command, the versions of both programs, and the s
 input that shows it. If the input cannot be shared, say what kind of data it is and which
 number differs.
 
+## An error of the original
+
+A tool reproduces the errors of its original in its exact mode and corrects them in its
+default mode; they are written down in the tool's `docs/<TOOL>_NOTES.md`. If you find one
+that is not there, open an issue in [fast-genetics/skills](https://github.com/fast-genetics/skills/issues)
+that names the tool, with the smallest input that shows it.
+
+Few of them are reported to the original's maintainers: only an error that gives a wrong
+result without a stop or a telling warning on ordinary input, or a documented feature that
+cannot run at all. Each error in a tool's notes says which it is (`**Upstream:**`). A report
+is an issue in the original's GitHub repository, drafted with the form of
+[`UPSTREAM_REPORT.md`](plugins/fast-genetics/skills/port-tool/references/UPSTREAM_REPORT.md)
+and filed by a maintainer of the organisation, never by an agent on its own. The rule is in
+the [`port-tool` skill](plugins/fast-genetics/skills/port-tool/SKILL.md), step 7.
+
 ## Propose a tool
 
 First look whether the original is already here in part: a tool covers what one analysis
