@@ -2,12 +2,13 @@
 
 For an error of the original that carries the mark `report` in the tool's notes (the rule is
 in `SKILL.md`, step 7, "Reporting an error to the original"). A report is one issue in the
-original's GitHub repository, about one error. An agent drafts it; a maintainer of the
-organisation reads it, runs its example and files it. No agent files a report on its own.
+original's GitHub repository, about one error, in the usual form of a bug report. An agent
+drafts it and runs its example; a maintainer of the organisation reads it and files it. No
+agent files a report on its own.
 
 The reader is a maintainer of the original who did not ask for this, has little time, and
-has seen reports written by language models that were long and wrong. The report has to be
-checkable in a minute and right.
+has seen reports written by language models that were long and wrong. The report says at
+once who wrote it and why, and is checkable in a few minutes.
 
 ## Before drafting
 
@@ -18,8 +19,9 @@ checkable in a minute and right.
       reported already, nothing is filed; the notes link the existing issue.
 - [ ] The example needs the original only: no fast-genetics tool, no file from our
       repositories that the reader would have to fetch. It is as small as it can be made
-      (a few lines of data written out in the example, or a call that simulates them with a
-      fixed seed), and it was run as written, from an empty directory or session.
+      (a few lines of data written out in the example, or a script that writes them with a
+      fixed seed), and the agent ran it as written, from an empty directory or session, on
+      the pinned version. "Actual" holds what that run printed.
 - [ ] The data of the example are synthetic or public. Read the whole text against "What
       must never be written here" of the tool's `AGENTS.md`.
 - [ ] The expected result is established by a route that does not rest on our tool: the
@@ -30,93 +32,132 @@ checkable in a minute and right.
 
 ## The template
 
-Braces are to be filled in and removed. Everything above `<details>` is what the reader must
-see without clicking; keep it to about 150 words outside the code blocks.
+Braces are to be filled in and removed. A section that does not apply is left out, not
+filled with "none". The first GCTA reports of cojo_fast (fast-genetics/skills, issue 53) are
+worked examples of it.
 
 ````markdown
 Title: {`function()` or `--option`}: {what is wrong, as the user sees it, in one line}
 
-{What happens, in one sentence: the call, and the wrong number or selection it returns
-without a warning. What should happen, in one sentence. The condition under which it
-happens, in one sentence.}
+> **About this report.** It was written by an AI model (Claude).
+>
+> We are [fast-genetics](https://github.com/fast-genetics). We rewrite widely used
+> statistical-genetics tools, {the original} among them, so that they run much faster and
+> still give exactly the original's output. To hold ourselves to that, we compare every
+> output file with the original's, byte for byte, on thousands of runs, and that is how we
+> come across things like this. We do this for many tools and report only the most severe
+> problems we find. We believe this is one of them.
 
-Version: {name and version}, commit `{hash}`; still present at `{hash of the default branch
-on the day of the report}`.
+**Summary**
 
-**To reproduce**
+{Three or four sentences: what goes wrong, as the user sees it; the condition under which it
+happens; that nothing warns of it; what is not affected, if that is short.}
 
-```{r, python or bash}
-{the smallest example, complete, with the output it prints as comments}
+**Environment**
+
+{Name and version, and where it came from (the authors' executable, a package version). The
+code is unchanged at commit `{hash}`, the head of the default branch on {date}. Other
+versions checked, if any.}
+
+**Steps to reproduce**
+
+```{bash, r or python}
+{the commands, each with a comment that says what it shows}
 ```
-
-Returned: `{value}`. Expected: `{value}`, because {the reason in one clause}.
-
-**Suggested fix**
-
-```diff
-{the changed lines of the original, with file name}
-```
-
-{One sentence: "With this change the example returns the expected value." or "Not tested."}
 
 <details>
-<summary>Details: the cause, and how often it matters (skip unless you are fixing this; an
-AI agent working on the fix should read all of it)</summary>
+<summary>{the data script, and what it needs and writes}</summary>
+
+```{language}
+{the script that writes the synthetic data, complete}
+```
+
+</details>
+
+**Expected**
+
+{What should be printed, and why, in one or two sentences. The reason does not rest on our
+tool: another call of the original, its documentation or paper, or a calculation shown.}
+
+**Actual**
+
+{What was printed, in a small table when there are several values. One or two sentences on
+what in it is wrong.}
+
+**How often**
+
+{When the error depends on the data: the condition, then how often it changed a result on
+public data, with the denominator and what the runs were, then where the affected runs fall
+(for example "nearly all GWAS loci with several signals"). A share of all runs alone makes an
+error look rarer than it is where it matters. When it happens on every run with an option:
+that rule alone, and "It does not depend on the data."}
+
+<details>
+<summary>Suggested fix ({n} lines, {tested or not tested})</summary>
+
+{One or two sentences: what the change does.}
+
+```diff
+{the changed lines of the original, with file name and line numbers at the commit above}
+```
+
+{"With this change the example prints {the expected values}. Tested in {how}." or "Not
+tested." Other reports of ours that the same change fixes, with links.}
+
+</details>
+
+<details>
+<summary>Details for whoever fixes this: the cause, and what is not affected</summary>
 
 **Cause.** {File, function and line numbers at the commit above. The lines quoted. What they
 do, step by step, with the names of the variables.}
 
-**Why the expected value is right.** {The route that does not rest on our tool.}
+**What is not affected.** {The calls, options, files and columns that are right, so that the
+reader knows the size of the problem.}
 
-**How often.** {In how many of how many runs on which public data the result changed, and
-what changed (a number in which digit, a selected variant, a set). The command or script
-that counts it, with a link.}
+**About the example.** {How the data were made to show the error, if that is not plain, so
+that nobody mistakes them for a real trait.}
 
-**What is not affected.** {The calls, options or inputs on which the result is right, so
-that the reader knows the size of the problem.}
-
-**Related.** {A link to the long form in the tool's notes. Other reports to this repository
-from us, if any.}
+**More.** {A link to the long form in the tool's notes, with the point number.}
 
 </details>
-
----
-This report was drafted with an AI model (Claude) and checked by me before filing: I ran the
-example above on {version}. We are reimplementing a number of statistical-genetics tools
-([fast-genetics](https://github.com/fast-genetics)) and compare each with its original output
-for output. We report only the most severe errors we find, and this is one of them. Thank
-you for {the original}.
 ````
 
 ## Writing rules
 
-The text must read as a careful person wrote it, because a careful person is answerable for
-it. Go through the draft once for each rule.
+The text must read as a careful person wrote it, because a maintainer of the organisation
+is answerable for it. Go through the draft once for each rule.
 
-**Say only what was checked.**
+**Say only what is true.**
 
 * Every number, version, file name and line number in the report was looked up or run for
   this report, not remembered.
+* No sentence says that a person read, checked or ran anything they did not. The "About"
+  block says who wrote the report and nothing about who checked it; the agent's own run of
+  the example is shown by the output in "Actual".
 * One claim: this call returns this value and should return that one. No guesses about the
   history of the code, the intent of its authors, or who may be affected.
 * What is not known is left out or marked ("not tested"). No "likely", "may", "could
-  potentially".
+  potentially". "We believe" is used once, where the "About" block says so.
 
 **Short, and in order of use.**
 
-* The first sentence says what is wrong. No greeting, no introduction of us, no "while
-  working on".
+* After the "About" block, the first sentence of "Summary" says what is wrong. No greeting,
+  no "while working on".
+* The visible part is what a person needs to decide whether to act: about 400 words outside
+  the code and the table. The fix and the cause are folded; their summaries say what is in
+  them, and nothing else tells the reader what to skip.
 * One fact per sentence. Cut every sentence whose removal loses nothing.
-* The severity is shown by the example and the count, not by adjectives. No "critical",
-  "serious", "significant", "unfortunately", "simply", "just".
-* One error per issue. A second error is a second issue, on another day.
+* The severity is shown by the example and by "How often", not by adjectives. No
+  "critical", "serious", "significant", "unfortunately", "simply", "just".
+* One error per issue. A second error is a second issue, filed after the first.
 
 **Plain words.**
 
 * The original's own names for its functions, arguments and columns, in backticks. No terms
   of ours (`--exact`, "the improved mode", "the answer key").
-* No praise beyond the one line of thanks at the end. No apology. No offer of further help
-  and no question at the end; the maintainer will ask if they want something.
+* No praise, no thanks, no apology. No offer of further help and no question at the end; the
+  maintainer will ask if they want something.
 * No lists of three for rhythm, no headings beyond those of the template, no bold inside
   sentences, no emoji, no dash used as a pause, no summary at the end that repeats the top.
 * Sentences a person would say aloud to a colleague. Read it aloud; rewrite what sounds
@@ -124,14 +165,14 @@ it. Go through the draft once for each rule.
 
 **Nothing of ours to sell.**
 
-* The tool is not named in the body. The organisation is named once, in the closing lines.
+* The organisation is named once, in the "About" block, and the tool is not named in the
+  visible part. The link under "More" goes to the tool's notes, for whoever fixes it.
 * No timings, no claim that our tool gets it right, no link to a release.
 * The fix is offered, not demanded. Whether and how it is fixed is the maintainer's call:
   no pull request is opened unless they ask for one.
 
-**The disclosure stays.** The closing lines are not shortened, moved into the folded part or
-reworded so that the part a model had in the text is less plain. "I" is the maintainer who
-files the report.
+**The disclosure stays at the top.** The "About" block is not shortened, moved down, folded
+or reworded so that the part a model had in the text is less plain.
 
 ## After filing
 

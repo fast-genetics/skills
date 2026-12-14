@@ -609,15 +609,16 @@ branch and search its issues: what is fixed or reported there is not reported ag
 e-mail, no other channel, no pull request unless the original's maintainers ask for one.
 Where the original has no GitHub repository or its issues are closed, the mark is `not
 reported: no issue tracker`. The agent that ports the tool sets the marks and names those
-marked `report` to the maintainer; it may draft the report. A maintainer of the organisation
-reads the draft, runs its example and files it. No agent files a report on its own, and the
+marked `report` to the maintainer; it may draft the report and runs its example on the
+pinned version. A maintainer of the organisation reads the draft and files it. No agent files a report on its own, and the
 held-out reviewer reports nothing to the original (`review-port`).
 
 The form of a report, and the rules for its text, are in
-[references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md): what is wrong, a minimal
-example that needs the original only and the suggested fix at the top; the cause and the
-counts folded below, for whoever fixes it; and closing lines that say a model drafted the
-text, that a person checked it, and that only the most severe errors found are reported.
+[references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md): a block at the top that
+says a model wrote the report, why we compare tools with their originals, and that we
+report only the most severe errors we find; then a standard bug report (summary,
+environment, steps to reproduce with an example that needs the original only, expected,
+actual, how often); the suggested fix and the cause folded below, for whoever fixes it.
 
 ## 8. Benchmark
 
