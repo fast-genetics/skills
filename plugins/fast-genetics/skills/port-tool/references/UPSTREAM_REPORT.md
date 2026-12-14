@@ -177,8 +177,11 @@ or reworded so that the part a model had in the text is less plain.
 ## After filing
 
 * The mark in the tool's notes becomes `reported: <link>`, with the date.
-* Reports to one repository are spaced: the most severe first, the next when the first has
-  had an answer or two weeks have passed.
+* All the reports of a tool are filed at the same time, one issue per error, once the
+  maintainer of the tool has read each of them. They are not held back to space them: an
+  error that is known and not reported keeps giving wrong results to the original's users.
+  Each report stands alone; none refers to another as "see also" unless the two share a
+  cause.
 * Answers are the maintainer's to give. An agent may draft a reply; the same rules hold
   for it.
 * When the original releases a version with the fix, the mark becomes `fixed upstream in
