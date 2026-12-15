@@ -617,8 +617,8 @@ held-out reviewer reports nothing to the original (`review-port`).
 
 The form of a report, and the rules for its text, are in
 [references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md): a block at the top that
-says a model wrote the report, why we compare tools with their originals, and that we
-report only the most severe errors we find; then a standard bug report (summary,
+says a model wrote the report, who we are in one line, and that the error was found by
+comparing our port's output with the original's; then a standard bug report (summary,
 environment, steps to reproduce with an example that needs the original only, expected,
 actual, how often); the suggested fix and the cause folded below, for whoever fixes it.
 
