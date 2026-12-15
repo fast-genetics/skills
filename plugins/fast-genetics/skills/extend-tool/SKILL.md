@@ -80,7 +80,8 @@ before the owner has answered the proposal.
 * This key is the development key of the part. Its verdict is a held-out set for the part,
   made and run by another agent on another model with the
   [`review-port` skill](../review-port/SKILL.md); say in the pull request which model and
-  harness wrote the part.
+  harness wrote the part. Resolve findings and have the reviewer replay the full
+  set before the release in step 6. Verify that release as in `review-port`, step 7.
 
 ## 4. The port
 
