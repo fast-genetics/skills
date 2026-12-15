@@ -20,6 +20,11 @@ once who wrote it and why, and is checkable in a few minutes.
       If it is fixed there, the mark is `fixed upstream in <version>` and nothing is filed.
 - [ ] The original's open and closed issues and pull requests were searched for it. If it is
       reported already, nothing is filed; the notes link the existing issue.
+- [ ] The trigger is realistic (`SKILL.md`, step 7): the error occurred on public data, or
+      its input is what the original's own readers and documented workflow produce, or what
+      users plainly write. Check the route: run the original's own readers on an input that
+      has the trigger and see whether it survives them. "How often" in the report names the
+      count, or the route by which a user reaches the input.
 - [ ] The original's own guidance on reporting was read: its README, `CONTRIBUTING`, issue
       templates and the support page of its documentation. Where it sends bug reports to
       another place than the GitHub issues (a forum, a mailing list), the mark is `not

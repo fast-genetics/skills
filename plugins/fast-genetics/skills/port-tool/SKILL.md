@@ -575,6 +575,13 @@ are reported, by this rule.
    warning that names the problem, on input that a user can reach through documented options.
 2. A documented feature cannot run at all: every call stops.
 
+and the trigger is realistic: the error occurred at least once on public data, or the
+input that sets it off is what the original's own readers and documented workflow produce,
+or what users plainly write (a p-value of 0, a default option, a common file layout). An
+input that only a contrived table reaches (an extra column that the original's own readers
+drop, effects that are exactly constant across variants, data the original's own
+preparation step would have cleaned) is not enough, however silent the wrong result.
+
 The first kind goes first: where a tool has both, the silent wrong results are reported
 before the features that cannot run.
 
@@ -585,13 +592,16 @@ before the features that cannot run.
   original;
 * a difference in the last digits or between platforms that changes no discrete result;
 * an error of a pipeline step around the original that is not the original's own code;
+* an error whose trigger is not realistic in the sense above: the mark says which input it
+  needs (`not reported: needs input the original's own route does not produce`);
 * what the input no longer holds. A p-value below the smallest double arrives as 0, and no
   tool can order such values by a strength the file has lost. What the original then does
   with the 0 that it could avoid (removing the variant, taking the first of several) is
   judged by the rule like anything else.
 
-How often an error occurs does not decide whether it is reported. The count on public data
-is stated in the report, and decides which report is sent first.
+Once the trigger is realistic, how often the error occurs does not decide whether it is
+reported. The count on public data is stated in the report, and decides which report is sent
+first.
 
 **The mark.** Every error in `docs/<TOOL>_NOTES.md`, corrected or not, has a line
 `**Upstream:**` under its heading with one of:
@@ -600,7 +610,8 @@ is stated in the report, and decides which report is sent first.
 * `reported: <link>`, with the date, once it is;
 * `not reported: <reason>`, the reason being one of the list above, `no issue tracker`,
   `already reported by others: <link>`, `the original asks for reports elsewhere: <link>`,
-  or `<version> is no longer maintained: <link>`;
+  `<version> is no longer maintained: <link>`, or `needs input the original's own route does
+  not produce`;
 * `fixed upstream in <version>`.
 
 Before an error is marked `report`, read the current source of the original's default
