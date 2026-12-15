@@ -598,12 +598,16 @@ is stated in the report, and decides which report is sent first.
 
 * `report`: it meets the rule and is not filed yet;
 * `reported: <link>`, with the date, once it is;
-* `not reported: <reason>`, the reason being one of the list above, `no issue tracker`, or
-  `already reported by others: <link>`;
+* `not reported: <reason>`, the reason being one of the list above, `no issue tracker`,
+  `already reported by others: <link>`, `the original asks for reports elsewhere: <link>`,
+  or `<version> is no longer maintained: <link>`;
 * `fixed upstream in <version>`.
 
 Before an error is marked `report`, read the current source of the original's default
-branch and search its issues: what is fixed or reported there is not reported again.
+branch and search its issues: what is fixed or reported there is not reported again. Read
+also the original's own guidance on where and how to report, and check that the version
+followed still receives fixes ([references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md),
+"Before drafting").
 
 **Filing.** A report is an issue in the original's GitHub repository, and nothing else: no
 e-mail, no other channel, no pull request unless the original's maintainers ask for one.

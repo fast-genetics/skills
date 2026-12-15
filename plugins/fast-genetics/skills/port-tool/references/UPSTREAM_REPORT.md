@@ -20,6 +20,18 @@ once who wrote it and why, and is checkable in a few minutes.
       If it is fixed there, the mark is `fixed upstream in <version>` and nothing is filed.
 - [ ] The original's open and closed issues and pull requests were searched for it. If it is
       reported already, nothing is filed; the notes link the existing issue.
+- [ ] The original's own guidance on reporting was read: its README, `CONTRIBUTING`, issue
+      templates and the support page of its documentation. Where it sends bug reports to
+      another place than the GitHub issues (a forum, a mailing list), the mark is `not
+      reported: the original asks for reports elsewhere (<link>)`, unless its issues page
+      takes reports that come with the cause in the source and a fix, and this one does; the
+      notes say which, with the link. Where it asks for a form (a template, a label, a
+      version line), the report follows it.
+- [ ] The version the tool follows still receives fixes (a release or a fix on the default
+      branch in the last two years, or a statement of the maintainers). Where it was
+      replaced and is no longer fixed, the mark is `not reported: <version> is no longer
+      maintained (<link>)`. Where a successor exists beside it (PLINK 2 beside PLINK 1.9),
+      the report says whether the successor has the same error, or that it was not checked.
 - [ ] The example needs the original only: no fast-genetics tool, no file from our
       repositories that the reader would have to fetch. It is as small as it can be made
       (a few lines of data written out in the example, or a script that writes them with a
