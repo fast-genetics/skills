@@ -117,7 +117,10 @@ compared with the exact mode.}
 {One short paragraph per error: what the original does, what {tool}_fast does by default,
 and in how many runs of the validation it changed the result. Then the speed-ups of the
 default mode that leave the original's path of operations, with the largest difference they
-cause. Close with: "`--exact` turns all of this off." Long form in `docs/{TOOL}_NOTES.md`.
+cause. Where an error is reported to the original's maintainers (step 7, "Reporting an error
+to the original"), link the issue in its paragraph; where it is not, say nothing here: the
+mark and its reason are in `docs/{TOOL}_NOTES.md`. Close with: "`--exact` turns all of this
+off." Long form in `docs/{TOOL}_NOTES.md`.
 If no error was found, say so in one line and keep the section.}
 
 </details>
