@@ -28,7 +28,8 @@ result without a stop or a telling warning on ordinary input, or a documented fe
 cannot run at all. Each error in a tool's notes says which it is (`**Upstream:**`). A report
 is an issue in the original's GitHub repository, drafted with the form of
 [`UPSTREAM_REPORT.md`](plugins/fast-genetics/skills/port-tool/references/UPSTREAM_REPORT.md)
-and filed by a maintainer of the organisation, never by an agent on its own. The rule is in
+and filed, from the maintainer's own account, once a maintainer of the organisation has
+approved it; never by an agent without that approval. The rule is in
 the [`port-tool` skill](plugins/fast-genetics/skills/port-tool/SKILL.md), step 7.
 
 ## Propose a tool

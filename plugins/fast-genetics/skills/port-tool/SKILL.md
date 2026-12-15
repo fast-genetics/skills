@@ -610,7 +610,9 @@ e-mail, no other channel, no pull request unless the original's maintainers ask 
 Where the original has no GitHub repository or its issues are closed, the mark is `not
 reported: no issue tracker`. The agent that ports the tool sets the marks and names those
 marked `report` to the maintainer; it may draft the report and runs its example on the
-pinned version. A maintainer of the organisation reads the draft and files it. No agent files a report on its own, and the
+pinned version. A maintainer of the organisation reads the draft and approves it; the agent
+then files it from the maintainer's own GitHub account. No agent files a report that a
+maintainer has not approved, and the
 held-out reviewer reports nothing to the original (`review-port`).
 
 The form of a report, and the rules for its text, are in

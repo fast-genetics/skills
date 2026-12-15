@@ -3,8 +3,11 @@
 For an error of the original that carries the mark `report` in the tool's notes (the rule is
 in `SKILL.md`, step 7, "Reporting an error to the original"). A report is one issue in the
 original's GitHub repository, about one error, in the usual form of a bug report. An agent
-drafts it and runs its example; a maintainer of the organisation reads it and files it. No
-agent files a report on its own.
+drafts it and runs its example; a maintainer of the organisation reads it and approves it;
+then the agent files it, from the maintainer's own GitHub account. No agent files a report
+that a maintainer has not approved. An agent whose GitHub access does not reach the
+original's repository (a cloud session limited to the organisation's repositories) files it
+through the maintainer's computer (`gh issue create` there), or the maintainer files it.
 
 The reader is a maintainer of the original who did not ask for this, has little time, and
 has seen reports written by language models that were long and wrong. The report says at
