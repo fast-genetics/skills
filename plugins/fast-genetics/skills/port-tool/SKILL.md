@@ -190,8 +190,9 @@ Record the result in the repository:
 * Ask users to cite the original's papers, first and always: the README ends with "How to
   cite" (step 10).
 * Where the licence allows the port, nothing is asked of the original's authors, and nobody
-  writes to them as part of this method. An error found in the original is written down in
-  the tool's notes; whether it is reported to them is the maintainer's choice.
+  writes to them as part of this method, with one exception: an error found in the original
+  is written down in the tool's notes, and one that meets the rule of step 7 ("Reporting an
+  error to the original") is reported as an issue in the original's repository.
 
 When the licence is unclear, say so to the person directing the work and wait. This table
 is a working rule, not legal advice.
@@ -557,11 +558,86 @@ Write the corrections up for users in the README (step 10), in a folded section 
 of the original that are fixed here": one short paragraph per error with what the original
 does, what the tool does, and how often it mattered in the validation. The long form, with
 a small example on the bundled data and the responsible line of the original's source,
-goes to `docs/<TOOL>_NOTES.md`. That is the whole of the reporting: the organisation does
-not file reports with the original's maintainers.
+goes to `docs/<TOOL>_NOTES.md`.
 
 Behaviour of the original that is odd but intended is reproduced in both modes and
 documented.
+
+### Reporting an error to the original
+
+Most of what is found is not worth a maintainer's time, and a stream of small reports from
+an organisation that ports many tools would be read as noise. Only the most severe errors
+are reported, by this rule.
+
+**Reported**, when either holds:
+
+1. The original gives a wrong number or a wrong selection without a stop, and without a
+   warning that names the problem, on input that a user can reach through documented options.
+2. A documented feature cannot run at all: every call stops.
+
+and the trigger is realistic: the error occurred at least once on public data, or the
+input that sets it off is what the original's own readers and documented workflow produce,
+or what users plainly write (a p-value of 0, a default option, a common file layout). An
+input that only a contrived table reaches (an extra column that the original's own readers
+drop, effects that are exactly constant across variants, data the original's own
+preparation step would have cleaned) is not enough, however silent the wrong result.
+
+The first kind goes first: where a tool has both, the silent wrong results are reported
+before the features that cannot run.
+
+**Not reported:**
+
+* a stop on malformed input, cosmetic output, behaviour the original documents;
+* an output that shows the failure (`nan` or an empty result in every row), so that nobody
+  takes it for a result;
+* a choice of method: what the notes mark as a decision of ours and not a slip of the
+  original;
+* a difference in the last digits or between platforms that changes no discrete result;
+* an error of a pipeline step around the original that is not the original's own code;
+* an error whose trigger is not realistic in the sense above: the mark says which input it
+  needs (`not reported: needs input the original's own route does not produce`);
+* what the input no longer holds. A p-value below the smallest double arrives as 0, and no
+  tool can order such values by a strength the file has lost. What the original then does
+  with the 0 that it could avoid (removing the variant, taking the first of several) is
+  judged by the rule like anything else.
+
+Once the trigger is realistic, how often the error occurs does not decide whether it is
+reported. The count on public data is stated in the report, and decides which report is sent
+first.
+
+**The mark.** Every error in `docs/<TOOL>_NOTES.md`, corrected or not, has a line
+`**Upstream:**` under its heading with one of:
+
+* `report`: it meets the rule and is not filed yet;
+* `reported: <link>`, with the date, once it is;
+* `not reported: <reason>`, the reason being one of the list above, `no issue tracker`,
+  `already reported by others: <link>`, `the original asks for reports elsewhere: <link>`,
+  `<version> is no longer maintained: <link>`, or `needs input the original's own route does
+  not produce`;
+* `fixed upstream in <version>`.
+
+Before an error is marked `report`, read the current source of the original's default
+branch and search its issues: what is fixed or reported there is not reported again. Read
+also the original's own guidance on where and how to report, and check that the version
+followed still receives fixes ([references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md),
+"Before drafting").
+
+**Filing.** A report is an issue in the original's GitHub repository, and nothing else: no
+e-mail, no other channel, no pull request unless the original's maintainers ask for one.
+Where the original has no GitHub repository or its issues are closed, the mark is `not
+reported: no issue tracker`. The agent that ports the tool sets the marks and names those
+marked `report` to the maintainer; it may draft the report and runs its example on the
+pinned version. A maintainer of the organisation reads the draft and approves it; the agent
+then files it from the maintainer's own GitHub account. No agent files a report that a
+maintainer has not approved, and the
+held-out reviewer reports nothing to the original (`review-port`).
+
+The form of a report, and the rules for its text, are in
+[references/UPSTREAM_REPORT.md](references/UPSTREAM_REPORT.md): a block at the top that
+says a model wrote the report, who we are in one line, and that the error was found by
+comparing our port's output with the original's; then a standard bug report (summary,
+environment, steps to reproduce with an example that needs the original only, expected,
+actual, how often); the suggested fix and the cause folded below, for whoever fixes it.
 
 ## 8. Benchmark
 
@@ -794,7 +870,7 @@ validation/           scripts of the public campaign; validation/public for its 
                       validation/synthetic for the simulator, its cohort lists and hashes;
                       validation/heldout for the sets of the reviews, once they are spent
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
-docs/<TOOL>_NOTES.md  the errors of the original, and what else was learned about it
+docs/<TOOL>_NOTES.md  the errors of the original, each with its mark (step 7), and what else was learned
 docs/img/             the charts of the README, light and dark
 container/            Dockerfile and Apptainer definition; container/original/ for the original
 .github/              workflows (ci.yml, release.yml) and the issue forms
@@ -845,6 +921,8 @@ ran.
 - [ ] README follows the template, with the folded section on the errors that are fixed,
       and ends with "How to cite": the original's papers with their DOIs, and a sentence to
       copy for each mode
+- [ ] Every error of the original in the notes has its `**Upstream:**` mark (step 7), and
+      those marked `report` are named to the maintainer
 - [ ] `AGENTS.md` has both parts, begins its first with "What of the original is here, and
       what is not", and has the section "What must never be written here"
 - [ ] The tool has its row in the README of `fast-genetics/skills` and in the profile
