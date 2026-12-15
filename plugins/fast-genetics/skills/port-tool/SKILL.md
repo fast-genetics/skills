@@ -371,7 +371,9 @@ against it. A port can fit its own key, so the verdict on a tool does not come f
     the tool do what is claimed or by making the claim exact, and the account says which.
     It is not answered by widening the filter of the comparison without saying so.
   A review asked for by a maintainer, or of a pull request from someone else, is the same
-  method started from the other side: `review-port` says how.
+  method started from the other side. Follow [`review-port`, steps 6 and 7](../review-port/SKILL.md#6-check-and-fix-the-findings)
+  through verification of the release. Include fixes in the planned release when the
+  tool or extension is still in development.
 * **What the porter owes the reviewer:** the scope table and the interface in `AGENTS.md`
   exact enough to call the tool from them alone, the recipe of the original's container
   (step 3), and the name of the model and the harness that wrote the port, in the pull

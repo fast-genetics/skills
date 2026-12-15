@@ -172,7 +172,12 @@ is; tell us and we will link to it.
 
 Open a pull request (from a fork, if you are not a member). CI runs the bundled cases; a
 change to a code path that affects results must also come with the validation rerun: say in
-the pull request what was rerun and what it gave. Each repository's `AGENTS.md` says how to
+the pull request what was rerun and what it gave. For findings from an independent
+review, follow [`review-port`, steps 6 and 7](plugins/fast-genetics/skills/review-port/SKILL.md#6-check-and-fix-the-findings).
+A separate maintainer fixes the cause. The reviewer replays the unchanged set. For a
+published tool, verify the patch release before marking the release work complete.
+
+Each repository's `AGENTS.md` says how to
 build, test and find your way around. A new upstream
 version is supported by adding it next to the existing ones (as `--susier-version` does),
 not by replacing them.
