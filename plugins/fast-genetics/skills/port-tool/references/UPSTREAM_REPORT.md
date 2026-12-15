@@ -45,11 +45,9 @@ Title: {`function()` or `--option`}: {what is wrong, as the user sees it, in one
 > **About this report.** It was written by an AI model (Claude).
 >
 > We are [fast-genetics](https://github.com/fast-genetics). We rewrite widely used
-> statistical-genetics tools, {the original} among them, so that they run much faster and
-> still give exactly the original's output. To hold ourselves to that, we compare every
-> output file with the original's, byte for byte, on thousands of runs, and that is how we
-> come across things like this. We do this for many tools and report only the most severe
-> problems we find. We believe this is one of them.
+> statistical-genetics tools in Rust, in the hope of speeding them up. While porting
+> {the original}, we compared its output with ours file by file and noticed the problem
+> described below. We are reporting it in case it is useful to you and to other users.
 
 **Summary**
 
@@ -141,7 +139,7 @@ is answerable for it. Go through the draft once for each rule.
 * One claim: this call returns this value and should return that one. No guesses about the
   history of the code, the intent of its authors, or who may be affected.
 * What is not known is left out or marked ("not tested"). No "likely", "may", "could
-  potentially". "We believe" is used once, where the "About" block says so.
+  potentially", "we believe".
 
 **Short, and in order of use.**
 
