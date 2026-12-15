@@ -588,6 +588,8 @@ before the features that cannot run.
 **Not reported:**
 
 * a stop on malformed input, cosmetic output, behaviour the original documents;
+* an output that shows the failure (`nan` or an empty result in every row), so that nobody
+  takes it for a result;
 * a choice of method: what the notes mark as a decision of ours and not a slip of the
   original;
 * a difference in the last digits or between platforms that changes no discrete result;
