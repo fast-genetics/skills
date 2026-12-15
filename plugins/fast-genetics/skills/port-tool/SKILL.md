@@ -191,8 +191,7 @@ Record the result in the repository:
   cite" (step 10).
 * Where the licence allows the port, nothing is asked of the original's authors, and nobody
   writes to them as part of this method. An error found in the original is written down in
-  the tool's notes; when and how it is brought to the maintainer for a report to them is in
-  step 7, "Reporting an error to the original's maintainers".
+  the tool's notes; whether it is reported to them is the maintainer's choice.
 
 When the licence is unclear, say so to the person directing the work and wait. This table
 is a working rule, not legal advice.
@@ -558,54 +557,11 @@ Write the corrections up for users in the README (step 10), in a folded section 
 of the original that are fixed here": one short paragraph per error with what the original
 does, what the tool does, and how often it mattered in the validation. The long form, with
 a small example on the bundled data and the responsible line of the original's source,
-goes to `docs/<TOOL>_NOTES.md`.
+goes to `docs/<TOOL>_NOTES.md`. That is the whole of the reporting: the organisation does
+not file reports with the original's maintainers.
 
-### Which errors are corrected without asking
-
-The person who directs the work is not asked error by error. The rule decides:
-
-* **A slip is corrected.** The original's own code, comments or documentation show what was
-  meant, and the code does something else: a misplaced bracket, a value carried over from
-  the item before, a reader that drops the last line, a check that is never reached. The
-  right outcome follows from the original's intent, so it goes into the default mode as a
-  named correction.
-* **A choice of method is the maintainer's decision.** Where the right outcome does not
-  follow from the original's intent (two defensible answers, or the authors chose it on
-  purpose), write it down, propose an answer, and ask once, for that item only.
-* **A missing feature is not an error.** What the original says it does not do yet ("not
-  implemented", a commented-out check) is reproduced in both modes and documented under
-  "Things that go wrong". Adding it is an extension (the `extend-tool` skill).
-* **What is odd but intended** is reproduced in both modes and documented.
-
-### Reporting an error to the original's maintainers
-
-An error that users of the original meet silently is worth more fixed in the original than
-only here. The agent prepares the report; a person files it.
-
-* **When a report is prepared.** For each correction of this step, once it is validated,
-  when all of these hold: the error changes a result, loses data or stops a run without a
-  message that says why (not a cosmetic oddity, and not a missing feature); it is still in
-  the original's latest release or development version (look, and name the commit); the
-  original has a tracker or an address for reports and is not archived; and no report of
-  it exists there already (search the tracker; if one exists, note its link and prepare
-  nothing more).
-* **What is prepared.** A draft in `docs/upstream/<short-name>.md` of the tool's repository:
-  the version and the source line, the smallest input that shows it, made from synthetic
-  or public data, the command, what is written and what should be, and the change that
-  would fix it if it is a few lines. It names the original's version only, in the words of
-  a user of the original: it does not advertise the port. Nothing from a private run goes
-  into it.
-* **Who files it.** The maintainer who directs the work, under their own name, after
-  reading the draft; or nobody, if they decide so. An agent never opens an issue, a pull
-  request or a discussion in a repository outside the organisation, and never writes to
-  the original's authors.
-* **When the maintainer is told.** Once, with the list of corrections at the end of this
-  step: which have a draft, which are already reported upstream (with the link), and which
-  are not worth a report and why. Not error by error while the work runs.
-* **Afterwards.** `docs/<TOOL>_NOTES.md` records for each error whether it was reported
-  and where. When the original fixes it in a later release, the correction stays (the
-  pinned version still has the error) and the notes say from which version of the original
-  it is gone.
+Behaviour of the original that is odd but intended is reproduced in both modes and
+documented.
 
 ## 8. Benchmark
 
