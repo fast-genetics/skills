@@ -1,7 +1,7 @@
 {
   "name": "fast-genetics",
   "description": "The method for making an exact, faster drop-in replacement of a statistical-genetics tool, as susie_fast (susieR::susie_rss) and cojo_fast (GCTA-COJO) were made, for adding a part of an original to a tool that exists, and for reviewing a port on a held-out set",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "author": {
     "name": "fast-genetics"
   },

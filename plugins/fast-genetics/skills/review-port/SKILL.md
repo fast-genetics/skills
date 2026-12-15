@@ -170,7 +170,8 @@ Check a suspicion with a small test before reporting it, and say plainly when so
 is a suspicion and not a confirmed error. Do not report style, naming, structure, speed
 ideas, missing features, or anything that would change neither a result a user gets nor
 their trust in a claim. "Nothing found" is a valid result. Nothing is reported to the
-authors of the original (that is the maintainer's choice).
+authors of the original (a maintainer files such a report, from the draft that step 7 of
+`port-tool` describes).
 
 ## 6. After a failure
 
