@@ -692,6 +692,69 @@ actual, how often); the suggested fix and the cause folded below, for whoever fi
   data in every chart and table, and the totals of the public campaign are not mixed with
   them. The page gives the command that makes each cohort and its hash.
 
+### The charts
+
+Every tool's charts look the same, so that a reader who has seen one can read the next.
+The style is that of the earlier tools, and it is written once, in
+[references/plot_bench.py](references/plot_bench.py): copy the script to
+`validation/bench/` and do not edit it. What is the tool's own is a small config beside it
+(the tool's name, the original's, the names of the modes, the titles, the tables) and the
+tables themselves; the script's header says what their columns are, and
+`plot_bench.py --example DIR` writes a config and tables to start from. It needs Python
+with matplotlib and nothing else.
+
+* **Drawn from committed tables, never by hand.** The result tables of the benchmark are
+  committed (`docs/results/`); the charts are drawn from them by the committed script and
+  config, and a second run writes the same bytes. A chart whose numbers cannot be traced
+  to a table in the repository is not shown. After a new benchmark the tables, the charts
+  and the numbers in the captions change in one commit.
+* **Two kinds.**
+  * *The headline chart,* for the README above the fold and for the totals: groups of
+    horizontal bars, one group per comparison (a part of the campaign, a hard case), with
+    three bars (the original, the exact mode, the default mode) or two for a tool with one
+    mode. A bar's length is its share of the original's CPU time in that group, on one
+    scale for the whole chart, so a bar longer than the original's is a case where the tool
+    costs more, and it is drawn. At the end of each bar: the program, the value, and
+    "N times less" or "N times more"; the label of the default mode is bold.
+  * *Scaling charts:* lines with a point at every size that was run, CPU time (and, apart,
+    wall time and peak memory) against the size of the problem, both axes logarithmic and
+    each axis saying so, the last value of every line written beside it. Several panels in
+    one chart where there are several analyses or several ladders.
+* **Colours by role, the same in every chart of every tool.** Light page, then dark page:
+
+  | Role | Light | Dark |
+  |---|---|---|
+  | the original | `#898781` | `#898781` |
+  | the tool with `--exact` | `#7fb2ee` | `#1f4f8f` |
+  | the tool's default mode (the blue of the README's badges) | `#2a78d6` | `#3987e5` |
+  | an estimate of the original | `#c4c2bc` | `#55534e` |
+  | another program | `#c98a2b` | `#b9802b` |
+  | background | `#ffffff` | `#0d1117` |
+  | text; subtitle and axes; grid | `#1f2328`; `#59636e`; `#e7e7e4` | `#f0f6fc`; `#9198a1`; `#30363d` |
+
+  Text is in the ink of the page, never in the colour of a series.
+* **Title and subtitle.** A short bold title (17 px) that names what is measured, and below
+  it one grey line (13 px) that says the unit, the threads ("one thread"), how many times
+  each command was run, and whether the data are public or simulated. Headings of groups
+  and panels are 14 px and bold, everything else 12 px. No frame, no legend box, no grid
+  in a bar chart; in a line chart horizontal grid lines only, and the legend is a row of
+  small squares under the subtitle.
+* **Simulated data and estimates are marked in the chart itself.** A simulated cohort is an
+  open circle, a public one a filled circle, and the word "simulated" is in the title or
+  the subtitle (the script stops without it); a simulated group of bars says so in its
+  heading. An estimate of the original (step 8, "No run of hours") is lighter and dashed,
+  has its own entry in the legend, and "(estimate)" in the label of its bar.
+* **Light and dark.** Every chart is written as `docs/img/<name>-light.svg` and
+  `<name>-dark.svg`, 760 units wide, and shown through `<picture>` at `width="760"`. The
+  text of a chart stays text in the SVG, in the reader's own interface font (the stack
+  GitHub uses), so it is sharp at any size and can be searched; no position in a chart
+  depends on a font's measures.
+* **Look at them.** Render every chart, light and dark, in a browser beside a chart of
+  another tool of the organisation before committing: a label that runs out of the picture
+  or into another is found by looking and by nothing else.
+* **Below a chart** stands a sentence that says what every bar or line is, with the colours
+  named in words (a reader may not see them), and which table it was drawn from.
+
 ## 9. Continuous integration, releases and containers
 
 Copy [references/ci.yml](references/ci.yml) and [references/release.yml](references/release.yml)
@@ -873,7 +936,9 @@ validation/           scripts of the public campaign; validation/public for its 
                       validation/heldout for the sets of the reviews, once they are spent
 docs/VALIDATION.md    what was compared, on what, the result, how to repeat it
 docs/<TOOL>_NOTES.md  the errors of the original, each with its mark (step 7), and what else was learned
-docs/img/             the charts of the README, light and dark
+docs/results/         the result tables of the benchmark, from which the charts are drawn
+docs/img/             the charts, light and dark, drawn by validation/bench/plot_bench.py
+                      (the copy of references/plot_bench.py) and never edited by hand
 container/            Dockerfile and Apptainer definition; container/original/ for the original
 .github/              workflows (ci.yml, release.yml) and the issue forms
 ```
@@ -917,6 +982,9 @@ ran.
       with the model and harness that ported and that reviewed
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
       time and peak memory beside it; machine, storage and runs at once are stated
+- [ ] Charts in the one style of step 8 ("The charts"): drawn by the tool's unedited copy of
+      `references/plot_bench.py` from committed result tables; each says the unit, the
+      threads, how many runs, and public or simulated; light and dark both looked at
 - [ ] Where simulated data were used: the script, the cohort list and the hashes are
       committed and the data are not; every number from them is labelled as simulated; no
       claim of identity cites them
