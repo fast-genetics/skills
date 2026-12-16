@@ -1,6 +1,10 @@
 ---
 name: review-port
-description: Use when you are the independent reviewer of a fast-genetics tool or a part of one that another agent or person ported: started by the porting session as a separate agent for the held-out review that every tool gets, or asked to review, check or judge one that someone else ported (an agent on another model, a member's agent, or a contributor from outside the organisation), or to make its held-out test set. Covers who may review, making an independent data set before reading the port's own tests, running the original and the port on it as the verdict, looking for tests that cannot fail and claims wider than what was tested, what happens after a failure, and how the result is reported. Not for porting (port-tool) or adding a part (extend-tool).
+description: >-
+  Use for an independent review of a fast-genetics port or extension, including
+  following findings through fixes, verification and a patch release. Make the
+  held-out set before reading the port, preserve the first verdict, and keep
+  the reviewer independent of the person or agent who fixes the tool.
 ---
 
 # Reviewing a port
@@ -10,21 +14,25 @@ can fit its own tests: the cases it thought of pass, and the ones it did not thi
 never run. This skill is the second pair of eyes. It judges the port on inputs the porter
 never saw, and then reads the port for what cannot be trusted.
 
-It is used in two situations, with the same steps:
+Choose the release path before starting.
 
 * **As a step of making a tool.** The porting session starts the reviewer itself, as a
   separate agent with a brief and none of its conversation, before the tool is announced
   (step 4 of [`port-tool`](../port-tool/SKILL.md), "The development key and the held-out
   set", which says what the brief holds), and again for a part added with
   [`extend-tool`](../extend-tool/SKILL.md). Nobody has to submit anything first, and the
-  porter does not wait for a maintainer.
-* **As a review of someone else's work.** A maintainer starts a session to check a pull
+  porter does not wait for a maintainer. Put any fixes in the pending tool or extension
+  release. Keep its planned version.
+* **For a published tool.** Record the reviewed tag, commit and binary digest. The
+  maintainer directing the work can have an agent coordinate the review, fixes and
+  release in one task. Follow steps 6 and 7 through publication when authorized. A
+  read-only assignment ends with the review report and a handoff. If authorization
+  comes later, resume at step 6 with the saved evidence.
+* **For a contribution.** A maintainer starts a session to check a pull
   request, or a tool that a contributor from outside the organisation built ("If you are
   not a member of the organisation" in
   [CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md));
   section 8 adds what comes first then.
-
-If you are the reviewer, you are in one of the two, and the steps below are yours.
 
 Work in this order. The order is the method: the held-out set is fixed before the port's
 own tests are read.
@@ -43,9 +51,10 @@ own tests are read.
   starting. The same goes for the review: its report names the model and the harness that
   reviewed. Where a session is not allowed to write the name of its own model into a
   repository, it leaves the field for the person who directs it and says so.
-* **The reviewer does not fix the port.** It reports. The porter, or another session,
-  fixes; the reviewer then runs the set again. A reviewer that repairs what it judges is
-  no longer independent of it.
+* **Keep the reviewer independent.** The reviewer owns the verdict and the replay.
+  The porter or another maintainer implements fixes. In a single coordinated task,
+  assign those edits to a separate agent after recording the first result. A reviewer
+  who edits the implementation must hand verification to a different reviewer.
 * **Code from outside is run in isolation.** A repository of a contributor from outside is
   built and run in a container or a machine that holds no credentials and no private data,
   and nothing of it is run before its build scripts have been read.
@@ -99,17 +108,18 @@ with the reviewer's own commands, not with the port's scripts for making its key
 original twice on a few cases first: where it does not reproduce itself, step 3 of
 `port-tool` says what identity then means.
 
-**Fix it.** Before going on, write the list of calls with the SHA-256 of every input and
-every expected output into one manifest, and post the SHA-256 of that manifest in the
-issue of the review. From here on the set does not change. A case that turns out to be
-wrong (the reviewer's mistake, an input the original itself does not handle the same way
-twice) is taken out by name in the report, with its reason, not silently.
+**Freeze the set.** Put the calls and the SHA-256 of every input and expected output
+in one manifest. Before running the port, give its digest in the review issue or the
+agreed reporting channel. Keep the set unchanged. If a case proves invalid, retain it
+in the first result and identify it by name with the reason in the report.
 
-Four things to settle before the hash is posted, because nothing can be changed after it:
+Settle these four points before posting the hash.
 
-* **What of the log and of standard error is compared**, written down from the wording of
-  the tool's documents as they stand. If the tool then writes less than the documents
-  say, that is a finding about the claim; the rule is not bent to the tool afterwards.
+* **What is compared and under which conditions.** Get the documented reference
+  settings with the brief or from the allowed interface and recipe (CPU and maths
+  library, threads, locale, compression and log fields). Record them before running
+  the original. State which messages and lines of standard error count. If the tool
+  writes less than promised, report the discrepancy and preserve the comparison.
 * **Hash what the original writes the same way twice.** A raw log holds the time of the
   run, so its hash cannot be made again; hash the log without those lines, so that anyone
   can make the set again from the script and compare the manifest.
@@ -169,35 +179,50 @@ Now everything may be read. Two kinds of finding are wanted, and no others.
 Check a suspicion with a small test before reporting it, and say plainly when something
 is a suspicion and not a confirmed error. Do not report style, naming, structure, speed
 ideas, missing features, or anything that would change neither a result a user gets nor
-their trust in a claim. "Nothing found" is a valid result. Nothing is reported to the
-authors of the original (that is the maintainer's choice).
+their trust in a claim. "Nothing found" is a valid result. The reviewer reports nothing to
+the authors of the original: an error of the original that the review finds goes into the
+findings, and the tool's notes mark it by the rule of `port-tool`, step 7 ("Reporting an
+error to the original").
 
-## 6. After a failure
+## 6. Check and fix the findings
 
-A held-out call that differs is a bug a user would have met. It is looked at and fixed,
-not only counted:
+1. **Reviewer.** Record the first result and each finding from steps 4 and 5 in the
+   agreed place before work on fixes begins. Give the maintainer the frozen manifest,
+   commands, comparison, first differences and small reproductions. If the assignment
+   limits where to report, respect it for the digest and the findings alike.
+2. **Maintainer.** Reproduce each finding on the reviewed version. Record the cause
+   and disposition of each difference, including documented corrections, platform
+   effects, mistakes in the check and cases still unexplained. Show evidence for
+   each exception. Keep the original counts and inputs. Report any check under
+   changed conditions separately.
+3. **Porter or separate maintainer.** Fix each confirmed cause and test a neighbouring
+   input too. Add failing examples to the bundled tests with expected results from the
+   pinned original. Show that the regression fails before the fix and passes afterwards.
+   For a claim, supply the missing check or narrow the claim. For a faulty validator,
+   demonstrate a failure with altered output or missing evidence. Keep existing
+   answers, tolerances and comparison rules intact.
+4. **Reviewer.** Read the changes. Run the entire spent set in both modes on one
+   fixed candidate. Verify the frozen inputs, expected answers and comparison first.
+   Record the new executable digest separately. Compare every call with the original
+   and with the first run, including exits, promised messages and corrections.
+   Investigate each new difference. Return any unresolved result error to the fixer
+   and repeat verification after changes. A passing subset cannot stand in for this
+   replay.
+5. **Maintainer.** Run the bundled suite, self-test and the public validation required
+   for the changed paths by the tool's `AGENTS.md`. Record commands and outcomes.
+   If no fix is needed, record why and finish the report. A clean review alone
+   does not require a new version.
 
-1. The reviewer reports each differing call in the issue: the call, the first difference,
-   and what it can say about the cause without fixing it.
-2. The porter finds the cause and fixes the cause, not the case: a fix that makes one
-   input pass and leaves its neighbours wrong is the fitting this skill exists to catch.
-   If the difference is the reviewer's mistake or the original's own run-to-run
-   difference, the porter shows that, and the call is taken out by name.
-3. The failing calls are added to the tool's bundled key, so they stay fixed.
-4. The reviewer runs the whole set again. The report gives both numbers: the first run,
-   and the run after the fixes.
+**A set is spent once it has been used.** Keep the script, manifest, comparison and
+results in `validation/heldout/<date>/` in the tool. Include only small synthetic or
+public data, with recipes and hashes for the rest. The next independent review uses
+a fresh set, including reviews of a major version or a part added with `extend-tool`.
 
-**A set is spent once it has been used.** It is committed to the tool
-(`validation/heldout/<date>/`: the script, the manifest, the comparison; the data only
-where they are small and synthetic or public) and from then on it is part of the public
-key that the porter sees. The next review makes a new one: for a new major version, for a
-part added with `extend-tool` (a set for that part), or when the maintainer asks.
+## 7. Report and release
 
-## 7. Report
-
-* **In the issue of the review**, in `fast-genetics/skills`: the hash of the manifest
-  (step 3), then the first-run result, then each finding with the file and line, what is
-  wrong, why it matters, and how it was checked.
+* **In the review issue** in `fast-genetics/skills` (or the agreed reporting channel),
+  give the hash of the manifest (step 3), then the first-run result, then each
+  finding with the file and line, what is wrong, why it matters, and how it was checked.
 * **In the tool**, by pull request once the fixes are in: `validation/heldout/<date>/`,
   and a section "Held-out review" in `docs/VALIDATION.md` with
   * the date, who directed the review, and the model and harness that ported and that
@@ -212,6 +237,31 @@ part added with `extend-tool` (a set for that part), or when the maintainer asks
 The privacy rule of every repository ("What must never be written here") holds for the
 set, the report and the issue.
 
+### Release a corrected version
+
+For a published tool, carry verified fixes through the normal release process of
+[`port-tool`, step 9](../port-tool/SKILL.md) and the [merge rules](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md#who-merges-a-pull-request).
+
+1. In the tool's pull request raise the patch version for fixes, update the lockfile
+   and citation text, and add `docs/releases/vX.Y.Z.md`. Say which inputs and results
+   were affected, who should rerun an analysis, and what was verified. Include the
+   evidence above and link the tracking issue. For a pending first release or
+   extension, use its existing pull request and version.
+2. Check the final diff for private material, scan for secrets and wait for the checks
+   on the exact proposed commit. Resolve failures before merging. Follow the member
+   or outside-contributor rule in `CONTRIBUTING.md`. Use the maintainer's authorization
+   for this release. If it is missing, report the ready pull request and ask before
+   merging. Squash the verified revision. Leave tagging and publication to CI.
+3. Follow the release workflow through to completion. Check that the tag points to
+   the merged commit, verify published asset checksums, and run the published Linux
+   binary's `selftest` and focused reproductions. Check the Apptainer and Docker
+   builds, tests and publication in CI. If a job fails, inspect what was already
+   published before retrying. Never move a published tag or overwrite an asset.
+4. Link the verified release and evidence in the tracking item, with the version and
+   commit. Tick only the work completed. A review can be complete while fixes,
+   approval or publication are pending. Keep a combined checkbox open until all
+   its conditions hold. Leave unrelated tasks and issues alone.
+
 ## 8. A tool from outside the organisation
 
 The same steps, and before them:
@@ -222,5 +272,5 @@ The same steps, and before them:
 - [ ] The original is pinned, with a container recipe that builds
 - [ ] The bundled cases pass from a fresh clone, without the original installed
 
-Then steps 2 to 7. The verdict goes to the maintainer, who decides on the transfer; the
-reviewer does not merge and does not accept a transfer.
+Run steps 2 to 7 through the report. The maintainer decides on the transfer and
+handles any merge and release. The reviewer has no authority to accept a transfer.
