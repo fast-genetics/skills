@@ -107,7 +107,10 @@ before the owner has answered the proposal.
   difference.
 * Benchmark the new part against the original as step 8 of `port-tool` says (CPU time, with
   wall time and peak memory beside it; the same machine and threads), and add it to
-  `docs/BENCHMARKS.md`. Where the original is as good, say so in "When to use it".
+  `docs/BENCHMARKS.md`. Where the original is as good, say so in "When to use it". A chart
+  of the new part is drawn as the tool's other charts are, by its copy of the reference
+  script from committed tables (`port-tool`, step 8, "The charts"); a tool whose charts
+  are older than that script moves to it when a chart is added or drawn again.
 
 ## 6. Documents and release
 

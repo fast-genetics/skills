@@ -13,6 +13,22 @@ Rules:
 * One chart above the fold, as `docs/img/<name>-light.svg` and `-dark.svg` (GitHub shows
   the one for the reader's theme through `<picture>`). A sentence below it explains every
   bar.
+* **The charts** are in the organisation's one style, and none is drawn by hand: the tool's
+  copy of [plot_bench.py](plot_bench.py) draws them from committed result tables (step 8 of
+  the skill, "The charts").
+  * The chart above the fold is the headline chart: groups of horizontal bars, one group
+    per comparison, the original in grey, the tool with `--exact` in light blue, the tool's
+    default mode in the blue of the badges (`#2a78d6`); a tool with one mode has two bars.
+    Each bar is a share of the original's CPU time, and at its end stand the program, the
+    value and "N times less" or "N times more"; the default mode's label is bold.
+  * The folded section "Time and memory as the problem grows" has the scaling charts: lines
+    on two logarithmic axes, in the same colours, an estimate of the original lighter and
+    dashed, a simulated cohort as an open circle.
+  * A short bold title, and below it a grey line that says the unit, the threads, how many
+    times each command was run, and whether the data are public or simulated. No frame and
+    no legend box.
+  * The sentence below a chart says what each colour is, in words, and which script drew
+    it from which table.
 * Every number in the README comes from `docs/VALIDATION.md` and can be reproduced from
   `validation/`.
 * The "Upstream and licence" section is required (see the licence step of the skill).
