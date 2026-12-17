@@ -556,8 +556,8 @@ is the first in the panel, not the strongest).
 * A tool that reads no p-value says so in its `AGENTS.md`, in one sentence, with a test
   where a p column exists and must not matter.
 
-Write the corrections up for users in the README (step 10), in a folded section "Errors
-of the original that are fixed here": one short paragraph per error with what the original
+Write the corrections up for users in the README (step 10), in the folded section "The n
+errors we identified in the original, and corrected": one short paragraph per error with what the original
 does, what the tool does, and how often it mattered in the validation. The long form, with
 a small example on the bundled data and the responsible line of the original's source,
 goes to `docs/<TOOL>_NOTES.md`.
@@ -671,12 +671,39 @@ actual, how often); the suggested fix and the cause folded below, for whoever fi
   memory), where the data were (local disk or network share), and how many runs were made at
   once.
 * **Totals:** the whole validation campaign, not the best ratio.
-* **No run of hours for a benchmark.** Where the original needs more than about an hour for
-  a case, it is measured on the smaller cases, and the large ones are given as an estimate
-  from the scaling, marked as an estimate wherever the number appears. The tool itself is
-  measured on every case.
-* **Other fast ports** of the same method need not be measured. Where one is, the page says
-  where it is the faster one; where none is, the page claims nothing about other tools.
+* **No run of a day.** No single run of the original is longer than about 24 hours. Where
+  it would be, the original is measured on the smaller cases and the larger ones are
+  extrapolated from them, marked as extrapolated wherever the number appears (a dotted line
+  and a hollow point in a chart, "≈" before the value, the word in a table). Extrapolate
+  only where the measured points show a clear trend; otherwise the original's line ends at
+  its last measured point. The tool itself, in both modes, is run on every case: the sizes
+  that only the tool reaches are the ones a reader most wants to see.
+* **The headline is measured.** The run of the headline chart is sized so that every
+  program in it finishes within that limit, and every bar is a measurement. If the original
+  turns out slower than expected, the headline run is made smaller (fewer regions, fewer
+  people); it is never completed by an estimate. The number beside the bars and the number
+  in the tagline are the ratio of two measured times.
+* **The headline is one run a user recognises,** stated in a user's terms: "one GWAS, the
+  whole genome", "one GWAS against every gene of 10 data sets". Where several tools can
+  share data they do (the same GWAS, the same LD reference), so that a reader can compare
+  pages. Whether it times the whole run or the model fit alone follows where the original
+  spends its time: the model fit alone where the fit is the cost (fine-mapping), the whole
+  run from reading the tables to the result where the work around the call is the cost
+  (colocalisation). The line under the chart's title says which.
+* **Sizes that people use.** The number of people, variants, regions or traits in a chart is
+  what users of the original really run, and it is looked up, not assumed: in the original's
+  papers and in studies that used it, with the paper named in `docs/BENCHMARKS.md`. A size
+  beyond current practice may be shown to say how far the tool reaches, and the page says
+  that it is beyond what the literature shows.
+* **Other fast rewrites** of the same method are measured where the organisation's list
+  names one for the tool ([#99](https://github.com/fast-genetics/skills/issues/99)): on the
+  same machine, data and number of cores, with its version on every label, and with its
+  agreement with the original stated beside its time. A newer major version of the original
+  is not another rewrite. Where the list names none, the page claims nothing about other
+  tools. The page says where another rewrite is the faster one.
+* **Memory** is recorded for every run. It gets a chart on the README only where it decides
+  whether a run is possible at all (a matrix that grows with the square of the number of
+  people); otherwise it stands in `docs/BENCHMARKS.md`.
 * **Known hard cases:** the regions people dread (the MHC, a locus with hundreds of
   signals, the largest reference panel), by name.
 * **Scaling:** time and memory against the size of the problem (number of regions,
@@ -687,10 +714,9 @@ actual, how often); the suggested fix and the cause folded below, for whoever fi
 * **Scaling beyond the public data.** Where the largest public data are too small to show
   the gain, the scaling section continues on simulated cohorts (step 4, "Simulated data for
   scale"): sizes on a ladder up to what the machine allows, the settings that change the
-  cost varied one at a time, the original measured where it can run and estimated beyond,
-  each estimate marked. Points from simulated data are told apart from points from public
-  data in every chart and table, and the totals of the public campaign are not mixed with
-  them. The page gives the command that makes each cohort and its hash.
+  cost varied one at a time, the original measured where it can run and extrapolated beyond,
+  each extrapolation marked. A chart or table on simulated data says so in its title or
+  subtitle, and the totals of the public campaign are not mixed with them. The page gives the command that makes each cohort and its hash.
 
 ### The charts
 
@@ -709,17 +735,23 @@ with matplotlib and nothing else.
   to a table in the repository is not shown. After a new benchmark the tables, the charts
   and the numbers in the captions change in one commit.
 * **Two kinds.**
-  * *The headline chart,* for the README above the fold and for the totals: groups of
-    horizontal bars, one group per comparison (a part of the campaign, a hard case), with
-    three bars (the original, the exact mode, the default mode) or two for a tool with one
-    mode. A bar's length is its share of the original's CPU time in that group, on one
-    scale for the whole chart, so a bar longer than the original's is a case where the tool
-    costs more, and it is drawn. At the end of each bar: the program, the value, and
-    "N times less" or "N times more"; the label of the default mode is bold.
-  * *Scaling charts:* lines with a point at every size that was run, CPU time (and, apart,
-    wall time and peak memory) against the size of the problem, both axes logarithmic and
-    each axis saying so, the last value of every line written beside it. Several panels in
-    one chart where there are several analyses or several ladders.
+  * *The headline chart,* for the top of the README: one comparison, horizontal bars in this
+    order: the original, another fast rewrite (if the list names one), the tool with
+    `--exact`, the tool. At the left of each bar the program with its version, at the right
+    its time. Beside the bars one large "N× faster", the original's time divided by the
+    tool's, computed by the script. Where the original's bar would make the others too short
+    to tell apart, it is drawn with a break and the others share a scale of their own; the
+    break mark says so and no sentence is added. A tool with one mode has no `--exact` bar.
+  * *Line charts,* two side by side under the headline and more in `docs/BENCHMARKS.md`:
+    time against one thing a user can have more of, a point at every size that was run. The
+    sizes are spaced by their logarithm; the time axis is plain, in the unit that fits, and
+    changes to steps of ten (1 s, 10 s, 1 min, 10 min, 1 h, 10 h) only where the tool's line
+    would otherwise lie flat on the bottom. The axis ends above the highest point. The last
+    value of every line stands in a margin to the right of the plot, never on a line or a
+    point. The tool with `--exact` is in every chart, dashed and drawn over the default, so
+    that both are seen where they take the same time; another rewrite is a line of its own.
+  * *A memory chart* must not be mistaken for a time chart: a light grey plot, square
+    markers, and the word "MEMORY" in a corner of the plot.
 * **Colours by role, the same in every chart of every tool.** Light page, then dark page:
 
   | Role | Light | Dark |
@@ -733,17 +765,20 @@ with matplotlib and nothing else.
   | text; subtitle and axes; grid | `#1f2328`; `#59636e`; `#e7e7e4` | `#f0f6fc`; `#9198a1`; `#30363d` |
 
   Text is in the ink of the page, never in the colour of a series.
-* **Title and subtitle.** A short bold title (17 px) that names what is measured, and below
-  it one grey line (13 px) that says the unit, the threads ("one thread"), how many times
-  each command was run, and whether the data are public or simulated. Headings of groups
-  and panels are 14 px and bold, everything else 12 px. No frame, no legend box, no grid
-  in a bar chart; in a line chart horizontal grid lines only, and the legend is a row of
-  small squares under the subtitle.
-* **Simulated data and estimates are marked in the chart itself.** A simulated cohort is an
-  open circle, a public one a filled circle, and the word "simulated" is in the title or
-  the subtitle (the script stops without it); a simulated group of bars says so in its
-  heading. An estimate of the original (step 8, "No run of hours") is lighter and dashed,
-  has its own entry in the legend, and "(estimate)" in the label of its bar.
+* **Title and subtitle.** A short bold title that names the run ("One GWAS, the whole
+  genome", "Larger LD reference"), and below it one grey line that says the data: which
+  GWAS or data set, how many people in the LD reference, and whether the data are simulated.
+  The unit and the cores are said once, in the caption under the charts ("Computing time on
+  one processor core, all programs on the same machine with the same input"), not in every
+  chart. No frame, no legend box, no grid in a bar chart; in a line chart horizontal grid
+  lines only, and one legend row under a pair of charts.
+* **Simulated data and extrapolations are marked in the chart itself.** A chart on
+  simulated data has the word "simulated" in its title or subtitle (the script stops
+  without it). An extrapolated run of the original (step 8, "No run of a day") is a dotted
+  line from the last measured point on and a hollow point with a dotted border, its value
+  carries "≈", and the legend has the entry "extrapolated, not run". The hollow point means
+  extrapolated and nothing else. Only the original, or another program, is ever
+  extrapolated, and never in the headline chart.
 * **Light and dark.** Every chart is written as `docs/img/<name>-light.svg` and
   `<name>-dark.svg`, 760 units wide, and shown through `<picture>` at `width="760"`. The
   text of a chart stays text in the SVG, in the reader's own interface font (the stack
@@ -752,8 +787,10 @@ with matplotlib and nothing else.
 * **Look at them.** Render every chart, light and dark, in a browser beside a chart of
   another tool of the organisation before committing: a label that runs out of the picture
   or into another is found by looking and by nothing else.
-* **Below a chart** stands a sentence that says what every bar or line is, with the colours
-  named in words (a reader may not see them), and which table it was drawn from.
+* **A chart explains itself.** Every bar has its program and version beside it and every
+  line is in the legend, so no sentence below a chart has to say what the colours are. The
+  `alt` text of the picture gives the chart in words, with its numbers, for a reader who
+  cannot see it. Which table a chart was drawn from is said in `docs/BENCHMARKS.md`.
 
 ## 9. Continuous integration, releases and containers
 
@@ -879,15 +916,66 @@ macOS 10. The rules below stay, because they keep runs short.
 ## 10. README and AGENTS.md
 
 `README.md` follows [references/README_TEMPLATE.md](references/README_TEMPLATE.md). In
-order, it says: what this is and what it replaces; how it is better (three numbers and one
-chart); how to install and run it on each platform; whether it is really the same (the
-validation table, with which platforms are identical to the original and which are within
-the tolerance of step 3); then, folded, the errors of the original that are fixed, the
-other details, and the original's licence. It ends with "How to cite": the original's papers
-with links to their DOIs, then a sentence to copy into a paper's methods for each mode, which
-names the method and its papers, the tool and its version, the original and its version, and
-for the default mode what it changes. The credit goes to the original's authors; the
-sentence makes plain which program gave the numbers.
+order, it has: the title, a tagline of one line ("GCTA-COJO, about 50 times faster."), the
+badges and a horizontal rule; two short paragraphs on what the tool does and what you can
+do with it; the headline chart, two line charts side by side and one caption (step 8);
+"Two ways to run it", a table of the default and `--exact` with what each gives, without
+advice on which to choose; how to install and run it; whether it is really the same (one
+sentence and a table of two or three rows); then, folded under "Details": the errors we
+identified in the original and corrected, more benchmarks, how it was tested, which systems
+were tested, commands and options, how it is fast, what is here and what is not; the
+original and its licence; "How to cite"; and the list of documents. "How to cite" names the
+original's papers with links to their DOIs and gives one sentence to copy; the exact wording
+for each mode, which says for the default what it changes, is in `docs/DETAILS.md`. The
+credit goes to the original's authors; the sentence makes plain which program gave the
+numbers.
+
+### Plain words
+
+The README is read by people who use the original and have never seen its code or ours. It
+is written for them ([#98](https://github.com/fast-genetics/skills/issues/98)); the precise
+and technical account is in `docs/` and `AGENTS.md`, and nothing is lost by keeping it there.
+
+* **Say it as a user would.** Short sentences. What the tool does is given as the question
+  it answers, with an example ("It asks whether two traits, for example a disease and the
+  expression of a gene, share a cause in a region of the genome").
+* **Words of the field, not of the project.** On the README:
+
+  | Not | But |
+  |---|---|
+  | panel, reference panel | LD reference |
+  | loci | regions |
+  | byte for byte, bit for bit | exactly the same files, the same numbers |
+  | hard cases | difficult regions |
+  | port, ported | rewrite, rewritten |
+  | N× less CPU time | N times faster |
+  | CPU time (user plus system) on one thread | computing time on one processor core |
+  | wall time | time on the clock |
+  | campaign, answer key, bundled cases, reference platform | (not on the README; say what was run: "real data", "constructed test cases", "Linux on Intel or AMD processors") |
+  | the improved mode, the exact mode | `{tool}_fast`, `{tool}_fast --exact` |
+
+  A term that the original's users use daily stays (clumping, credible set, instrument,
+  annotation, null model), with half a sentence of explanation at its first use where a
+  user of one part of the original may not know it.
+* **Not on the README at all:** names and versions of compilers and libraries, source files
+  and line numbers, function names of the tool's own code, `Note:` lines, exit statuses,
+  hashes. They are in `docs/` and `AGENTS.md`.
+* **One word for one thing, across all tools.** A "data set" is a whole study or tissue; the
+  data of one gene in it is a "trait". One GWAS region set against one trait is a
+  "comparison". Do not write "gene" where any trait is meant.
+* **Say what is acted on.** One clumps the results of a trait, not a gene; one fine-maps a
+  region, not a data set.
+* **Errors of the original** are "errors we identified in {the original}", never "known
+  errors": the original's maintainers may not know of them.
+* **No verdicts.** The page does not say which program or which mode is better, and gives no
+  advice on which to use. It says what each gives and how long each takes. It does say, in
+  "More benchmarks", when the original is fine and where the tool is the slower or heavier
+  one.
+* **Versions on every program** in a chart, the original's and another rewrite's alike. A
+  program without a version number is given by the date of the revision that was run
+  ("popkin-suite (March 2026)"), and the revision itself is in `docs/BENCHMARKS.md`.
+* **Read the finished page once as that reader,** from the top, and remove what they would
+  not understand or not need.
 
 `AGENTS.md` is the one compact guide for scripts and AI agents, in two parts:
 
@@ -899,7 +987,7 @@ sentence makes plain which program gave the numbers.
    as here or not here, with the reason for every part that is not, and how to have one
    added (the `extend-tool` skill). A tool is rarely the whole original, and a reader must
    not have to find that out from an error. The README says the same in one sentence under
-   its three numbers, with a link to this section.
+   its two opening paragraphs and in its folded section "What is here and what is not".
 2. **Improving this repository:** how to build and run the tests; which files hold what;
    the rule that a change to a code path that affects results comes with the validation
    rerun, and that raising the tag of a shared crate is not such a change (it comes with
@@ -981,16 +1069,20 @@ ran.
       first-run result, the fixes and the result after them are in `docs/VALIDATION.md`,
       with the model and harness that ported and that reviewed
 - [ ] Benchmarks: totals, the known hard cases, and scaling, compared in CPU time with wall
-      time and peak memory beside it; machine, storage and runs at once are stated
+      time and peak memory beside it; machine, storage and runs at once are stated; every
+      bar of the headline is measured; no run of the original is longer than a day, and what
+      is extrapolated is marked; the sizes are those the literature shows, with the papers
+      named; the other rewrites on the organisation's list are measured
 - [ ] Charts in the one style of step 8 ("The charts"): drawn by the tool's unedited copy of
       `references/plot_bench.py` from committed result tables; each says the unit, the
       threads, how many runs, and public or simulated; light and dark both looked at
 - [ ] Where simulated data were used: the script, the cohort list and the hashes are
       committed and the data are not; every number from them is labelled as simulated; no
       claim of identity cites them
-- [ ] README follows the template, with the folded section on the errors that are fixed,
-      and ends with "How to cite": the original's papers with their DOIs, and a sentence to
-      copy for each mode
+- [ ] README follows the template and the rules of "Plain words" (step 10), read once from
+      the top as a user of the original; it has the folded section on the errors we
+      identified and corrected, and "How to cite" with the original's papers, their DOIs and
+      one sentence to copy; the sentence for each mode is in `docs/DETAILS.md`
 - [ ] Every error of the original in the notes has its `**Upstream:**` mark (step 7), and
       those marked `report` are named to the maintainer
 - [ ] `AGENTS.md` has both parts, begins its first with "What of the original is here, and
